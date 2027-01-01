@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxa de deslocamento: calcule o preço da visita</title>
+<meta name="description" content="Calcule a taxa de deslocamento com combustível, tempo no trânsito, pedágio e cobrança mínima. Sai também uma tabela por distância para responder na hora.">
+<link rel="canonical" href="https://gabemanfroi.github.io/taxa-de-deslocamento/">
+<meta property="og:title" content="Taxa de deslocamento: calcule o preço da visita">
+<meta property="og:description" content="Calcule a taxa de deslocamento com combustível, tempo no trânsito, pedágio e cobrança mínima. Sai também uma tabela por distância para responder na hora.">
+<meta property="og:url" content="https://gabemanfroi.github.io/taxa-de-deslocamento/">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#00643c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300643c'/%3E%3Cpath d='M13 5h6l6 22H7z' fill='%23fff'/%3E%3Cpath d='M16 8v5m0 4v6' stroke='%2300643c' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--v:#00643c;--a:#ffcc1f;--p:#2b2e31}
+body{margin:0;background:#e9ebe6;color:#1d2022;font:16px/1.5 "Roboto Condensed","Helvetica Neue",Arial,sans-serif}
+.est{background:var(--p);color:#fff;padding:14px 14px 30px;position:relative}.est:after{content:"";position:absolute;left:0;right:0;bottom:10px;height:5px;background:repeating-linear-gradient(90deg,var(--a) 0 34px,transparent 34px 62px)}
+.in{max-width:1000px;margin:auto}
+.placa{background:var(--v);border:3px solid #fff;outline:4px solid var(--v);border-radius:10px;padding:12px 16px;margin:4px auto;width:calc(100% - 8px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 24px}
+h1{font-size:clamp(1.25rem,5vw,2rem);line-height:1.1;margin:0}.placa p{margin:0;font-size:.98rem}.placa strong{font-size:clamp(2.5rem,12vw,4.6rem);line-height:1;white-space:nowrap}
+main{padding:16px 14px;display:grid;gap:8px 44px}@media(min-width:820px){main{grid-template-columns:1fr 1fr;align-items:start}}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+label{display:block;font-size:.98rem;line-height:1.25}input,select{display:block;width:100%;min-width:0;height:46px;font:inherit;font-size:1.15rem;font-weight:700;color:inherit;background:#fff;border:2px solid #767b76;border-radius:6px;padding:0 10px;margin-top:3px}
+.c{grid-column:1/-1}.c input{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin:0 8px 0 0}
+[aria-invalid]{border-color:#c2150c}:focus-visible{outline:3px solid #1667d1;outline-offset:2px}#erro{color:#a5120a;font-weight:700;grid-column:1/-1;margin:0}
+h2{font-size:1.35rem;margin:16px 0 6px;color:var(--v)}h3{font-size:1.05rem;margin:14px 0 2px}p{margin:0 0 10px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;text-align:left;border-bottom:1px solid #a9aea6;font-weight:400}td:last-child,th:last-child{text-align:right;white-space:nowrap}tr.t td{font-weight:700;border-bottom:3px solid var(--v)}
+#tab td{font-size:1.15rem}#tab td:first-child:before{content:"";display:inline-block;width:0;height:0;border:5px solid transparent;border-left:9px solid var(--v);margin-right:5px}
+button{font:inherit;font-weight:700;min-height:46px;padding:0 18px;border:0;border-radius:6px;background:var(--a);color:#1d2022;margin:12px 8px 0 0;cursor:pointer}button+button{background:none;text-decoration:underline;padding:0 6px}
+footer{max-width:1000px;margin:20px auto 0;padding:16px 14px;border-top:5px solid var(--p);font-size:.95rem}a{color:var(--v)}footer a{display:inline-block;padding:8px 16px 8px 0}
+@media print{body{background:#fff}.est,form,button,.texto,footer,#conta{display:none}main{display:block}}
+</style>
+</head>
+<body>
+<div class="est"><div class="in placa"><div><h1>Taxa de deslocamento</h1><p id="sub"></p></div><strong id="taxa" aria-live="polite"></strong></div></div>
+<main class="in">
+<form onsubmit="return false">
+  <label>Distância só de ida (km)<input id="km" data-g inputmode="decimal" value="12"></label>
+  <label>Tempo só de ida (min)<input id="min" data-g inputmode="decimal" value="25"></label>
+  <label>Litro do combustível (R$)<input id="litro" data-g inputmode="decimal" value="6"></label>
+  <label>O veículo faz (km por litro)<input id="kml" data-g inputmode="decimal" value="10"></label>
+  <label>Sua hora vale (R$)<input id="hora" data-g inputmode="decimal" value="40"></label>
+  <label>Pedágio e estacionamento (R$)<input id="ped" data-g inputmode="decimal" value="0"></label>
+  <label>Pneu, óleo e desgaste (R$ por km)<input id="des" data-g inputmode="decimal" value="0,30"></label>
+  <label>Cobrança mínima (R$)<input id="minimo" data-g inputmode="decimal" value="30"></label>
+  <label class="c"><input type="checkbox" id="volta" data-g checked>Contar também a volta</label>
+  <label class="c">Arredondar para cima<select id="arr" data-g><option value="1">até o próximo real<option value="5" selected>até o próximo múltiplo de R$ 5<option value="10">até o próximo múltiplo de R$ 10<option value="0">não arredondar</select></label>
+  <p id="erro" role="alert" hidden></p>
+  <p class="c" style="margin:0">Os valores acima são um exemplo. Troque pelos seus.</p>
+</form>
+<section id="conta"><h2 style="margin-top:0">De onde vem o valor</h2><table><tbody id="passos"></tbody></table>
+  <button id="cop">Copiar mensagem</button><button id="ex">Voltar ao exemplo</button></section>
+<section id="sect"><h2>Sua tabela por distância</h2><table><thead><tr><th>Até (só ida)</th><th>Cobrar</th></tr></thead><tbody id="tab"></tbody></table><p style="margin-top:8px">Usa o mesmo ritmo de trânsito da visita acima. Pedágio e estacionamento não entram: some à parte.</p><button id="copt">Copiar tabela</button><button id="imp">Imprimir</button></section>
+<section class="texto">
+  <h2 id="h">Como a conta é feita</h2>
+  <p>Combustível: km rodados ÷ km por litro × preço do litro. Desgaste: km rodados × valor por km. Tempo: horas no trajeto × valor da sua hora. Soma tudo com o pedágio, arredonda para cima e, se ficar abaixo do mínimo, vale o mínimo.</p>
+  <h2>Um exemplo</h2>
+  <p>12 km e 25 minutos de ida, contando a volta: 24 km e 50 minutos. Combustível a R$ 6 com 10 km por litro dá R$ 14,40. Desgaste de R$ 0,30 por km dá R$ 7,20. Tempo a R$ 40 por hora dá R$ 33,33. Total de R$ 54,93, arredondado para R$ 55.</p>
+  <h2>Dúvidas</h2>
+  <h3>Preciso cobrar o tempo no trânsito?</h3><p>Você decide. Para não cobrar, ponha zero em “Sua hora vale” e compare os dois resultados.</p>
+  <h3>Se o cliente fechar o serviço, devolvo a taxa?</h3><p>É um acordo seu com ele. Avise antes da visita se a taxa é abatida ou não.</p>
+  <h3>Atendo dois clientes na mesma saída. Como fica?</h3><p>Calcule cada trecho só com a ida, desmarcando a volta, e ponha a volta no último.</p>
+</section>
+</main>
+<footer><p>Roda no seu aparelho: nada do que você digita é enviado. O último preenchimento fica guardado só neste navegador.</p><p><a href="/">Mais ferramentas grátis</a> </p></footer>
+<script id="calc">
+// Números em reais: aceita "1.234,56", "1234.56" e "R$ 50". Vazio = null; inválido, negativo ou enorme = NaN.
+function num(s){
+  s=String(s==null?'':s).replace(/R\$|\s/g,'');
+  if(!s)return null;
+  if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  if(!/^(\d+\.?\d*|\.\d+)$/.test(s))return NaN;
+  const n=Number(s);
+  return n>10000000?NaN:n;
+}
+const cent=v=>Math.round(Number((v*100).toFixed(4)));
+function brl(c){
+  const a=Math.abs(Math.round(c)),i=String(Math.floor(a/100)).replace(/\B(?=(\d{3})+$)/g,'.');
+  return (c<0?'-':'')+'R$\u00a0'+i+','+String(a%100).padStart(2,'0');
+}
+// Datas sempre em AAAA-MM-DD, contadas em UTC para não escorregar com fuso.
+const dataOk=s=>/^20\d\d-\d\d-\d\d$/.test(s||'')&&!isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+const maisDias=(s,n)=>new Date(Date.parse(s)+n*864e5).toISOString().slice(0,10);
+const diaSem=s=>new Date(s).getUTCDay();
+const br=s=>s.split('-').reverse().join('/');
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function sobe(c,passo){const p=passo*100;return p?Math.ceil(c/p)*p:c} // centavos
+function taxa(d){
+  const v={};
+  for(const k of ['km','min','litro','kml','hora','ped','des','minimo']){v[k]=num(d[k]);if(Number.isNaN(v[k]))return{erro:'Confira este número: use só algarismos e vírgula, como 6,19.',campo:k}}
+  if(v.km===null)return{erro:'Digite a distância até o cliente.',campo:'km'};
+  if(v.km>5000)return{erro:'Distância grande demais: confira os quilômetros.',campo:'km'};
+  if(v.min>6000)return{erro:'Tempo grande demais: confira os minutos.',campo:'min'};
+  if(v.km&&v.litro&&!v.kml)return{erro:'Digite quantos km o veículo faz por litro.',campo:'kml'};
+  const x=d.volta?2:1,km=v.km*x,h=(v.min||0)*x/60;
+  const comb=v.kml?cent(km/v.kml*(v.litro||0)):0,des=cent(km*(v.des||0)),tempo=cent(h*(v.hora||0)),ped=cent(v.ped||0);
+  const soma=comb+des+tempo+ped,arr=sobe(soma,Number(d.arr)),min=cent(v.minimo||0);
+  return{km,minutos:(v.min||0)*x,comb,des,tempo,ped,soma,taxa:Math.max(arr,min),minimo:arr<min};
+}
+function tabela(d,kms){ // mesmo ritmo (min por km), sem pedágio
+  const km=num(d.km),m=num(d.min)||0;if(!km)return[];
+  return kms.map(k=>({...taxa({...d,km:String(k),min:String(Number((m/km*k).toFixed(6))),ped:''}),km:k})).filter(r=>!r.erro);
+}
+</script>
+<script>
+const CHAVE='taxa-de-deslocamento';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const memoria={ler(){try{return JSON.parse(localStorage.getItem(CHAVE))}catch(e){return null}},gravar(o){try{localStorage.setItem(CHAVE,JSON.stringify(o))}catch(e){}},apagar(){try{localStorage.removeItem(CHAVE)}catch(e){}}};
+function campos(){const o={};$$('[data-g]').forEach(e=>o[e.id]=e.type==='checkbox'?e.checked:e.value);return o}
+function preencher(o){for(const k in o){const e=document.getElementById(k);if(e&&e.matches('[data-g]')){if(e.type==='checkbox')e.checked=!!o[k];else e.value=o[k]}}}
+function marcaErro(r){$$('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));$('#erro').textContent=r.erro||'';$('#erro').hidden=!r.erro;if(r.erro&&r.campo)$('#'+r.campo).setAttribute('aria-invalid','true')}
+async function copiar(t,b){let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  const v=b.dataset.r||(b.dataset.r=b.textContent);b.textContent=ok?'Copiado':'Não deu para copiar';setTimeout(()=>b.textContent=v,1800)}
+function baixar(blob,nome){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+async function enviar(blob,nome){const f=new File([blob],nome,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}baixar(blob,nome)}
+const inicial=campos(),nb=n=>String(Number(n.toFixed(1))).replace('.',',');let r,tt=[];
+function tudo(){
+  const d=campos();r=taxa(d);marcaErro(r);$('#conta').hidden=!!r.erro;
+  tt=r.erro?[]:tabela(d,[5,10,15,20,30,40,60]);$('#sect').hidden=!tt.length;
+  if(r.erro){$('#taxa').textContent='–';$('#sub').textContent='';return}
+  $('#taxa').textContent=brl(r.taxa).replace(',00','');$('#sub').textContent=`${nb(r.km)} km e ${nb(r.minutos)} min${d.volta?', ida e volta':', só ida'}`;
+  const l=[['Combustível',r.comb],['Pneu, óleo e desgaste',r.des],['Seu tempo no trajeto',r.tempo],['Pedágio e estacionamento',r.ped]].filter(x=>x[1]);
+  $('#passos').innerHTML=l.map(x=>`<tr><td>${x[0]}</td><td>${brl(x[1])}</td></tr>`).join('')+`<tr class="t"><td>Custo da visita</td><td>${brl(r.soma)}</td></tr><tr class="t"><td>${r.minimo?'Cobrar (é a sua mínima)':'Cobrar'}</td><td>${brl(r.taxa)}</td></tr>`;
+  $('#tab').innerHTML=tt.map(x=>`<tr><td>${x.km} km</td><td>${brl(x.taxa)}</td></tr>`).join('');
+}
+$$('[data-g]').forEach(e=>e.addEventListener('input',()=>{memoria.gravar(campos());tudo()}));
+$('#cop').onclick=e=>copiar(`A taxa de deslocamento até você é de ${brl(r.taxa)}${$('#volta').checked?', já com ida e volta':''}. Posso confirmar a visita?`,e.target);
+$('#copt').onclick=e=>copiar('Taxa de deslocamento\n'+tt.map(x=>`Até ${x.km} km: ${brl(x.taxa)}`).join('\n'),e.target);
+$('#imp').onclick=()=>print();$('#ex').onclick=()=>{memoria.apagar();preencher(inicial);tudo()};
+preencher(memoria.ler()||{});tudo();
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinal e parcelas para fotógrafo: datas até o evento</title>
+<meta name="description" content="Ponha o valor do pacote, o sinal e a data do evento. Veja quantas parcelas cabem, com valor e vencimento de cada uma, e copie a mensagem para o cliente.">
+<link rel="canonical" href="https://gabemanfroi.github.io/sinal-e-parcelas-fotografo/">
+<meta property="og:title" content="Sinal e parcelas para fotógrafo: datas até o evento">
+<meta property="og:description" content="Ponha o valor do pacote, o sinal e a data do evento. Veja quantas parcelas cabem, com valor e vencimento de cada uma, e copie a mensagem para o cliente.">
+<meta property="og:url" content="https://gabemanfroi.github.io/sinal-e-parcelas-fotografo/">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#17140f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317140f'/%3E%3Crect x='5' y='8' width='22' height='16' fill='%23f2a33a'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2317140f'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--am:#f2a33a;--cl:#f3ead9;--ne:#17140f}
+body{margin:0;background:var(--ne);color:var(--cl);font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+header,main,footer{max-width:1080px;margin:auto;padding:16px}header{padding-bottom:0}
+h1{font-size:clamp(1.4rem,6vw,2.6rem);line-height:1.08;margin:0;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.res{font-size:1.15rem;margin:12px 0 0}.res b{color:var(--am)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 22px}@media(min-width:800px){form{grid-template-columns:repeat(4,1fr)}}
+label{font-size:.88rem;display:block}input,select{display:block;width:100%;min-width:0;height:44px;font:inherit;font-size:1rem;color:var(--cl);background:#2c271f;border:1px solid #847761;padding:0 9px;border-radius:0;color-scheme:dark}
+.par{display:grid;grid-template-columns:1fr 62px}.par select{padding:0 4px}
+[aria-invalid]{border:2px solid #ff7b63}:focus-visible{outline:3px solid #7cc4ff;outline-offset:2px}#erro{color:#ff9d8a;font-weight:700}
+.filme{list-style:none;margin:0;padding:22px 10px;background:#060504;display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:24px 8px;background-image:repeating-linear-gradient(90deg,transparent 0 8px,#d9cdb7 8px 18px,transparent 18px 26px),repeating-linear-gradient(90deg,transparent 0 8px,#d9cdb7 8px 18px,transparent 18px 26px);background-size:100% 9px;background-position:0 6px,0 calc(100% - 6px);background-repeat:no-repeat}
+.filme li{background:#3a3225;padding:10px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.filme li.s{background:var(--am);color:#1b1306}.filme li.e{background:var(--cl);color:#1b1306}
+.filme small{font-size:.84rem}.filme b{font-size:1.15rem;white-space:nowrap}.filme span{font-size:.95rem}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 18px;margin:16px 8px 0 0;border:2px solid var(--am);background:none;color:var(--am);cursor:pointer}button.p{background:var(--am);color:#1b1306}
+.col{display:grid;gap:10px 40px}@media(min-width:800px){.col{grid-template-columns:1fr 1fr}}
+pre{white-space:pre-wrap;font:inherit;border-left:3px solid var(--am);padding:2px 0 2px 14px;margin:18px 0;overflow-wrap:anywhere}
+h2{font-size:1.25rem;margin:22px 0 6px;color:var(--am)}h3{font-size:1rem;margin:14px 0 2px}p{margin:0 0 10px}
+footer{border-top:1px solid #4b4335;font-size:.9rem}a{color:var(--am)}footer a{display:inline-block;padding:8px 16px 8px 0}
+@media print{body,.filme,.filme li,.filme li.s,.filme li.e{background:#fff;color:#000}form,button,.texto,footer,.filme{background-image:none}form,button,.texto,footer{display:none}.filme li{border:1px solid #000}.res b,h1{color:#000}}
+</style>
+</head>
+<body>
+<header><h1>Sinal e parcelas até o dia do evento</h1><p class="res" id="res" aria-live="polite"></p></header>
+<main>
+<form onsubmit="return false">
+  <label>Valor do pacote (R$)<input id="total" data-g inputmode="decimal" value="3000"></label>
+  <label>Sinal<span class="par"><input id="sinal" data-g inputmode="decimal" value="30"><select id="tipo" data-g aria-label="Sinal em porcentagem ou reais"><option value="p">%<option value="r">R$</select></span></label>
+  <label>Fecha o contrato em<input id="ini" type="date"></label>
+  <label>Dia do evento<input id="fim" data-g type="date"></label>
+  <label>Quitar quantos dias antes<input id="antes" data-g inputmode="numeric" value="7"></label>
+  <label>Dia do vencimento<input id="dia" data-g inputmode="numeric" value="10"></label>
+  <label>Parcelas<select id="n" data-g></select></label>
+  <label>Nome do cliente<input id="nome" data-g maxlength="60" placeholder="Opcional"></label>
+</form>
+<p id="erro" role="alert" hidden></p>
+<ol class="filme" id="filme"></ol>
+<button class="p" id="cop">Copiar mensagem</button><button id="ics">Pôr as datas no calendário</button><button id="imp">Imprimir</button>
+<div class="texto col">
+<div><h2>Mensagem para o cliente</h2><pre id="msg"></pre>
+  <h2>Como a conta é feita</h2>
+  <p>O sinal é pago no fechamento. As parcelas vencem no dia escolhido de cada mês, a partir do primeiro vencimento depois do fechamento, e param na data limite. O saldo é dividido em partes iguais. Se sobrar centavo, ele vai nas primeiras parcelas.</p>
+  <h2>Um exemplo</h2>
+  <p>Pacote de R$ 3.000 fechado em 5 de março, evento em 20 de agosto, sinal de 30% e vencimento no dia 10. O sinal é R$ 900 e restam R$ 2.100. Quitando até 13 de agosto cabem 6 parcelas, de março a agosto, de R$ 350. Os valores são só exemplo.</p></div>
+<div><h2>Dúvidas</h2>
+  <h3>Não cabe nenhuma parcela. E agora?</h3><p>O saldo aparece inteiro na data limite. Isso acontece quando o evento está perto demais do fechamento.</p>
+  <h3>O mês não tem dia 31. Quando vence?</h3><p>No último dia daquele mês. Em abril, por exemplo, dia 30.</p>
+  <h3>Tem juros?</h3><p>Não. A divisão é simples. Se você cobra acréscimo para parcelar, ponha o valor já com o acréscimo.</p>
+  <p>A ferramenta organiza datas e valores. As regras de desistência e remarcação ficam no seu contrato.</p></div>
+</div>
+</main>
+<footer><p>Roda no seu aparelho: nada do que você digita é enviado. O último preenchimento fica guardado só neste navegador.</p><p><a href="/">Mais ferramentas grátis</a> </p></footer>
+<script id="calc">
+// Números em reais: aceita "1.234,56", "1234.56" e "R$ 50". Vazio = null; inválido, negativo ou enorme = NaN.
+function num(s){
+  s=String(s==null?'':s).replace(/R\$|\s/g,'');
+  if(!s)return null;
+  if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  if(!/^(\d+\.?\d*|\.\d+)$/.test(s))return NaN;
+  const n=Number(s);
+  return n>10000000?NaN:n;
+}
+const cent=v=>Math.round(Number((v*100).toFixed(4)));
+function brl(c){
+  const a=Math.abs(Math.round(c)),i=String(Math.floor(a/100)).replace(/\B(?=(\d{3})+$)/g,'.');
+  return (c<0?'-':'')+'R$\u00a0'+i+','+String(a%100).padStart(2,'0');
+}
+// Datas sempre em AAAA-MM-DD, contadas em UTC para não escorregar com fuso.
+const dataOk=s=>/^20\d\d-\d\d-\d\d$/.test(s||'')&&!isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+const maisDias=(s,n)=>new Date(Date.parse(s)+n*864e5).toISOString().slice(0,10);
+const diaSem=s=>new Date(s).getUTCDay();
+const br=s=>s.split('-').reverse().join('/');
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function vencimentos(ini,limite,dia){
+  const v=[];let [a,m]=ini.split('-').map(Number);
+  for(let i=0;i<61;i++){
+    const u=new Date(Date.UTC(a,m,0)).getUTCDate(),d=a+'-'+String(m).padStart(2,'0')+'-'+String(Math.min(dia,u)).padStart(2,'0');
+    if(d>limite)break;
+    if(d>ini)v.push(d);
+    if(++m>12){m=1;a++}
+  }
+  return v.slice(0,60);
+}
+function plano(d){ // total, sinal, tipo p|r, ini, fim, antes, dia, n ('' = o máximo)
+  const t=num(d.total),s=num(d.sinal),an=num(d.antes)||0,dia=num(d.dia);
+  if(!t)return{erro:'Digite o valor do pacote, só com números.',campo:'total'};
+  if(Number.isNaN(s))return{erro:'Confira o sinal: use só números.',campo:'sinal'};
+  const total=cent(t),sinal=d.tipo==='r'?cent(s||0):Math.round(total*(s||0)/100);
+  if(sinal>total)return{erro:'O sinal passou do valor do pacote.',campo:'sinal'};
+  if(!dataOk(d.ini))return{erro:'Escolha a data do fechamento.',campo:'ini'};
+  if(!dataOk(d.fim))return{erro:'Escolha a data do evento.',campo:'fim'};
+  if(d.fim<=d.ini)return{erro:'O evento precisa ser depois do fechamento.',campo:'fim'};
+  if(Number.isNaN(num(d.antes))||an%1||an>365)return{erro:'Use um número inteiro de dias, de 0 a 365.',campo:'antes'};
+  if(!(dia>=1&&dia<=31)||dia%1)return{erro:'O dia do vencimento vai de 1 a 31.',campo:'dia'};
+  const limite=maisDias(d.fim,-an);
+  if(limite<d.ini)return{erro:'A data limite ficou antes do fechamento. Diminua os dias de antecedência.',campo:'antes'};
+  const saldo=total-sinal,v=vencimentos(d.ini,limite,dia),max=v.length;
+  const n=Math.min(Number(d.n)||max,max),datas=!saldo?[]:n?v.slice(0,n):[limite],q=datas.length;
+  const base=q?Math.floor(saldo/q):0,sobra=q?saldo%q:0;
+  return{total,sinal,saldo,limite,max,parcelas:datas.map((x,i)=>({data:x,valor:base+(i<sobra?1:0)}))};
+}
+function calendario(p,nome,carimbo){
+  const t=s=>s.replace(/[\\;,]/g,c=>'\\'+c).replace(/[\r\n]+/g,' ');
+  const ev=p.parcelas.map((x,i)=>['BEGIN:VEVENT','UID:'+carimbo+'-'+i+'@sinal-e-parcelas','DTSTAMP:'+carimbo,'DTSTART;VALUE=DATE:'+x.data.replace(/-/g,''),'SUMMARY:'+t(`Receber ${i+1}/${p.parcelas.length}${nome?' de '+nome:''}: ${brl(x.valor).replace('\u00a0',' ')}`),'END:VEVENT'].join('\r\n'));
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sinal-e-parcelas//PT','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR',''].join('\r\n');
+}
+</script>
+<script>
+const CHAVE='sinal-e-parcelas-fotografo';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const memoria={ler(){try{return JSON.parse(localStorage.getItem(CHAVE))}catch(e){return null}},gravar(o){try{localStorage.setItem(CHAVE,JSON.stringify(o))}catch(e){}},apagar(){try{localStorage.removeItem(CHAVE)}catch(e){}}};
+function campos(){const o={};$$('[data-g]').forEach(e=>o[e.id]=e.type==='checkbox'?e.checked:e.value);return o}
+function preencher(o){for(const k in o){const e=document.getElementById(k);if(e&&e.matches('[data-g]')){if(e.type==='checkbox')e.checked=!!o[k];else e.value=o[k]}}}
+function marcaErro(r){$$('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));$('#erro').textContent=r.erro||'';$('#erro').hidden=!r.erro;if(r.erro&&r.campo)$('#'+r.campo).setAttribute('aria-invalid','true')}
+async function copiar(t,b){let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  const v=b.dataset.r||(b.dataset.r=b.textContent);b.textContent=ok?'Copiado':'Não deu para copiar';setTimeout(()=>b.textContent=v,1800)}
+function baixar(blob,nome){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+async function enviar(blob,nome){const f=new File([blob],nome,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}baixar(blob,nome)}
+$('#ini').value=hoje();$('#fim').value=maisDias(hoje(),200);
+const m0=memoria.ler();let querN='',p;
+if(m0){preencher(m0);querN=m0.n||''}
+function tudo(){
+  const d=campos();d.ini=$('#ini').value;d.n=querN;p=plano(d);marcaErro(p);
+  $$('main button').forEach(b=>b.disabled=!!p.erro);$('#ics').disabled=!!p.erro||!p.parcelas.length;
+  if(p.erro){$('#filme').innerHTML='';$('#msg').textContent='';$('#res').textContent='Falta um dado para montar as parcelas.';return}
+  if(+querN>p.max)querN='';
+  $('#n').innerHTML='<option value="">'+(p.max?'O máximo: '+p.max:'Não cabe nenhuma')+'</option>'+[...Array(Math.max(0,p.max-1))].map((_,i)=>`<option>${i+1}</option>`).join('');$('#n').value=querN;
+  const q=p.parcelas.length,v=p.parcelas.map(x=>x.valor),pr=q?(q===1?(p.max?'1 parcela':'saldo único')+' de ':q+' parcelas de ')+brl(v[0]):'';
+  $('#res').innerHTML=(p.sinal?`Sinal de <b>${brl(p.sinal)}</b>`:'Sem sinal')+(q?` e <b>${pr}</b>`:', tudo pago no fechamento')+(q>1&&v[0]!==v[q-1]?` (as últimas, ${brl(v[q-1])})`:'')+'.';
+  const f=[];if(p.sinal)f.push(['s','Sinal',p.sinal,d.ini]);p.parcelas.forEach((x,i)=>f.push(['',p.max?`Parcela ${i+1} de ${q}`:'Saldo',x.valor,x.data]));
+  $('#filme').innerHTML=f.map(x=>`<li class="${x[0]}"><small>${x[1]}</small><b>${brl(x[2])}</b><span>${br(x[3])}</span></li>`).join('')+`<li class="e"><small>Evento</small><b>${br(d.fim)}</b><span>${SEM[diaSem(d.fim)]}</span></li>`;
+  const nome=$('#nome').value.trim();
+  $('#msg').textContent=[`Oi${nome?', '+nome:''}! Segue a forma de pagamento do pacote de ${brl(p.total)}:`,...f.map(x=>`${br(x[3])}: ${x[1].toLowerCase()}, ${brl(x[2])}`),`Evento em ${br(d.fim)}.`+(q?` Tudo quitado até ${br(p.parcelas[q-1].data)}.`:'')].join('\n');
+}
+$$('input,select').forEach(e=>e.addEventListener('input',()=>{if(e.id==='n')querN=e.value;tudo();memoria.gravar({...campos(),n:querN})}));
+$('#cop').onclick=e=>copiar($('#msg').textContent,e.target);$('#imp').onclick=()=>print();
+$('#ics').onclick=()=>baixar(new Blob([calendario(p,$('#nome').value.trim(),new Date().toISOString().replace(/[-:]|\.\d+/g,''))],{type:'text/calendar'}),'parcelas.ics');
+tudo();
+</script>
+</body>
+</html>

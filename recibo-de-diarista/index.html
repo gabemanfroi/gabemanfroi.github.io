@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recibo de diarista: marque os dias e baixe o PDF</title>
+<meta name="description" content="Toque nos dias trabalhados no calendário. O recibo de diarista sai com as datas, o total e o valor por extenso, pronto para assinar e mandar em PDF.">
+<link rel="canonical" href="https://gabemanfroi.github.io/recibo-de-diarista/">
+<meta property="og:title" content="Recibo de diarista: marque os dias e baixe o PDF">
+<meta property="og:description" content="Toque nos dias trabalhados no calendário. O recibo de diarista sai com as datas, o total e o valor por extenso, pronto para assinar e mandar em PDF.">
+<meta property="og:url" content="https://gabemanfroi.github.io/recibo-de-diarista/">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#1f4f8f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4f8f'/%3E%3Cpath d='M8 6h16v20l-4-3-4 3-4-3-4 3z' fill='%23fff4bf'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--az:#1f4f8f;--pap:#fff4bf;--tinta:#1c2b45}
+body{margin:0;background:#f2f6fb;color:var(--tinta);font:16px/1.5 "Trebuchet MS",Verdana,sans-serif}
+header{background-color:#fff;background-image:linear-gradient(90deg,#1f4f8f59 50%,transparent 50%),linear-gradient(#1f4f8f59 50%,transparent 50%);background-size:28px 28px;padding:14px 12px}
+header div{background:#fff;max-width:1040px;margin:auto;padding:10px 14px}
+h1{font-size:clamp(1.3rem,5vw,2rem);line-height:1.15;margin:0;color:var(--az)}header p{margin:4px 0 0}
+main{max-width:1068px;margin:auto;padding:14px;display:grid;gap:22px}
+@media(min-width:860px){main{grid-template-columns:400px 1fr;align-items:start}.texto{grid-column:1/-1}.folha{position:sticky;top:14px}}
+.mes{display:flex;justify-content:space-between;align-items:center}.mes b{font-size:1.1rem}
+button{font:inherit;cursor:pointer;color:inherit}:focus-visible{outline:3px solid #d2461e;outline-offset:2px}
+.mes button{width:44px;height:44px;border:0;background:none;font-size:1.5rem;color:var(--az)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;border-top:2px solid var(--az)}
+.cal span{font-size:.8rem;padding:4px 0}.cal button{height:42px;border:0;border-bottom:1px solid #c6d4e6;background:none;padding:0}
+.cal button[aria-pressed=true]{background:radial-gradient(circle,var(--az) 0 17px,transparent 18px);color:#fff;font-weight:700}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-top:14px}.g .l{grid-column:1/-1}
+label{display:block;font-size:.9rem}input,select{display:block;width:100%;min-width:0;height:44px;border:1px solid #7288a6;background:#fff;color:inherit;font:inherit;padding:0 10px;border-radius:3px;margin-top:2px}
+input[type=checkbox]{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin:0 8px 0 0}[aria-invalid]{border:2px solid #b3261e}
+summary{cursor:pointer;padding:12px 0;color:var(--az);font-weight:700}
+#erro{color:#9c1c14;font-weight:700;margin:12px 0 0}
+.recibo{background:var(--pap);padding:22px 18px 16px;font-family:"Courier New",monospace;border-top:3px dashed #b79f3c;box-shadow:0 2px 0 #d9c569,0 5px 0 #fff4bf,0 7px 0 #d9c569;overflow-wrap:anywhere}
+.topo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline;border-bottom:2px solid var(--tinta);padding-bottom:8px}.topo b{font-size:1.35rem;letter-spacing:.12em}.topo strong{font-size:1.35rem;white-space:nowrap}
+.recibo table{width:100%;border-collapse:collapse}.recibo td{padding:3px 0;vertical-align:top}.recibo td+td{text-align:right;white-space:nowrap;padding-left:10px}
+.ass{display:block;width:100%;height:96px;touch-action:none;border-bottom:1px solid var(--tinta);cursor:crosshair;margin-top:10px}
+.sub{display:flex;justify-content:space-between;gap:10px;font-size:.88rem}.sub button{border:0;background:none;text-decoration:underline;padding:4px}
+.bts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.bts button{min-height:48px;padding:0 20px;border:2px solid var(--az);background:#fff;color:var(--az);font-weight:700;border-radius:3px}.bts .p{background:var(--az);color:#fff;flex:1 1 200px}
+.texto{max-width:66ch}h2{font-size:1.25rem;color:var(--az);margin:26px 0 6px}h3{font-size:1rem;margin:14px 0 2px}p{margin:0 0 10px}
+footer{border-top:1px solid #b9c9dd;padding:18px 14px;max-width:1068px;margin:20px auto 0;font-size:.9rem}a{color:var(--az)}footer a{display:inline-block;padding:8px 16px 8px 0}
+</style>
+</head>
+<body>
+<header><div><h1>Recibo de diarista</h1><p>Toque nos dias trabalhados.<br><b id="tt"></b></p></div></header>
+<main>
+<section aria-label="Dados do recibo">
+  <div class="mes"><button id="ant" aria-label="Mês anterior">‹</button><b id="nmes" aria-live="polite"></b><button id="prox" aria-label="Próximo mês">›</button></div>
+  <div class="cal" id="cal"></div>
+  <div class="g">
+    <label>Valor da diária (R$)<input id="diaria" data-g inputmode="decimal" value="150"></label>
+    <label>Passagem por dia (R$)<input id="passagem" data-g inputmode="decimal" value="10"></label>
+    <label class="l">Quem pagou<input id="pagou" data-g maxlength="80" value="Nome do cliente"></label>
+    <label class="l">Quem recebeu<input id="recebeu" data-g maxlength="80" value="Seu nome"></label>
+  </div>
+  <p id="erro" role="alert" hidden></p>
+  <details><summary>CPF, cidade, extra e forma de pagamento</summary><div class="g">
+    <label>CPF de quem pagou<input id="cpf1" maxlength="18" inputmode="numeric"></label>
+    <label>CPF de quem recebeu<input id="cpf2" maxlength="18" inputmode="numeric"></label>
+    <label>Cidade<input id="cidade" data-g maxlength="50"></label>
+    <label>Data do recibo<input id="data" type="date"></label>
+    <label>Extra: o que foi<input id="extrat" maxlength="50" placeholder="Lavar o tapete"></label>
+    <label>Extra: valor (R$)<input id="extra" inputmode="decimal"></label>
+    <label>Serviço<input id="serv" data-g maxlength="40" value="faxina"></label>
+    <label>Pago em<select id="forma" data-g><option>Pix<option>dinheiro<option>transferência</select></label>
+    <label class="l"><input type="checkbox" id="vias" data-g>Duas vias na mesma folha</label>
+  </div></details>
+</section>
+<section class="folha" aria-label="Recibo">
+  <div class="recibo"><div id="rec"></div>
+    <canvas class="ass" id="ass" aria-label="Área para assinar com o dedo"></canvas>
+    <div class="sub"><span id="nomeass"></span><button id="limpa">Apagar assinatura</button></div>
+    <small>Assine com o dedo aqui em cima ou deixe em branco para assinar no papel.</small></div>
+  <div class="bts"><button class="p" id="pdf">Salvar recibo em PDF</button><button id="cop">Copiar texto</button><button id="novo">Limpar tudo</button></div>
+</section>
+<section class="texto">
+  <h2>Como a conta é feita</h2>
+  <p>Dias marcados × (diária + passagem) + extra. O valor por extenso é escrito a partir desse total, já com os centavos.</p>
+  <h2>Um exemplo</h2>
+  <p>4 dias de faxina, diária de R$ 150,00 e R$ 10,00 de passagem: 4 × 150 = 600, mais 4 × 10 = 40. O recibo sai de R$ 640,00, “seiscentos e quarenta reais”. Os valores são só exemplo, troque pelos seus.</p>
+  <h2>Dúvidas</h2>
+  <h3>Trabalhei em dois meses. Faço como?</h3><p>Um recibo por mês. Ao trocar o mês no calendário, a marcação recomeça.</p>
+  <h3>Quem assina?</h3><p>Quem recebeu o dinheiro. Quem pagou guarda o recibo assinado.</p>
+  <h3>Um dia teve preço diferente. Dá para colocar?</h3><p>Dá: deixe a diária normal e lance a diferença no campo “Extra”. Se o dia custou menos, faça um recibo separado para ele.</p>
+  <p>O recibo só registra um pagamento feito. Ele não é nota fiscal nem contrato.</p>
+</section>
+</main>
+<footer><p>Roda no seu aparelho: nada do que você digita é enviado. O último preenchimento fica guardado só neste navegador.</p><p><a href="/">Mais ferramentas grátis</a> </p></footer>
+<script id="calc">
+// Números em reais: aceita "1.234,56", "1234.56" e "R$ 50". Vazio = null; inválido, negativo ou enorme = NaN.
+function num(s){
+  s=String(s==null?'':s).replace(/R\$|\s/g,'');
+  if(!s)return null;
+  if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  if(!/^(\d+\.?\d*|\.\d+)$/.test(s))return NaN;
+  const n=Number(s);
+  return n>10000000?NaN:n;
+}
+const cent=v=>Math.round(Number((v*100).toFixed(4)));
+function brl(c){
+  const a=Math.abs(Math.round(c)),i=String(Math.floor(a/100)).replace(/\B(?=(\d{3})+$)/g,'.');
+  return (c<0?'-':'')+'R$\u00a0'+i+','+String(a%100).padStart(2,'0');
+}
+// Datas sempre em AAAA-MM-DD, contadas em UTC para não escorregar com fuso.
+const dataOk=s=>/^20\d\d-\d\d-\d\d$/.test(s||'')&&!isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+const maisDias=(s,n)=>new Date(Date.parse(s)+n*864e5).toISOString().slice(0,10);
+const diaSem=s=>new Date(s).getUTCDay();
+const br=s=>s.split('-').reverse().join('/');
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const UN=['','um','dois','três','quatro','cinco','seis','sete','oito','nove','dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'];
+const DZ=['','','vinte','trinta','quarenta','cinquenta','sessenta','setenta','oitenta','noventa'];
+const CT=['','cento','duzentos','trezentos','quatrocentos','quinhentos','seiscentos','setecentos','oitocentos','novecentos'];
+function ate999(n){
+  if(n===100)return 'cem';
+  const p=[];if(n>=100)p.push(CT[Math.floor(n/100)]);n%=100;
+  if(n>=20){p.push(DZ[Math.floor(n/10)]);n%=10}
+  if(n)p.push(UN[n]);
+  return p.join(' e ');
+}
+function inteiro(n){
+  const g=[[Math.floor(n/1e9),'bilhão','bilhões'],[Math.floor(n/1e6)%1000,'milhão','milhões'],[Math.floor(n/1000)%1000,'mil','mil'],[n%1000,'','']].filter(x=>x[0]);
+  return g.map((x,i)=>{
+    const t=x[1]==='mil'&&x[0]===1?'mil':(ate999(x[0])+' '+(x[0]===1?x[1]:x[2])).trim();
+    const liga=i===g.length-1&&i>0&&(x[0]<100||x[0]%100===0)?'e ':'';
+    return liga+t;
+  }).join(' ');
+}
+function extenso(c){
+  const r=Math.floor(c/100),k=c%100,p=[];
+  if(r)p.push(inteiro(r)+(r>=1e6&&r%1e6===0?' de':'')+(r===1?' real':' reais'));
+  if(k)p.push(inteiro(k)+(k===1?' centavo':' centavos'));
+  return p.join(' e ')||'zero real';
+}
+function listaDias(ds){ // ['2026-12-04',...] do mesmo mês
+  const n=[...ds].sort().map(d=>+d.slice(8)),[a,m]=ds[0].split('-');
+  return (n.length>1?'nos dias '+n.slice(0,-1).join(', ')+' e '+n[n.length-1]:'no dia '+n[0])+' de '+MES[m-1]+' de '+a;
+}
+function recibo(d){ // dias[], diaria, passagem, extra (textos)
+  const v={diaria:num(d.diaria),passagem:num(d.passagem),extra:num(d.extra)};
+  for(const k in v)if(Number.isNaN(v[k]))return{erro:'Confira este valor: use só números, como 150 ou 150,50.',campo:k};
+  if(!d.dias.length)return{erro:'Toque em pelo menos um dia trabalhado.'};
+  if(!v.diaria)return{erro:'Digite o valor da diária.',campo:'diaria'};
+  const q=d.dias.length,sd=q*cent(v.diaria),sp=q*cent(v.passagem||0),ex=cent(v.extra||0),total=sd+sp+ex;
+  return{q,diarias:sd,passagens:sp,extra:ex,total,ext:extenso(total)};
+}
+</script>
+<script src="jspdf.umd.min.js" defer></script>
+<script>
+const CHAVE='recibo-de-diarista';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const memoria={ler(){try{return JSON.parse(localStorage.getItem(CHAVE))}catch(e){return null}},gravar(o){try{localStorage.setItem(CHAVE,JSON.stringify(o))}catch(e){}},apagar(){try{localStorage.removeItem(CHAVE)}catch(e){}}};
+function campos(){const o={};$$('[data-g]').forEach(e=>o[e.id]=e.type==='checkbox'?e.checked:e.value);return o}
+function preencher(o){for(const k in o){const e=document.getElementById(k);if(e&&e.matches('[data-g]')){if(e.type==='checkbox')e.checked=!!o[k];else e.value=o[k]}}}
+function marcaErro(r){$$('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));$('#erro').textContent=r.erro||'';$('#erro').hidden=!r.erro;if(r.erro&&r.campo)$('#'+r.campo).setAttribute('aria-invalid','true')}
+async function copiar(t,b){let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  const v=b.dataset.r||(b.dataset.r=b.textContent);b.textContent=ok?'Copiado':'Não deu para copiar';setTimeout(()=>b.textContent=v,1800)}
+function baixar(blob,nome){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+async function enviar(blob,nome){const f=new File([blob],nome,{type:blob.type});if(navigator.canShare&&navigator.canShare({files:[f]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}baixar(blob,nome)}
+const dt=hoje();let ano=+dt.slice(0,4),mes=+dt.slice(5,7)-1,dias=new Set(),atual=null;
+if(+dt.slice(8)<=10){mes--;if(mes<0){mes=11;ano--}}
+const iso=n=>ano+'-'+String(mes+1).padStart(2,'0')+'-'+String(n).padStart(2,'0');
+const ult=()=>new Date(Date.UTC(ano,mes+1,0)).getUTCDate();
+const salvo=memoria.ler();$('#data').value=dt;
+if(salvo)preencher(salvo);else for(let n=1;n<=28;n++)if(diaSem(iso(n))===2)dias.add(iso(n));
+function calendario(){
+  $('#nmes').textContent=MES[mes]+' de '+ano;
+  let h=['D','S','T','Q','Q','S','S'].map(x=>'<span aria-hidden="true">'+x+'</span>').join('');
+  h+='<i></i>'.repeat(diaSem(iso(1)));
+  for(let n=1;n<=ult();n++)h+=`<button data-d="${iso(n)}" aria-pressed="${dias.has(iso(n))}" aria-label="${n}, ${SEM[diaSem(iso(n))]}">${n}</button>`;
+  $('#cal').innerHTML=h;
+}
+const val=i=>$('#'+i).value.trim();
+function dados(){
+  const r=recibo({dias:[...dias],diaria:val('diaria'),passagem:val('passagem'),extra:val('extra')});
+  if(r.erro)return r;
+  const quem=(n,c)=>(val(n)||'________________')+(val(c)?', CPF '+val(c):'');
+  r.frase=`Recebi de ${quem('pagou','cpf1')}${val('cpf1')?',':''} a quantia de ${brl(r.total)} (${r.ext}), referente a ${r.q} ${r.q>1?'diárias':'diária'}${val('serv')?' de '+val('serv'):''} ${listaDias([...dias])}.`;
+  r.linhas=[[`${r.q} × diária de ${brl(r.diarias/r.q)}`,brl(r.diarias)]];
+  if(r.passagens)r.linhas.push([`${r.q} × passagem de ${brl(r.passagens/r.q)}`,brl(r.passagens)]);
+  if(r.extra)r.linhas.push([val('extrat')||'Extra',brl(r.extra)]);
+  const d=dataOk(val('data'))?val('data'):dt;
+  r.local=(val('cidade')?val('cidade')+', ':'')+(+d.slice(8))+' de '+MES[d.slice(5,7)-1]+' de '+d.slice(0,4);
+  r.forma='Pago em '+val('forma')+'.';r.nome=quem('recebeu','cpf2');return r;
+}
+function tudo(){
+  const r=atual=dados();marcaErro(r);$('#pdf').disabled=$('#cop').disabled=!!r.erro;
+  $('#nomeass').textContent=r.nome||'';$('#tt').textContent=r.erro?'Total: –':`Total: ${brl(r.total)} (${r.q} ${r.q>1?'dias':'dia'})`;
+  $('#rec').innerHTML=r.erro?'<div class="topo"><b>RECIBO</b></div><p style="margin:14px 0">'+esc(r.erro)+'</p>':
+  `<div class="topo"><b>RECIBO</b><strong aria-live="polite">${brl(r.total)}</strong></div><p style="margin:12px 0">${esc(r.frase)}</p><table>${r.linhas.map(l=>`<tr><td>${esc(l[0])}</td><td>${l[1]}</td></tr>`).join('')}</table><p style="margin:12px 0 0">${esc(r.forma)}<br>${esc(r.local)}</p>`;
+}
+const mudou=()=>{memoria.gravar(campos());tudo()};
+$('#cal').onclick=e=>{const d=e.target.dataset.d;if(!d)return;dias.has(d)?dias.delete(d):dias.add(d);e.target.setAttribute('aria-pressed',dias.has(d));tudo()};
+const vai=n=>()=>{mes+=n;if(mes<0){mes=11;ano--}if(mes>11){mes=0;ano++}dias.clear();calendario();tudo()};
+$('#ant').onclick=vai(-1);$('#prox').onclick=vai(1);
+$$('input,select').forEach(e=>e.addEventListener('input',mudou));
+// assinatura
+const cv=$('#ass'),cx=cv.getContext('2d');let riscou=false,pt=null;
+function medir(){cv.width=cv.clientWidth*2;cv.height=cv.clientHeight*2;cx.scale(2,2);cx.lineWidth=2.2;cx.lineCap=cx.lineJoin='round';cx.strokeStyle='#14224a';riscou=false}
+let largura=0;addEventListener('resize',()=>{if(cv.clientWidth!==largura){largura=cv.clientWidth;medir()}});
+cv.onpointerdown=e=>{pt=[e.offsetX,e.offsetY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!pt)return;cx.beginPath();cx.moveTo(...pt);pt=[e.offsetX,e.offsetY];cx.lineTo(...pt);cx.stroke();riscou=true};
+cv.onpointerup=cv.onpointercancel=()=>pt=null;$('#limpa').onclick=medir;
+const lim=s=>s.replace(/\u00a0/g,' ').replace(/[^\x20-\xff]/g,'');
+function via(doc,y){
+  const r=atual;doc.setTextColor(28,43,69);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('RECIBO',20,y);doc.text(lim(brl(r.total)),190,y,{align:'right'});
+  doc.setLineWidth(.5);doc.line(20,y+4,190,y+4);doc.setFont('helvetica','normal');doc.setFontSize(11.5);y+=13;
+  const t=doc.splitTextToSize(lim(r.frase),170);doc.text(t,20,y,{lineHeightFactor:1.4});y+=t.length*5.7+4;
+  doc.setFontSize(10.5);for(const l of r.linhas){doc.text(lim(l[0]),20,y);doc.text(lim(l[1]),190,y,{align:'right'});y+=5.6}
+  y+=3;doc.text(r.forma,20,y);doc.text(lim(r.local),190,y,{align:'right'});y+=24;
+  if(riscou)doc.addImage(cv.toDataURL('image/png'),'PNG',65,y-20,80,80*cv.height/cv.width);
+  doc.setLineWidth(.25);doc.line(50,y,160,y);doc.text(doc.splitTextToSize(lim(r.nome),105),105,y+5,{align:'center'});
+}
+$('#pdf').onclick=()=>{
+  if(!window.jspdf){$('#erro').hidden=false;$('#erro').textContent='O PDF ainda está carregando. Tente de novo em alguns segundos.';return}
+  const doc=new jspdf.jsPDF();via(doc,26);
+  if($('#vias').checked){doc.setLineDashPattern([2,2],0);doc.line(10,148.5,200,148.5);doc.setLineDashPattern([],0);via(doc,172)}
+  enviar(doc.output('blob'),'recibo-'+iso(1).slice(0,7)+'.pdf');
+};
+$('#cop').onclick=e=>copiar('RECIBO\n'+atual.frase+'\n'+atual.linhas.map(l=>l.join(': ')).join('\n')+'\n'+atual.forma+'\n'+atual.local+'\n'+atual.nome,e.target);
+$('#novo').onclick=()=>{dias.clear();$$('main input').forEach(e=>{if(e.type==='checkbox')e.checked=false;else if(e.id!=='data')e.value=''});$('#serv').value='faxina';memoria.apagar();medir();calendario();tudo()};
+calendario();tudo();largura=cv.clientWidth;medir();
+</script>
+</body>
+</html>
