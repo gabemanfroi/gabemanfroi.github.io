@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de pontos de crochê: correntinhas para qualquer tamanho</title>
+<meta name="description" content="Mude o tamanho da receita de crochê sem perder o desenho. Ponha sua amostra e o múltiplo do ponto: a conta mostra correntinhas, carreiras, medida final e novelos.">
+<link rel="canonical" href="https://gabemanfroi.github.io/calculadora-de-pontos-de-croche/">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fdf3f0;color:#2d1533;font:16px/1.5 Optima,Candara,"Noto Sans",sans-serif}
+header{background:#6a1b5d;color:#fff;padding:18px 14px 30px;position:relative}
+header:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:16px;background:radial-gradient(circle at 16px 16px,#fdf3f0 15px,transparent 15.5px) 0 0/32px 16px}
+header>*{max-width:932px;margin-left:auto;margin-right:auto}
+h1{font-size:1.65rem;line-height:1.15;margin-top:0;margin-bottom:4px}header p{margin:0 auto}
+main,footer{max-width:960px;margin:0 auto;padding:0 14px}
+fieldset{border:0;border-radius:18px;padding:12px;margin:0 0 12px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 12px;min-width:0}
+fieldset>div{min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
+legend{float:left;grid-column:1/-1;font-weight:bold;font-size:1.05rem;padding:0;width:100%}
+.a{background:#ffd9cc}.b{background:#cfeee6}.c{background:#e9dcf5}
+label{font-size:.9rem;line-height:1.2;margin-bottom:3px}
+input{width:100%;height:44px;border:2px solid #6a1b5d;border-radius:12px;font:inherit;font-size:17px;padding:8px 10px;background:#fff;color:#2d1533}
+:focus-visible{outline:3px solid #007a68;outline-offset:1px}
+#saida{background:#fff;border:3px solid #6a1b5d;border-radius:20px;padding:14px;margin-bottom:12px}
+.ops{display:grid;gap:10px}.op{border-radius:14px;background:#fdf3f0;padding:10px 12px}.op.melhor{background:#6a1b5d;color:#fff}
+.op b{font-size:1.45rem;display:block;line-height:1.2}.op small{font-size:.95rem;display:block}
+#resumo{position:sticky;top:0;z-index:2;background:#007a68;color:#fff;font-weight:bold;font-size:1.1rem;margin:0 -14px 12px;padding:8px 14px}#resumo:empty{display:none}
+#leque{width:100%;display:block;margin:12px 0 4px}
+.erro{color:#a3122c;font-weight:bold;margin:0}
+button{border:0;border-radius:24px;background:#007a68;color:#fff;font:bold 1rem Optima,Candara,sans-serif;padding:12px 20px;cursor:pointer;width:100%}button:disabled{opacity:.5}
+h2{color:#6a1b5d;font-size:1.25rem;margin:1.2em 0 .2em}h3{font-size:1rem;margin:.9em 0 0}p{margin:.3em 0 .6em}a{color:#6a1b5d}footer{padding:8px 14px 30px}
+@media(min-width:800px){#resumo{display:none}.grade{display:grid;grid-template-columns:400px 1fr;gap:20px;align-items:start}.ops{grid-template-columns:1fr 1fr}h1{font-size:2.2rem}button{width:auto}}
+</style>
+</head>
+<body>
+<header><h1>Calculadora de pontos de crochê</h1><p>Outro tamanho, mesmo desenho, com as correntinhas certas.</p></header>
+<main>
+<p id="resumo" aria-hidden="true"></p>
+<div class="grade">
+<section aria-label="Ferramenta">
+<fieldset class="a"><legend>1. O tamanho que você quer</legend>
+ <div><label for="larg">Largura (cm)</label><input id="larg" inputmode="decimal" value="90"></div>
+ <div><label for="alt">Altura (cm)</label><input id="alt" inputmode="decimal" value="110"></div></fieldset>
+<fieldset class="b"><legend>2. O ponto da receita</legend>
+ <div><label for="mult">Múltiplo de</label><input id="mult" inputmode="numeric" value="6"></div>
+ <div><label for="mais">mais (pontos)</label><input id="mais" inputmode="numeric" value="1"></div>
+ <div><label for="virar">Correntes para virar</label><input id="virar" inputmode="numeric" value="3"></div>
+ <div><label for="mcar">Carreiras: múltiplo de</label><input id="mcar" inputmode="numeric" value="2"></div></fieldset>
+<fieldset class="c"><legend>3. A sua amostra</legend>
+ <div><label for="ap">Pontos</label><input id="ap" inputmode="decimal" value="15"></div>
+ <div><label for="al">em quantos cm</label><input id="al" inputmode="decimal" value="10"></div>
+ <div><label for="ac">Carreiras</label><input id="ac" inputmode="decimal" value="8"></div>
+ <div><label for="aa">em quantos cm</label><input id="aa" inputmode="decimal" value="10"></div>
+ <div><label for="peso">Peso da amostra (g), se pesou</label><input id="peso" inputmode="decimal" value="6"></div>
+ <div><label for="nov">Novelo (g)</label><input id="nov" inputmode="decimal" value="100"></div></fieldset>
+</section>
+<section id="saida" aria-live="polite">
+ <div id="ops" class="ops"></div><svg id="leque" role="img" aria-label="Repetições do desenho na largura"></svg><p id="resto"></p>
+ <button id="copiar">Copiar resultado</button>
+</section>
+</div>
+<h2>Como a conta é feita</h2>
+<p>Pontos = largura × pontos da amostra ÷ cm da amostra. Esse número quase nunca fecha o desenho, então a página procura o “múltiplo + extra” logo abaixo e logo acima. Correntinhas = pontos + correntes para virar. O fio é o peso da amostra vezes a área da peça ÷ área da amostra.</p>
+<h2>Exemplo resolvido</h2>
+<p>Manta de 90 cm, amostra de 15 pontos em 10 cm: 90 × 15 ÷ 10 = 135 pontos. O ponto pede múltiplo de 6 + 1. Com 22 repetições são 22 × 6 + 1 = 133 pontos (88,7 cm). Com 23 são 139 (92,7 cm). O 133 fica mais perto.</p>
+<h2>Dúvidas</h2>
+<h3>O que é “múltiplo de 6 + 1”?</h3>
+<p>O desenho se repete a cada 6 pontos e precisa de 1 ponto a mais no fim para fechar. Se o seu ponto não tem repetição, como o ponto baixo simples, use múltiplo 1 e mais 0.</p>
+<h3>A receita já soma as correntes de virar no múltiplo. O que faço?</h3>
+<p>Ponha zero em “Correntes para virar”. Muitas receitas dizem “múltiplo de 6 + 4” já contando as 3 de virar. Nesse caso use 6, mais 1, e vire com 3, ou 6, mais 4, e vire com 0. As correntinhas dão o mesmo número.</p>
+<h3>Serve para tricô?</h3>
+<p>Serve para peça reta: ponha zero em “Correntes para virar” e leia correntinhas como pontos na agulha. Peça com cava, gola ou aumento precisa de receita própria para essas partes.</p>
+</main>
+<footer><a href="/">Mais ferramentas grátis</a> · </footer>
+<script id="calc">
+function num(s){s=String(s==null?'':s).trim().replace(/\s/g,'');if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s)?parseFloat(s):NaN}
+function inteiro(n){return n>=0&&Math.floor(n)===n}
+function calcular(o){
+  if(!(o.larg>0&&o.larg<=2000&&o.alt>0&&o.alt<=2000))return{erro:'Largura e altura precisam estar entre 1 e 2.000 cm.'};
+  if(!(inteiro(o.mult)&&o.mult>=1&&o.mult<=500))return{erro:'O múltiplo precisa ser um número inteiro, de 1 a 500.'};
+  if(!(inteiro(o.mais)&&o.mais<=500))return{erro:'Em “mais (pontos)”, use um número inteiro. Se não tiver, ponha 0.'};
+  if(!(inteiro(o.virar)&&o.virar<=20))return{erro:'Correntes para virar: de 0 a 20.'};
+  if(!(inteiro(o.mcar)&&o.mcar>=1&&o.mcar<=500))return{erro:'O múltiplo de carreiras precisa ser inteiro, 1 ou mais.'};
+  if(!(o.ap>0&&o.al>0&&o.ac>0&&o.aa>0&&o.ap<=1000&&o.ac<=1000&&o.al<=500&&o.aa<=500))return{erro:'Confira os números da amostra: todos precisam ser maiores que zero.'};
+  var pcm=o.ap/o.al,ccm=o.ac/o.aa,alvo=o.larg*pcm,k=Math.floor((alvo-o.mais)/o.mult+1e-9),reps=[];
+  if(k>=1)reps.push(k);if(k<1||Math.abs(k*o.mult+o.mais-alvo)>1e-6)reps.push(Math.max(1,k+1));
+  var ops=reps.map(function(r){var p=r*o.mult+o.mais;return{rep:r,pontos:p,correntes:p+o.virar,larg:p/pcm,dif:p/pcm-o.larg}});
+  var m=0;ops.forEach(function(x,i){if(Math.abs(x.dif)<Math.abs(ops[m].dif)-1e-9)m=i});
+  var car=Math.max(1,Math.round(o.alt*ccm/o.mcar))*o.mcar,alt=car/ccm,r={alvo:alvo,ops:ops,melhor:m,carreiras:car,alt:alt};
+  if(o.peso>0){r.gramas=o.peso*(ops[m].larg*alt)/(o.al*o.aa);if(o.nov>0)r.novelos=Math.ceil(r.gramas/o.nov-1e-9)}
+  return r;
+}
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},ids=['larg','alt','mult','mais','virar','mcar','ap','al','ac','aa','peso','nov'],r,o;
+function f(n,c){return n.toLocaleString('pt-BR',{maximumFractionDigits:c==null?1:c})}
+function desenho(op){
+  var n=Math.min(op.rep,40),w=n*20,cores=['#e8603c','#12937f','#8b4fb0','#e0a010'],s='';
+  for(var l=0;l<2;l++)for(var i=0;i<n;i++){var x=i*20+10,y=20+l*18,p='';for(var a=-2;a<=2;a++){var t=a*.5;p+='M'+x+' '+y+'L'+(x+Math.sin(t)*15).toFixed(1)+' '+(y-Math.cos(t)*15).toFixed(1)}s+='<path d="'+p+'" stroke="'+cores[(i+l)%4]+'" stroke-width="2.4" stroke-linecap="round"/>'}
+  $('leque').setAttribute('viewBox','0 0 '+w+' 42');$('leque').style.maxHeight='90px';$('leque').innerHTML=s;
+}
+function atualizar(){
+  o={};ids.forEach(function(i){o[i]=num($(i).value)});r=calcular(o);$('resumo').textContent=r.erro||f(r.ops[r.melhor].correntes)+' correntinhas, '+f(r.carreiras)+' carreiras';$('copiar').disabled=!!r.erro;$('copiar').textContent='Copiar resultado';
+  if(r.erro){$('ops').innerHTML='<p class="erro"></p>';$('ops').firstChild.textContent=r.erro;$('leque').innerHTML='';$('resto').textContent='';return}
+  $('ops').innerHTML=r.ops.map(function(x,i){return'<div class="op'+(i===r.melhor?' melhor':'')+'"><small>'+(i===r.melhor?'Mais perto do que você quer':'Outra opção que fecha o desenho')+'</small><b>'+f(x.correntes)+' correntinhas</b><small>'+f(x.pontos)+' pontos, '+f(x.rep)+' repetições, '+f(x.larg)+' cm de largura</small></div>'}).join('');
+  desenho(r.ops[r.melhor]);
+  $('resto').innerHTML='<b>'+f(r.carreiras)+' carreiras</b> = '+f(r.alt)+' cm de altura.'+(r.gramas?' <b>Fio: cerca de '+f(r.gramas,0)+' g</b>'+(r.novelos?', ou '+f(r.novelos)+(r.novelos>1?' novelos':' novelo')+' de '+f(o.nov)+' g':'')+', sem contar acabamento.':' Pese a amostra para calcular o fio.')+(r.ops[r.melhor].rep>40?' (O desenho mostra só 40 repetições.)':'');
+}
+document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',atualizar)});
+$('copiar').onclick=function(){
+  var x=r.ops[r.melhor],t='Peça de '+f(x.larg)+' x '+f(r.alt)+' cm\n'+x.correntes+' correntinhas ('+x.pontos+' pontos + '+o.virar+' para virar)\n'+x.rep+' repetições de '+o.mult+' + '+o.mais+'\n'+r.carreiras+' carreiras'+(r.gramas?'\nFio: cerca de '+f(r.gramas,0)+' g':''),b=$('copiar');
+  function ok(){b.textContent='Copiado'}
+  function velho(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var c=document.execCommand('copy');a.remove();b.textContent=c?'Copiado':'Não consegui copiar'}
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,velho);else velho();
+};
+atualizar();
+})();
+</script>
+</body>
+</html>

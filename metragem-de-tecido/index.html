@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de metragem de tecido para várias peças, com mapa de corte</title>
+<meta name="description" content="Some peças de tamanhos diferentes, diga quantos kits vai fazer e veja quantos metros de tecido comprar, com o desenho do encaixe na largura do rolo. Grátis.">
+<link rel="canonical" href="https://gabemanfroi.github.io/metragem-de-tecido/">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#d9b98c;color:#2b1c0e;font:16px/1.45 "Avenir Next","Segoe UI",Roboto,sans-serif}
+.fita{height:34px;background:#ffd93b repeating-linear-gradient(90deg,#2b1c0e 0 1px,transparent 1px 10px);background-size:100% 12px;background-repeat:repeat-x;border-bottom:2px solid #2b1c0e;position:relative}
+.fita:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#2b1c0e 0 2px,transparent 2px 50px);height:22px}
+main,footer{max-width:1000px;margin:0 auto;padding:0 14px}
+h1{font-size:1.6rem;line-height:1.15;margin:14px 0 2px}
+.sub{margin:0 0 12px}
+.total{background:#2b1c0e;color:#fff;padding:10px 14px;margin:0 -14px 12px;position:sticky;top:0;z-index:2}
+.total b{font-size:1.5rem;color:#ffd93b}.total span{display:block;font-size:.92rem}
+.area{display:grid;gap:14px}
+.linha{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.linha>div{min-width:0}
+label{display:block;font-size:.84rem;font-weight:600;line-height:1.2;margin-bottom:2px}
+input:not([type=checkbox]){width:100%;height:42px;font:inherit;font-size:16px;padding:7px 8px;border:1.5px solid #6b4a27;background:#fffaf1;color:#2b1c0e}
+:focus-visible{outline:3px solid #0b5fa5;outline-offset:1px}
+.peca{background:#f4e4c8;border:1.5px dashed #6b4a27;padding:9px;margin-bottom:8px;border-left:10px solid var(--c)}
+.peca .topo{display:flex;gap:8px;margin-bottom:6px}.peca .topo div{flex:1;min-width:0}
+.peca .tres{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.peca .tres>div{min-width:0}
+.op{display:flex;align-items:center;gap:8px;font-weight:400;font-size:.92rem;margin:6px 0 0;min-height:28px}.op input{width:20px;height:20px}
+button{font:600 1rem inherit;font-family:inherit;padding:10px 14px;border:1.5px solid #2b1c0e;background:#fffaf1;color:#2b1c0e;cursor:pointer}
+.x{align-self:end;height:42px}.forte{background:#2b1c0e;color:#fff}
+.mapa{background:#fffaf1;border:1.5px solid #6b4a27;padding:10px}
+.mapa svg{display:block;width:100%;max-height:680px}
+.erro{color:#ffb4a6}
+h2{font-size:1.2rem;margin:1.2em 0 .2em}h3{font-size:1rem;margin:.8em 0 0}p{margin:.3em 0 .6em}a{color:#4a1d00}footer{padding:8px 14px 30px}
+@media(min-width:820px){.area{grid-template-columns:430px 1fr;align-items:start}h1{font-size:2.1rem}.total{margin:0 0 14px}}
+@media print{.fita,.sub,.entradas,.texto,footer,button{display:none}body{background:#fff}.total{position:static;background:#fff;color:#000}.total b{color:#000}.area{display:block}}
+</style>
+</head>
+<body>
+<div class="fita" aria-hidden="true"></div>
+<main>
+<h1>Calculadora de metragem de tecido</h1>
+<p class="sub">Ponha as peças do kit e veja quanto comprar e como riscar.</p>
+<div class="total" id="total" aria-live="polite"></div>
+<div class="area">
+<section class="entradas" aria-label="Ferramenta">
+ <div class="linha">
+  <div><label for="larg">Largura útil (cm)</label><input id="larg" inputmode="decimal" value="140"></div>
+  <div><label for="kits">Quantos kits</label><input id="kits" inputmode="numeric" value="6"></div>
+  <div><label for="cost">Costura por lado (cm)</label><input id="cost" inputmode="decimal" value="1"></div>
+  <div><label for="folga">Folga no corte (cm)</label><input id="folga" inputmode="decimal" value="0"></div>
+  <div><label for="enc">Encolhe (%)</label><input id="enc" inputmode="decimal" value="0"></div>
+  <div><label for="preco">R$ por metro</label><input id="preco" inputmode="decimal" placeholder="opcional"></div>
+ </div>
+ <div id="pecas"></div>
+ <button id="mais">+ Outra peça</button>
+</section>
+<section class="mapa"><div id="desenho"></div><p id="legenda"></p><button class="forte" id="imprimir">Imprimir mapa</button></section>
+</div>
+<div class="texto">
+<h2>Como a conta é feita</h2>
+<p>Cada peça ganha a margem de costura dos dois lados. A página testa várias ordens de encaixe na largura do rolo e fica com a mais curta. Se o tecido encolhe, o comprimento é dividido por (1 − encolhimento). O resultado sobe para o próximo múltiplo de 10 cm.</p>
+<h2>Exemplo resolvido</h2>
+<p>12 guardanapos de 38 × 38 cm com 1 cm de costura viram quadrados de 40 cm. Em 140 cm de largura cabem 3 por fileira (3 × 40 = 120). São 4 fileiras: 4 × 40 = 160 cm, ou 1,60 m.</p>
+<h2>Dúvidas</h2>
+<h3>Qual largura eu coloco?</h3>
+<p>Meça o tecido de ourela a ourela e desconte as ourelas. Se for lavar antes de cortar, desconte também o que ele encolher na largura.</p>
+<h3>Quando devo desmarcar “pode girar”?</h3>
+<p>Quando a estampa tem pé e cabeça, o tecido tem pelo ou brilho com direção, ou a peça precisa seguir o fio. O comprimento da peça fica no sentido do comprimento do rolo.</p>
+<h3>Serve para molde com curva?</h3>
+<p>Serve como estimativa para mais: use o retângulo que envolve o molde. Encaixando as curvas à mão você pode gastar menos.</p>
+</div>
+</main>
+<footer><a href="/">Mais ferramentas grátis</a> · </footer>
+<script id="calc">
+function num(s){s=String(s==null?'':s).trim().replace(/\s/g,'');if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s)?parseFloat(s):NaN}
+function encaixar(ps,W,modo){ // linha de contorno: cada peça vai no ponto mais baixo possível
+  var ceu=[{x:0,y:0,w:W}],L=0,itens=[],E=1e-7;
+  for(var n=0;n<ps.length;n++){
+    var p=ps[n],ops=[[p.w,p.h,false]],melhor=null;
+    if(p.gira&&p.w!==p.h){if(modo===1)ops=[[p.h,p.w,true],[p.w,p.h,false]];else ops.push([p.h,p.w,true])}
+    for(var o=0;o<ops.length;o++){var w=ops[o][0],h=ops[o][1];if(w>W+E)continue;
+      for(var i=0;i<ceu.length;i++){var x=ceu[i].x;if(x+w>W+E)break;var y=0,falta=w,j=i;while(falta>E&&j<ceu.length){y=Math.max(y,ceu[j].y);falta-=ceu[j].w;j++}
+        var nota=modo===0?y+h:y;
+        if(!melhor||nota<melhor.nota-E){melhor={nota:nota,x:x,y:y,w:w,h:h,g:ops[o][2]}}}
+      if(modo===1&&melhor)break;
+    }
+    if(!melhor)return null;
+    itens.push({x:melhor.x,y:melhor.y,w:melhor.w,h:melhor.h,id:p.id,girada:melhor.g});L=Math.max(L,melhor.y+melhor.h);
+    var novo=[],a=melhor.x,b=melhor.x+melhor.w,pos=false;
+    ceu.forEach(function(s){var s0=s.x,s1=s.x+s.w;if(s0<a-E)novo.push({x:s0,y:s.y,w:Math.min(s1,a)-s0});if(!pos&&s1>a+E){novo.push({x:a,y:melhor.y+melhor.h,w:melhor.w});pos=true}if(s1>b+E){var ini=Math.max(s0,b);novo.push({x:ini,y:s.y,w:s1-ini})}});
+    ceu=[];novo.forEach(function(s){if(s.w<=E)return;var u=ceu[ceu.length-1];if(u&&Math.abs(u.y-s.y)<E)u.w+=s.w;else ceu.push(s)});
+  }
+  return{L:L,itens:itens};
+}
+function calcular(o){
+  if(!(o.larg>=10&&o.larg<=1000))return{erro:'A largura do tecido precisa estar entre 10 e 1.000 cm.'};
+  if(!(o.kits>=1&&o.kits<=1000))return{erro:'Informe de 1 a 1.000 kits.'};
+  if(!(o.cost>=0&&o.cost<=20))return{erro:'A costura precisa estar entre 0 e 20 cm.'};
+  if(!(o.folga>=0&&o.folga<=20))return{erro:'A folga precisa estar entre 0 e 20 cm.'};
+  if(!(o.enc>=0&&o.enc<=40))return{erro:'O encolhimento precisa estar entre 0 e 40%.'};
+  if(!o.pecas.length)return{erro:'Acrescente pelo menos uma peça.'};
+  var ps=[],area=0,kits=Math.ceil(o.kits),total=0,i;
+  for(i=0;i<o.pecas.length;i++){var p=o.pecas[i],nome=p.nome||'peça '+(i+1);
+    if(!(p.w>0&&p.h>0&&p.w<=5000&&p.h<=5000))return{erro:'Confira as medidas de “'+nome+'”.'};
+    if(!(p.q>=1))return{erro:'Confira a quantidade de “'+nome+'”.'};
+    var w=p.w+2*o.cost,h=p.h+2*o.cost,q=Math.ceil(p.q)*kits;total+=q;
+    if(total>1500)return{erro:'São mais de 1.500 cortes. Divida a encomenda em partes.'};
+    if(w>o.larg+1e-7&&!(p.gira&&h<=o.larg+1e-7))return{erro:'“'+nome+'” com costura não cabe na largura do tecido.'};
+    area+=w*h*q;for(var k=0;k<q;k++)ps.push({w:w+o.folga,h:h+o.folga,id:i,gira:p.gira});
+  }
+  var ordens=[function(a,b){return b.h-a.h||b.w-a.w},function(a,b){return b.w-a.w||b.h-a.h},function(a,b){return b.w*b.h-a.w*a.h||b.h-a.h},function(a,b){return Math.max(b.w,b.h)-Math.max(a.w,a.h)||Math.min(b.w,b.h)-Math.min(a.w,a.h)}],best=null;
+  ordens.forEach(function(f){var s=ps.slice().sort(function(a,b){return f(a,b)||a.id-b.id});[0,1,2].forEach(function(m){var r=encaixar(s,o.larg+o.folga,m);if(r&&(!best||r.L<best.L-1e-7))best=r})});
+  // também testa encaixes em que nenhuma peça gira, que às vezes ganham
+  var fixas=ps.map(function(p){return{w:p.w,h:p.h,id:p.id,gira:p.gira&&p.w>o.larg+o.folga}});
+  ordens.forEach(function(f){var r=encaixar(fixas.slice().sort(function(a,b){return f(a,b)||a.id-b.id}),o.larg+o.folga,0);if(r&&r.L<best.L-1e-7)best=r});
+  var uso=best.L-o.folga;best.itens.forEach(function(t){t.w-=o.folga;t.h-=o.folga});
+  var exato=uso/(1-o.enc/100),compra=Math.ceil(exato/10-1e-6)/10;
+  return{uso:uso,exato:exato,compra:compra,itens:best.itens,aproveita:area/(uso*o.larg),cortes:total,custo:o.preco>0?compra*o.preco:null};
+}
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},CORES=['#d9533c','#2f7f86','#8a5aa8','#c98a10','#4d7a33','#3b62a8','#b14a78','#6d6258'],seq=0;
+function peca(n,w,h,q,g){
+  var i=seq++,d=document.createElement('div');d.className='peca';
+  d.innerHTML='<div class="topo"><div><label for="n'+i+'">Peça</label><input id="n'+i+'" class="n" maxlength="30"></div><button class="x" aria-label="Remover esta peça">Remover</button></div><div class="tres"><div><label for="w'+i+'">Largura (cm)</label><input id="w'+i+'" class="w" inputmode="decimal"></div><div><label for="h'+i+'">Compr. (cm)</label><input id="h'+i+'" class="h" inputmode="decimal"></div><div><label for="q'+i+'">Por kit</label><input id="q'+i+'" class="q" inputmode="numeric"></div></div><label class="op"><input type="checkbox" class="g"'+(g?' checked':'')+'> Pode girar no tecido</label>';
+  d.querySelector('.n').value=n;d.querySelector('.w').value=w;d.querySelector('.h').value=h;d.querySelector('.q').value=q;
+  d.querySelector('.x').onclick=function(){d.remove();atualizar()};$('pecas').appendChild(d);
+}
+function m(n,c){return n.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c})}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function atualizar(){
+  var ds=[].slice.call(document.querySelectorAll('.peca')),ps=ds.map(function(d,i){d.style.setProperty('--c',CORES[i%8]);var v=function(c){return d.querySelector(c)};return{nome:v('.n').value.trim(),w:num(v('.w').value),h:num(v('.h').value),q:num(v('.q').value),gira:v('.g').checked}});
+  var W=num($('larg').value),r=calcular({larg:W,kits:num($('kits').value),cost:num($('cost').value),folga:num($('folga').value),enc:num($('enc').value),preco:num($('preco').value),pecas:ps});
+  if(r.erro){$('total').innerHTML='<span class="erro"></span>';$('total').firstChild.textContent=r.erro;$('desenho').textContent='';$('legenda').textContent='';return}
+  $('total').innerHTML='<b>Compre '+m(r.compra,2)+' m</b>'+(r.custo?' · R$ '+m(r.custo,2):'')+'<span>'+r.cortes+' cortes em '+m(r.uso,1)+' cm de tecido, '+m(r.aproveita*100,0)+'% aproveitado</span>';
+  var H=r.uso,f=Math.max(W,Math.min(H,W*2))/32,s='<svg viewBox="'+(-f*1.3)+' '+(-f*1.8)+' '+(W+f*1.6)+' '+(H+f*2.2)+'" role="img" aria-label="Mapa de corte"><rect width="'+W+'" height="'+H+'" fill="#efe3cd" stroke="#2b1c0e" stroke-width="'+f*.08+'"/><text x="'+W/2+'" y="'+(-f*.5)+'" font-size="'+f+'" text-anchor="middle">largura '+m(W,0)+' cm</text><text transform="translate('+(-f*.35)+' '+H/2+') rotate(-90)" font-size="'+f+'" text-anchor="middle">'+m(H,0)+' cm</text>';
+  r.itens.forEach(function(t){s+='<rect x="'+t.x+'" y="'+t.y+'" width="'+t.w+'" height="'+t.h+'" fill="'+CORES[t.id%8]+'" stroke="#fff" stroke-width="'+f*.09+'"/>';if(Math.min(t.w,t.h)>f*1.3)s+='<text x="'+(t.x+t.w/2)+'" y="'+(t.y+t.h/2+f*.35)+'" font-size="'+f+'" fill="#fff" font-weight="bold" text-anchor="middle">'+(t.id+1)+(t.girada?'↻':'')+'</text>'});
+  $('desenho').innerHTML=s+'</svg>';
+  $('legenda').innerHTML=ps.map(function(p,i){return'<b style="color:'+CORES[i%8]+'">■</b> '+(i+1)+': '+esc(p.nome||'Peça '+(i+1))}).join(' &nbsp; ')+'. Medidas com costura. ↻ = girada.';
+}
+peca('Frente e verso','30','22','2',true);peca('Forro','30','20','2',true);peca('Alça','8','40','1',false);
+document.querySelector('.entradas').addEventListener('input',atualizar);
+$('mais').onclick=function(){peca('','20','20','1',true);atualizar()};$('imprimir').onclick=function(){window.print()};
+atualizar();
+})();
+</script>
+</body>
+</html>

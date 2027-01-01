@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Molde de letras para imprimir em tamanho real, na altura que você quiser</title>
+<meta name="description" content="Digite o nome, escolha a altura da letra em cm e baixe o molde em PDF A4 tamanho real. Letra maior que a folha sai dividida com marca de emenda. Para feltro, EVA e tecido.">
+<link rel="canonical" href="https://gabemanfroi.github.io/molde-de-letras-para-imprimir/">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Trebuchet MS",Verdana,sans-serif;color:#13332c;background:#fff8ea}
+.mesa{background-color:#0f5b4c;background-image:linear-gradient(#2b7565 1px,transparent 1px),linear-gradient(90deg,#2b7565 1px,transparent 1px);background-size:20px 20px;color:#fff;padding:16px 14px 20px}
+.dentro{max-width:960px;margin:0 auto}
+h1{font-size:1.6rem;line-height:1.15;margin:0 0 4px}
+.mesa p{margin:0 0 10px}
+#nomeSvg{display:block;width:100%;height:170px}
+.painel{background:#fff8ea;color:#13332c;border-radius:16px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.painel>*{min-width:0}.todo{grid-column:1/-1}
+label{font-weight:bold;font-size:.9rem;display:block}
+input:not([type=checkbox]),select{width:100%;height:44px;font:inherit;font-size:17px;padding:8px 10px;border:2px solid #13332c;border-radius:10px;background:#fff;color:#13332c}
+.op{display:flex;gap:9px;align-items:center;font-weight:normal;min-height:34px}.op input{width:22px;height:22px;flex:none;accent-color:#0f5b4c}
+:focus-visible{outline:3px solid #e0652b;outline-offset:2px}
+button{font:bold 1.05rem "Trebuchet MS",sans-serif;background:#ffd447;color:#13332c;border:2px solid #13332c;border-radius:12px;padding:12px;width:100%;cursor:pointer;box-shadow:0 4px 0 #13332c}
+button:disabled{opacity:.5}
+#res{font-weight:bold;margin:0}
+.erro{color:#a5230f}
+.corpo{max-width:960px;margin:0 auto;padding:12px 14px 30px}
+#folhas{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+#folhas svg{width:96px;background:#fff;border:1px solid #13332c;box-shadow:3px 3px 0 #d8c9a5}
+h2{font-size:1.25rem;margin:1.2em 0 .3em;color:#0f5b4c}h3{font-size:1rem;margin:.9em 0 0}p{margin:.3em 0 .6em}a{color:#0b5546}
+@media(min-width:760px){.painel{grid-template-columns:2fr 1fr 1.3fr 1fr}h1{font-size:2.2rem}#nomeSvg{height:230px}#folhas svg{width:120px}}
+</style>
+</head>
+<body>
+<div class="mesa"><div class="dentro">
+<h1>Molde de letras para imprimir</h1><p>Digite o nome e a altura. O PDF sai em tamanho real.</p>
+<svg id="nomeSvg" role="img" aria-label="Como o nome fica"></svg>
+<section class="painel" aria-label="Ferramenta">
+ <div class="todo"><label for="texto">Nome ou palavra</label><input id="texto" value="Helena" maxlength="40" autocomplete="off"></div>
+ <div><label for="altura">Altura da maiúscula (cm)</label><input id="altura" inputmode="decimal" value="12"></div>
+ <div><label for="fonte">Tipo de letra</label><select id="fonte"><option value="redonda" selected>Arredondada</option><option value="reta">Reta grossa</option><option value="serifa">Com serifa</option></select></div>
+ <div><label for="folga">Margem em volta (mm)</label><input id="folga" inputmode="decimal" value="0"></div>
+ <div><label class="op"><input type="checkbox" id="espelho"> Espelhar</label><label class="op"><input type="checkbox" id="repetir"> Repetir iguais</label></div>
+ <p id="res" class="todo" aria-live="polite"></p>
+ <div class="todo"><button id="pdf">Baixar molde em PDF</button></div>
+</section>
+</div></div>
+<div class="corpo">
+<h2>As folhas que vão sair</h2><div id="folhas"></div>
+<h2>Como a conta é feita</h2>
+<p>A página mede a letra H da fonte escolhida e aumenta tudo até o H ter a altura pedida. Acentos e pernas (como no “g”) passam dessa altura. Depois encaixa os contornos em folhas A4 com 1 cm de margem. Letra que não cabe nem deitada é cortada em partes, com 1 cm repetido em cada emenda.</p>
+<h2>Exemplo resolvido</h2>
+<p>Você quer o nome “Ana” com 12 cm e vai costurar virando 5 mm. Ponha altura 12 e margem 5: o A impresso terá 12 cm + 0,5 cm em cima + 0,5 cm embaixo = 13 cm. A linha impressa é a de corte. Margem grande em letra pequena pode fechar o miolo ou juntar o acento: confira no desenho.</p>
+<h2>Dúvidas</h2>
+<h3>Como sei que saiu no tamanho certo?</h3>
+<p>Imprima em 100% ou “tamanho real”, sem “ajustar à página”. Cada folha tem uma régua de 5 cm no rodapé. Se ela medir 5 cm, a letra também está certa.</p>
+<h3>Quando devo espelhar?</h3>
+<p>Quando você risca o molde no avesso do material ou no papel termocolante. Assim a letra fica na posição certa pelo lado direito.</p>
+<h3>Por que só aparece uma letra E se o nome tem dois?</h3>
+<p>Para economizar papel, letras iguais saem uma vez com a indicação “cortar 2x”. Marque “Repetir iguais” se quiser todas.</p>
+<p><small>As fontes são as do seu aparelho, por isso o desenho pode mudar um pouco do celular para o computador. O PDF segue o que aparece na tela.</small></p>
+<footer><a href="/">Mais ferramentas grátis</a> · </footer>
+</div>
+<script src="jspdf.umd.min.js" defer></script>
+<script id="calc">
+function num(s){s=String(s==null?'':s).trim().replace(/\s/g,'');if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s)?parseFloat(s):NaN}
+function fmt(n){return n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})}
+// Contorno de uma imagem de opacidade (0 a 255), com precisão menor que um pixel.
+function tracar(a,w,h){
+  var T=127.5,prox=new Map(),v=function(x,y){return x<0||y<0||x>=w||y>=h?0:a[y*w+x]};
+  function seg(p,q){prox.set(p[2],{p:p,q:q})}
+  function eh(x,y){var A=v(x,y),B=v(x+1,y);return[x+(T-A)/(B-A),y,'h'+x+','+y]}
+  function ev(x,y){var A=v(x,y),B=v(x,y+1);return[x,y+(T-A)/(B-A),'v'+x+','+y]}
+  for(var y=-1;y<h;y++)for(var x=-1;x<w;x++){
+    var c=(v(x,y)>T?8:0)|(v(x+1,y)>T?4:0)|(v(x+1,y+1)>T?2:0)|(v(x,y+1)>T?1:0);
+    if(c===0||c===15)continue;
+    var t=function(){return eh(x,y)},b=function(){return eh(x,y+1)},e=function(){return ev(x,y)},d=function(){return ev(x+1,y)};
+    // interior sempre do mesmo lado do caminho
+    switch(c){case 1:seg(e(),b());break;case 2:seg(b(),d());break;case 3:seg(e(),d());break;case 4:seg(d(),t());break;case 5:seg(e(),t());seg(d(),b());break;case 6:seg(b(),t());break;case 7:seg(e(),t());break;
+      case 8:seg(t(),e());break;case 9:seg(t(),b());break;case 10:seg(t(),d());seg(b(),e());break;case 11:seg(t(),d());break;case 12:seg(d(),e());break;case 13:seg(d(),b());break;case 14:seg(b(),e());break}
+  }
+  var voltas=[];
+  while(prox.size){var k=prox.keys().next().value,ini=k,volta=[];
+    while(prox.has(k)){var s=prox.get(k);prox.delete(k);volta.push([s.p[0]+.5,s.p[1]+.5]);k=s.q[2]}
+    if(volta.length>3&&k===ini)voltas.push(simplificar(volta,.35))}
+  return voltas;
+}
+function alisar(a,w,h){ // média 3x3: tira o serrilhado que o navegador põe nas letras
+  var t=new Float32Array(a.length),r=new Float32Array(a.length),x,y,i;
+  for(y=0;y<h;y++)for(x=0;x<w;x++){i=y*w+x;t[i]=((x?a[i-1]:0)+a[i]+(x<w-1?a[i+1]:0))/3}
+  for(y=0;y<h;y++)for(x=0;x<w;x++){i=y*w+x;r[i]=((y?t[i-w]:0)+t[i]+(y<h-1?t[i+w]:0))/3}
+  return r}
+function simplificar(p,eps){
+  function dp(i,j,sai){var pilha=[[i,j]];while(pilha.length){var s=pilha.pop(),a=p[s[0]],b=p[s[1]%p.length],m=0,q=-1,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);
+    for(var k=s[0]+1;k<s[1];k++){var r=p[k],d=L<1e-9?Math.hypot(r[0]-a[0],r[1]-a[1]):Math.abs(dx*(r[1]-a[1])-dy*(r[0]-a[0]))/L;if(d>m){m=d;q=k}}
+    if(m>eps){sai[q]=1;pilha.push([s[0],q],[q,s[1]])}}}
+  var longe=0,md=0;p.forEach(function(r,i){var d=Math.hypot(r[0]-p[0][0],r[1]-p[0][1]);if(d>md){md=d;longe=i}});
+  var s={};s[0]=1;s[longe]=1;dp(0,longe,s);dp(longe,p.length,s);
+  return p.filter(function(_,i){return s[i]});
+}
+function caixaDe(voltas){var b=[Infinity,Infinity,-Infinity,-Infinity];voltas.forEach(function(v){v.forEach(function(p){b[0]=Math.min(b[0],p[0]);b[1]=Math.min(b[1],p[1]);b[2]=Math.max(b[2],p[0]);b[3]=Math.max(b[3],p[1])})});return b}
+function validar(texto,altura,folga){
+  if(!String(texto).trim())return'Digite um nome ou palavra.';
+  if(!(altura>=1&&altura<=100))return'A altura precisa estar entre 1 e 100 cm.';
+  if(!(folga>=0&&folga<=30))return'A margem precisa estar entre 0 e 30 mm.';
+  return'';
+}
+var AREA={x:10,y:12,w:190,h:260},EMENDA=10;
+// itens: {ch, voltas em mm (canto em 0,0), w, h, qtd}
+function distribuir(itens){
+  var folhas=[],normais=[];
+  itens.forEach(function(it){
+    var gira=false; if((it.w>AREA.w||it.h>AREA.h-5)&&it.h<=AREA.w&&it.w<=AREA.h-5)gira=true;
+    var t=gira?{ch:it.ch,qtd:it.qtd,w:it.h,h:it.w,voltas:it.voltas.map(function(v){return v.map(function(p){return[it.h-p[1],p[0]]})})}:it;
+    if(t.w<=AREA.w&&t.h<=AREA.h-5){normais.push(t);return}
+    var px=AREA.w-EMENDA,py=AREA.h-5-EMENDA,nc=Math.max(1,Math.ceil((t.w-EMENDA)/px)),nl=Math.max(1,Math.ceil((t.h-EMENDA)/py));
+    for(var l=0;l<nl;l++)for(var c=0;c<nc;c++)folhas.push({itens:[{it:t,dx:-c*px,dy:5-l*py}],parte:{l:l+1,c:c+1,nl:nl,nc:nc}});
+  });
+  folhas=folhas.filter(function(f){return segmentos(f).length}); // parte vazia não gasta papel
+  normais.sort(function(a,b){return b.h-a.h});
+  var fs=[];
+  normais.forEach(function(t){
+    var H=t.h+5,ok=false;
+    for(var i=0;i<fs.length&&!ok;i++){var f=fs[i];
+      for(var j=0;j<f.filas.length&&!ok;j++){var q=f.filas[j];if(H<=q.h&&q.x+t.w<=AREA.w){f.itens.push({it:t,dx:q.x,dy:q.y+5});q.x+=t.w+5;ok=true}}
+      if(!ok&&f.y+H<=AREA.h){f.filas.push({y:f.y,h:H,x:t.w+5});f.itens.push({it:t,dx:0,dy:f.y+5});f.y+=H;ok=true}
+    }
+    if(!ok)fs.push({itens:[{it:t,dx:0,dy:5}],filas:[{y:0,h:H,x:t.w+5}],y:H});
+  });
+  return fs.concat(folhas);
+}
+function recortar(p,q,w,h){ // trecho do segmento dentro do retângulo
+  var t0=0,t1=1,dx=q[0]-p[0],dy=q[1]-p[1],c=[[-dx,p[0]],[dx,w-p[0]],[-dy,p[1]],[dy,h-p[1]]];
+  for(var i=0;i<4;i++){var d=c[i][0],r=c[i][1];if(d===0){if(r<0)return null}else{var t=r/d;if(d<0){if(t>t1)return null;t0=Math.max(t0,t)}else{if(t<t0)return null;t1=Math.min(t1,t)}}}
+  return t1-t0<1e-9?null:[[p[0]+t0*dx,p[1]+t0*dy],[p[0]+t1*dx,p[1]+t1*dy]];
+}
+function segmentos(folha){
+  var r=[];folha.itens.forEach(function(o){o.it.voltas.forEach(function(v){for(var i=0;i<v.length;i++){var a=v[i],b=v[(i+1)%v.length],s=recortar([a[0]+o.dx,a[1]+o.dy],[b[0]+o.dx,b[1]+o.dy],AREA.w,AREA.h);if(s)r.push(s)}})});return r;
+}
+function rotulo(it){return it.ch+(it.qtd>1?' (cortar '+it.qtd+'x)':'')}
+function gerarPdf(JsPDF,folhas,info){
+  var doc=new JsPDF({unit:'mm',format:'a4',compress:true});
+  folhas.forEach(function(f,n){
+    if(n)doc.addPage('a4','portrait');
+    doc.setDrawColor(0);doc.setLineWidth(.3);doc.setLineCap('round');
+    segmentos(f).forEach(function(s){doc.line(AREA.x+s[0][0],AREA.y+s[0][1],AREA.x+s[1][0],AREA.y+s[1][1])});
+    doc.setFontSize(9);doc.setTextColor(70);
+    if(f.parte){var p=f.parte,x=AREA.x,y=AREA.y;
+      doc.text('Letra '+rotulo(f.itens[0].it)+': fila '+p.l+' de '+p.nl+', coluna '+p.c+' de '+p.nc+'. Cole sobrepondo até a linha tracejada.',10,9);
+      doc.setLineWidth(.2);doc.setDrawColor(120);doc.setLineDashPattern([2,2],0);
+      if(p.c>1)doc.line(x+EMENDA,y,x+EMENDA,y+AREA.h);if(p.c<p.nc)doc.line(x+AREA.w-EMENDA,y,x+AREA.w-EMENDA,y+AREA.h);
+      if(p.l>1)doc.line(x,y+5+EMENDA,x+AREA.w,y+5+EMENDA);if(p.l<p.nl)doc.line(x,y+AREA.h-EMENDA,x+AREA.w,y+AREA.h-EMENDA);
+      doc.setLineDashPattern([],0);
+    }else f.itens.forEach(function(o){doc.text(rotulo(o.it),AREA.x+o.dx,AREA.y+o.dy-1)});
+    doc.setDrawColor(0);doc.setLineWidth(.3);doc.line(10,283,60,283);doc.line(10,281,10,285);doc.line(60,281,60,285);
+    doc.text('Esta régua tem 5 cm · '+info+' · folha '+(n+1)+' de '+folhas.length,63,284);
+  });
+  return doc;
+}
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},CAP=700,folhas=null,cache={};
+var FONTES={redonda:'bold {}px "Arial Rounded MT Bold","Trebuchet MS",Arial,Roboto,sans-serif',reta:'900 {}px Arial,Helvetica,Roboto,sans-serif',serifa:'bold {}px Georgia,"Times New Roman","Noto Serif",serif'};
+function render(ch,fonte,px,extra){
+  var c=document.createElement('canvas'),x=c.getContext('2d'),f=FONTES[fonte].replace('{}',px);x.font=f;
+  var m=x.measureText(ch),traco=(fonte==='redonda'?px*.035:0)+2*extra,mar=Math.ceil(traco/2+px*.12),w=Math.ceil(Math.abs(m.actualBoundingBoxLeft)+m.actualBoundingBoxRight)+2*mar,A=Math.ceil(m.actualBoundingBoxAscent),D=Math.ceil(Math.max(0,m.actualBoundingBoxDescent));
+  c.width=Math.max(4,w);c.height=A+D+2*mar;x=c.getContext('2d',{willReadFrequently:true});x.font=f;x.lineJoin='round';x.lineCap='round';
+  var ox=mar+Math.max(0,m.actualBoundingBoxLeft),oy=mar+A;
+  x.fillText(ch,ox,oy);if(traco){x.lineWidth=traco;x.strokeText(ch,ox,oy)}
+  var d=x.getImageData(0,0,c.width,c.height).data,a=new Uint8Array(c.width*c.height);for(var i=0;i<a.length;i++)a[i]=d[i*4+3];
+  return{voltas:tracar(alisar(a,c.width,c.height),c.width,c.height).map(function(v){return v.map(function(p){return[p[0]-ox,p[1]-oy]})}),avanco:m.width+(fonte==='redonda'?px*.035:0)};
+}
+function alturaH(fonte){if(!cache[fonte]){var b=caixaDe(render('H',fonte,CAP,0).voltas);cache[fonte]=(b[3]-b[1])/CAP}return cache[fonte]}
+var CORES=['#ff7a59','#ffd447','#7fd1e8','#f7a8c4','#b9e07a'];
+function caminho(vs,dx,dy){return vs.map(function(v){return'M'+v.map(function(p){return(p[0]+dx).toFixed(2)+' '+(p[1]+dy).toFixed(2)}).join('L')+'Z'}).join('')}
+function atualizar(){
+  var texto=$('texto').value.trim().normalize('NFC'),alt=num($('altura').value),folga=num($('folga').value),fonte=$('fonte').value,erro=validar(texto,alt,folga);
+  $('res').className='todo'+(erro?' erro':'');$('pdf').disabled=!!erro;
+  if(erro){$('res').textContent=erro;$('folhas').textContent='';$('nomeSvg').textContent='';folhas=null;return}
+  var escala=alt*10/(alturaH(fonte)*CAP),unicas={},ordem=[],x=0,nome=[],lim=[Infinity,Infinity,-Infinity,-Infinity];
+  Array.from(texto).forEach(function(ch,i){
+    if(/\s/.test(ch)){x+=alt*3.5;return}
+    var u=unicas[ch];
+    if(!u){var r=render(ch,fonte,CAP,folga/escala);if(!r.voltas.length)return;
+      r.voltas=r.voltas.map(function(v){return v.map(function(p){return[p[0]*escala,p[1]*escala]})});
+      u=unicas[ch]={ch:ch,qtd:0,bruto:r.voltas,av:r.avanco*escala,b:caixaDe(r.voltas)};ordem.push(u)}
+    u.qtd++;nome.push('<path fill-rule="evenodd" fill="'+CORES[i%5]+'" d="'+caminho(u.bruto,x,0)+'"/>');
+    lim=[Math.min(lim[0],x+u.b[0]),Math.min(lim[1],u.b[1]),Math.max(lim[2],x+u.b[2]),Math.max(lim[3],u.b[3])];x+=u.av+2*folga;
+  });
+  if(!ordem.length){$('res').textContent='Não consegui desenhar esse texto. Use letras ou números.';$('pdf').disabled=true;return}
+  $('nomeSvg').setAttribute('viewBox',[lim[0],lim[1],lim[2]-lim[0],lim[3]-lim[1]].join(' '));$('nomeSvg').innerHTML=nome.join('');
+  var esp=$('espelho').checked,rep=$('repetir').checked,itens=[];
+  ordem.forEach(function(u){var w=u.b[2]-u.b[0],h=u.b[3]-u.b[1],it={ch:u.ch,w:w,h:h,qtd:rep?1:u.qtd,voltas:u.bruto.map(function(v){return v.map(function(p){var q=p[0]-u.b[0];return[esp?w-q:q,p[1]-u.b[1]]})})};for(var k=0;k<(rep?u.qtd:1);k++)itens.push(it)});
+  folhas=distribuir(itens);
+  $('res').textContent='Nome montado: cerca de '+fmt((lim[2]-lim[0])/10)+' cm de largura. '+folhas.length+(folhas.length>1?' folhas A4.':' folha A4.');
+  $('folhas').innerHTML=folhas.slice(0,24).map(function(f,i){return'<svg viewBox="0 0 210 297" role="img" aria-label="Folha '+(i+1)+'"><path fill="none" stroke="#13332c" stroke-width="1.4" d="'+segmentos(f).map(function(s){return'M'+(s[0][0]+10).toFixed(1)+' '+(s[0][1]+12).toFixed(1)+'L'+(s[1][0]+10).toFixed(1)+' '+(s[1][1]+12).toFixed(1)}).join('')+'"/></svg>'}).join('')+(folhas.length>24?'<p>e mais '+(folhas.length-24)+' folhas</p>':'');
+}
+var espera;document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',function(){clearTimeout(espera);espera=setTimeout(atualizar,150)})});
+$('pdf').onclick=function(){clearTimeout(espera);atualizar();if(folhas)gerarPdf(window.jspdf.jsPDF,folhas,'maiúscula de '+fmt(num($('altura').value))+' cm').save('molde-letras.pdf')};
+atualizar();
+})();
+</script>
+</body>
+</html>

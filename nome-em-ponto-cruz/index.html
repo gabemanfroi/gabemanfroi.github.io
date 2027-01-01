@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nome em ponto cruz: gráfico grátis com acento e tamanho em cm</title>
+<meta name="description" content="Digite o nome e receba o gráfico em ponto cruz, com til, cedilha e acentos. Mostra quantos cm ocupa no seu tecido, se cabe na faixa e gera PDF para imprimir.">
+<link rel="canonical" href="https://gabemanfroi.github.io/nome-em-ponto-cruz/">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#3a2420;font:17px/1.5 Georgia,"Times New Roman",serif;background:#f6efe1;background-image:radial-gradient(#e3d6bd 1.2px,transparent 1.3px);background-size:9px 9px}
+main,footer{max-width:940px;margin:0 auto;padding:0 14px}
+header{background:#a3182c;color:#fff;padding:14px 14px 18px;border-bottom:8px solid #fff;outline:3px dashed #a3182c;outline-offset:-6px;margin-bottom:16px}
+header div{max-width:912px;margin:0 auto}
+h1{font-size:1.65rem;line-height:1.15;margin:0 0 4px}
+header p{margin:0}
+.caixa{background:#fffdf8;border:2px solid #a3182c;padding:14px;margin-bottom:16px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-content:start}
+.campos>div{min-width:0}.todo{grid-column:1/-1}
+label{display:block;font-size:.92rem;font-weight:bold;margin-bottom:2px}
+input,select{width:100%;font:inherit;font-size:17px;padding:8px;border:1px solid #8a6a5c;background:#fff;color:#3a2420;height:44px;border-radius:0}
+input[type=color]{padding:3px}
+#nome{font-size:21px}
+:focus-visible{outline:3px solid #1b5e7a;outline-offset:1px}
+.res{font-size:1.15rem;margin:12px 0 6px}
+.res b{color:#a3182c}
+#grafico{display:block;width:100%;background:#fff;border:1px solid #cdb99b}
+.aviso{margin:6px 0;padding:8px 10px;border-left:5px solid #2d6b3c;background:#edf5ec}
+.aviso.ruim{border-color:#a3182c;background:#fbe9ea}
+button{font:bold 1.05rem Georgia,serif;background:#a3182c;color:#fff;border:0;padding:13px 18px;width:100%;cursor:pointer;margin-top:8px}
+button:disabled{opacity:.45}
+h2{font-size:1.25rem;color:#a3182c;margin:1.2em 0 .3em}h3{font-size:1.02rem;margin:.9em 0 0}p{margin:.3em 0 .6em}
+footer{padding:10px 14px 30px;font-size:.95rem}a{color:#8a1023}
+@media(min-width:760px){.dupla{display:grid;grid-template-columns:330px 1fr;gap:20px}button{width:auto}h1{font-size:2.1rem}}
+</style>
+</head>
+<body>
+<header><div><h1>Nome em ponto cruz</h1><p>Digite o nome, veja o gráfico e o tamanho no seu tecido.</p></div></header>
+<main>
+<section class="caixa dupla" aria-label="Ferramenta">
+<div class="campos">
+ <div class="todo"><label for="nome">Nome (use / para pular linha)</label><input id="nome" value="João" maxlength="60" autocomplete="off"></div>
+ <div><label for="letra">Letra (pontos)</label><select id="letra"><option value="1">Pequena (7)</option><option value="2" selected>Média (14)</option><option value="3">Vazada (21)</option></select></div>
+ <div><label for="borda">Borda</label><select id="borda"><option value="nada">Sem borda</option><option value="linha">Linha</option><option value="pontos">Pontilhada</option><option value="coracao" selected>Corações</option></select></div>
+ <div><label for="tecido">Tecido (ct)</label><select id="tecido"><option value="11">11 (4,3/cm)</option><option value="14" selected>14 (5,5/cm)</option><option value="16">16 (6,3/cm)</option><option value="18">18 (7,1/cm)</option><option value="outro">Eu contei</option></select></div>
+ <div><label for="faixa">Largura livre (cm)</label><input id="faixa" inputmode="decimal" value="30"></div>
+ <div class="todo" id="divConta" hidden><label for="conta">Quantos pontos cabem em 10 cm?</label><input id="conta" inputmode="decimal" value="55"></div>
+ <div><label for="cor1">Cor do nome</label><input id="cor1" type="color" value="#1f5f8b"></div>
+ <div><label for="cor2">Cor da borda</label><input id="cor2" type="color" value="#c2334d"></div>
+</div>
+<div>
+ <p class="res" id="res" aria-live="polite"></p>
+ <canvas id="grafico" role="img" aria-label="Gráfico do nome em ponto cruz"></canvas>
+ <div id="aviso"></div>
+ <button id="pdf">Baixar gráfico em PDF</button>
+</div>
+</section>
+
+<h2>Como a conta é feita</h2>
+<p>Cada quadrinho é um ponto. Tamanho em cm = pontos do gráfico ÷ pontos por cm do tecido. O número “ct” diz quantos pontos cabem em uma polegada (2,54 cm), então um tecido 14 ct tem 14 ÷ 2,54 = 5,5 pontos por cm.</p>
+<p>A linha é o mínimo pela geometria do ponto: duas diagonais na frente e dois lados no avesso. Arremates, trocas de lugar e desmanches entram por sua conta.</p>
+<h2>Exemplo resolvido</h2>
+<p>Um nome com 70 pontos de largura em tecido 14 ct: 70 ÷ 5,51 = 12,7 cm. Numa faixa de 30 cm sobram 17,3 cm, ou seja, comece a 8,6 cm da beirada.</p>
+<h2>Dúvidas</h2>
+<h3>Não sei o “ct” do meu tecido. E agora?</h3>
+<p>Ponha uma régua sobre o tecido, conte quantos quadradinhos cabem em 10 cm e escolha “Eu contei”.</p>
+<h3>O que vem no PDF?</h3>
+<p>O gráfico ampliado, com linhas mais fortes a cada 10 pontos e o centro marcado, e depois o bordado em tamanho real, para pôr em cima do pano antes de começar. Imprima em 100%, sem “ajustar à página”, e confira a régua de 5 cm.</p>
+<h3>Posso vender o que eu bordar com o gráfico?</h3>
+<p>Pode. O alfabeto foi desenhado para esta página e o uso nas suas peças é livre.</p>
+</main>
+<footer><a href="/">Mais ferramentas grátis</a> · </footer>
+<script src="jspdf.umd.min.js" defer></script>
+<script id="calc">
+function num(s){s=String(s==null?'':s).trim().replace(/\s/g,'');if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s)?parseFloat(s):NaN}
+function fmt(n,c){return n.toLocaleString('pt-BR',{minimumFractionDigits:c==null?1:c,maximumFractionDigits:c==null?1:c})}
+// Alfabeto próprio. Linha 0 = topo da maiúscula, 6 = base, 7 e 8 = perna para baixo.
+var LETRAS={
+A:'.###.|#...#|#...#|#####|#...#|#...#|#...#',B:'####.|#...#|#...#|####.|#...#|#...#|####.',C:'.###.|#...#|#....|#....|#....|#...#|.###.',
+D:'####.|#...#|#...#|#...#|#...#|#...#|####.',E:'#####|#....|#....|####.|#....|#....|#####',F:'#####|#....|#....|####.|#....|#....|#....',
+G:'.###.|#...#|#....|#.###|#...#|#...#|.###.',H:'#...#|#...#|#...#|#####|#...#|#...#|#...#',I:'###|.#.|.#.|.#.|.#.|.#.|###',
+J:'..###|...#.|...#.|...#.|...#.|#..#.|.##..',K:'#...#|#..#.|#.#..|##...|#.#..|#..#.|#...#',L:'#....|#....|#....|#....|#....|#....|#####',
+M:'#...#|##.##|#.#.#|#.#.#|#...#|#...#|#...#',N:'#...#|##..#|#.#.#|#..##|#...#|#...#|#...#',O:'.###.|#...#|#...#|#...#|#...#|#...#|.###.',
+P:'####.|#...#|#...#|####.|#....|#....|#....',Q:'.###.|#...#|#...#|#...#|#.#.#|#..#.|.##.#',R:'####.|#...#|#...#|####.|#.#..|#..#.|#...#',
+S:'.####|#....|#....|.###.|....#|....#|####.',T:'#####|..#..|..#..|..#..|..#..|..#..|..#..',U:'#...#|#...#|#...#|#...#|#...#|#...#|.###.',
+V:'#...#|#...#|#...#|#...#|#...#|.#.#.|..#..',W:'#...#|#...#|#...#|#.#.#|#.#.#|##.##|#...#',X:'#...#|#...#|.#.#.|..#..|.#.#.|#...#|#...#',
+Y:'#...#|#...#|.#.#.|..#..|..#..|..#..|..#..',Z:'#####|....#|...#.|..#..|.#...|#....|#####',
+a:'||.###.|....#|.####|#...#|.####',b:'#....|#....|####.|#...#|#...#|#...#|####.',c:'||.###|#...|#...|#...|.###',d:'....#|....#|.####|#...#|#...#|#...#|.####',
+e:'||.###.|#...#|#####|#....|.###.',f:'..##|.#..|###.|.#..|.#..|.#..|.#..',g:'||.####|#...#|#...#|#...#|.####|....#|.###.',h:'#....|#....|####.|#...#|#...#|#...#|#...#',
+i:'#||#|#|#|#|#','ı':'||#|#|#|#|#',j:'..#||..#|..#|..#|..#|..#|..#|##.','ȷ':'||..#|..#|..#|..#|..#|..#|##.',k:'#...|#...|#..#|#.#.|##..|#.#.|#..#',l:'#.|#.|#.|#.|#.|#.|.#',
+m:'||####.|#.#.#|#.#.#|#.#.#|#.#.#',n:'||####.|#...#|#...#|#...#|#...#',o:'||.###.|#...#|#...#|#...#|.###.',p:'||####.|#...#|#...#|#...#|####.|#....|#....',
+q:'||.####|#...#|#...#|#...#|.####|....#|....#',r:'||#.##|##..|#...|#...|#...',s:'||.####|#....|.###.|....#|####.',t:'.#..|.#..|###.|.#..|.#..|.#..|..##',
+u:'||#...#|#...#|#...#|#...#|.####',v:'||#...#|#...#|#...#|.#.#.|..#..',w:'||#...#|#...#|#.#.#|#.#.#|.#.#.',x:'||#...#|.#.#.|..#..|.#.#.|#...#',
+y:'||#...#|#...#|#...#|#...#|.####|....#|.###.',z:'||#####|...#.|..#..|.#...|#####',
+'0':'.###.|#...#|#..##|#.#.#|##..#|#...#|.###.','1':'.#.|##.|.#.|.#.|.#.|.#.|###','2':'.###.|#...#|....#|...#.|..#..|.#...|#####','3':'####.|....#|....#|.###.|....#|....#|####.',
+'4':'...#.|..##.|.#.#.|#..#.|#####|...#.|...#.','5':'#####|#....|####.|....#|....#|#...#|.###.','6':'.###.|#....|#....|####.|#...#|#...#|.###.','7':'#####|....#|...#.|..#..|..#..|.#...|.#...',
+'8':'.###.|#...#|#...#|.###.|#...#|#...#|.###.','9':'.###.|#...#|#...#|.####|....#|....#|.###.',
+'.':'||||||#',',':'|||||.#|.#|#.','-':'|||###','!':'#|#|#|#|#||#','?':'.###.|#...#|....#|...#.|..#..||..#..','&':'.##..|#..#.|#.#..|.#...|#.#.#|#..#.|.##.#',"'":'#|#','+':'||.#.|###|.#.','♥':'|.#.#.|#####|#####|.###.|..#..'};
+var ACENTOS={'\u0301':['.#','#.'],'\u0300':['#.','.#'],'\u0302':['.#.','#.#'],'\u0303':['.#.#','#.#.'],'\u0308':['#.#']};
+function mascara(l,a){var m=[];for(var y=0;y<a;y++)m.push(new Uint8Array(l));return m}
+function desenhoLetra(grafema){
+  var d=grafema.normalize('NFD'),base=d[0],marcas=d.slice(1);
+  if(base==='’'||base==='‘')base="'"; if(base==='–')base='-';
+  if(marcas.replace('\u0327','')&&base==='i')base='ı';
+  if(marcas.replace('\u0327','')&&base==='j')base='ȷ';
+  if(!LETRAS[base])return null;
+  var linhas=LETRAS[base].split('|'),larg=0,pts=[],i,x,y;
+  for(y=0;y<linhas.length;y++){larg=Math.max(larg,linhas[y].length);for(x=0;x<linhas[y].length;x++)if(linhas[y][x]==='#')pts.push([x,y])}
+  for(i=0;i<marcas.length;i++){
+    var c=marcas[i];
+    if(c==='\u0327'){var q=Math.floor(larg/2);pts.push([q,7],[q-1,8]);continue}
+    var a=ACENTOS[c]; if(!a)return null;
+    var minusc=/[a-zıȷ]/.test(base),fim=minusc?0:-2,la=a[0].length,ini=Math.round((larg-la)/2);
+    for(y=0;y<a.length;y++)for(x=0;x<la;x++)if(a[y][x]==='#')pts.push([ini+x,fim-a.length+1+y]);
+  }
+  var min=0,max=larg-1;pts.forEach(function(p){min=Math.min(min,p[0]);max=Math.max(max,p[0])});
+  return {larg:max-min+1,pts:pts.map(function(p){return[p[0]-min,p[1]]})};
+}
+function suavizar2(m){ // dobra o tamanho e arredonda diagonais
+  var a=m.length,l=m[0].length,r=mascara(l*2,a*2);
+  function g(x,y){return y>=0&&y<a&&x>=0&&x<l?m[y][x]:0}
+  for(var y=0;y<a;y++)for(var x=0;x<l;x++){var p=g(x,y),c=g(x,y-1),d=g(x+1,y),b=g(x,y+1),e=g(x-1,y);
+    r[2*y][2*x]=(e===c&&e!==b&&c!==d)?c:p;r[2*y][2*x+1]=(c===d&&c!==e&&d!==b)?d:p;
+    r[2*y+1][2*x]=(b===e&&b!==d&&e!==c)?e:p;r[2*y+1][2*x+1]=(d===b&&d!==c&&b!==e)?b:p}
+  return r;
+}
+function vazar3(m){
+  var a=m.length,l=m[0].length,r=mascara(l*3,a*3),y,x;
+  function g(x,y){return y>=0&&y<a*3&&x>=0&&x<l*3?m[Math.floor(y/3)][Math.floor(x/3)]:0}
+  for(y=0;y<a*3;y++)for(x=0;x<l*3;x++)if(g(x,y)){var borda=false;for(var i=-1;i<2;i++)for(var j=-1;j<2;j++)if(!g(x+j,y+i))borda=true;r[y][x]=borda?1:0}
+  return r;
+}
+function montarGrafico(texto,estilo,borda){
+  var faltou=[],linhas=String(texto).normalize('NFC').split('/').map(function(s){return s.trim()}).filter(Boolean);
+  if(!linhas.length)return{erro:'Digite um nome para ver o gráfico.'};
+  var blocos=linhas.map(function(linha){
+    var x=0,pts=[];
+    Array.from(linha).forEach(function(ch){
+      if(/\s/.test(ch)){x+=3;return}
+      var d=desenhoLetra(ch); if(!d){faltou.push(ch);return}
+      d.pts.forEach(function(p){pts.push([x+p[0],p[1]])}); x+=d.larg+1;
+    });
+    if(!pts.length)return null;
+    var x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+    pts.forEach(function(p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});
+    var m=mascara(x1-x0+1,y1-y0+1);pts.forEach(function(p){m[p[1]-y0][p[0]-x0]=1});
+    return estilo===2?suavizar2(m):estilo===3?vazar3(m):m;
+  }).filter(Boolean);
+  if(!blocos.length)return{erro:'Não tenho desenho para: '+faltou.join(' ')};
+  var larg=Math.max.apply(null,blocos.map(function(b){return b[0].length})),entre=2*estilo,alt=blocos.reduce(function(s,b){return s+b.length},0)+entre*(blocos.length-1);
+  var fx=0,fy=0; if(borda==='linha'||borda==='pontos'){fx=fy=1+2+estilo} if(borda==='coracao'){fy=5+1+estilo;fx=0}
+  var W=larg+2*fx,coracoes=0;
+  if(borda==='coracao'){coracoes=Math.max(1,Math.ceil((larg+1)/6));W=Math.max(larg,coracoes*6-1)}
+  var H=alt+2*fy,m=mascara(W,H),y=fy;
+  blocos.forEach(function(b){var ini=Math.floor((W-b[0].length)/2);for(var i=0;i<b.length;i++)for(var j=0;j<b[0].length;j++)if(b[i][j])m[y+i][ini+j]=1;y+=b.length+entre});
+  var i,j;
+  if(borda==='linha'||borda==='pontos'){
+    for(i=0;i<W;i++)for(j=0;j<H;j++)if(i===0||j===0||i===W-1||j===H-1)if(borda==='linha'||(i+j)%2===0)m[j][i]=2;
+  }
+  if(borda==='coracao'){
+    var desenho=['.#.#.','#####','#####','.###.','..#..'],ini=Math.floor((W-(coracoes*6-1))/2);
+    for(var k=0;k<coracoes;k++)for(i=0;i<5;i++)for(j=0;j<5;j++)if(desenho[i][j]==='#'){m[i][ini+k*6+j]=2;m[H-5+i][ini+k*6+j]=2}
+  }
+  var n1=0,n2=0;m.forEach(function(l){l.forEach(function(v){if(v===1)n1++;if(v===2)n2++})});
+  return{m:m,W:W,H:H,n1:n1,n2:n2,faltou:faltou};
+}
+function medidas(g,porCm,faixa){
+  if(!(porCm>0.5&&porCm<40))return{erro:'Confira os pontos do tecido: o número precisa estar entre 5 e 400 em 10 cm.'};
+  var l=g.W/porCm,a=g.H/porCm,s=1/porCm,r={larg:l,alt:a,linhaM:(g.n1+g.n2)*(2*Math.SQRT2+2)*s/100};
+  if(faixa>0&&faixa<=10000){r.sobra=faixa-l;r.cabe=r.sobra>=0;r.inicio=r.sobra/2}
+  return r;
+}
+function cortes(total,porPagina){var r=[];for(var i=0;i<total;i+=porPagina)r.push([i,Math.min(total,i+porPagina)]);return r}
+function celulaMenosFolhas(W,H){ // entre 2,5 e 3,2 mm, a que gasta menos folhas
+  var b=null;for(var i=32;i>=25;i--){var c=i/10,d=W*c>190&&W>H,n=Math.ceil(W/Math.floor(((d?297:210)-26)/c))*Math.ceil(H/Math.floor(((d?210:297)-46)/c));if(!b||n<b.n)b={n:n,c:c}}return b.c}
+function rgb(h){return[1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
+function gerarPdf(JsPDF,g,o){ // o: nome,porCm,cor1,cor2
+  var doc=null,c1=rgb(o.cor1),c2=rgb(o.cor2),real=10/o.porCm,med=medidas(g,o.porCm,0);
+  function bloco(cel,tipo){
+    var deitado=g.W*cel>190&&g.W>g.H,PW=deitado?297:210,PH=deitado?210:297,cx=Math.floor((PW-26)/cel),cy=Math.floor((PH-46)/cel),cc=cortes(g.W,cx),ll=cortes(g.H,cy),n=0;
+    ll.forEach(function(l){cc.forEach(function(c){
+      n++; if(doc)doc.addPage('a4',deitado?'landscape':'portrait');else doc=new JsPDF({unit:'mm',format:'a4',orientation:deitado?'landscape':'portrait'});
+      var x0=15,y0=26,x,y;
+      doc.setTextColor(40);doc.setFontSize(12);doc.text((tipo==='real'?'Tamanho real no tecido: ':'Gráfico: ')+o.nome,15,12);
+      doc.setFontSize(9);
+      doc.text((tipo==='real'?fmt(med.larg)+' x '+fmt(med.alt)+' cm. Imprima em 100%.':g.W+' x '+g.H+' pontos. Triângulos = centro.')+(cc.length*ll.length>1?' Folha '+n+' de '+cc.length*ll.length+': colunas '+(c[0]+1)+' a '+c[1]+', linhas '+(l[0]+1)+' a '+l[1]+'.':''),15,17);
+      for(y=l[0];y<l[1];y++)for(x=c[0];x<c[1];x++){var v=g.m[y][x];if(!v)continue;var k=v===1?c1:c2,px=x0+(x-c[0])*cel,py=y0+(y-l[0])*cel;
+        if(tipo==='real'){doc.setDrawColor(k[0],k[1],k[2]);doc.setLineWidth(cel*.24);doc.line(px+cel*.1,py+cel*.1,px+cel*.9,py+cel*.9);doc.line(px+cel*.1,py+cel*.9,px+cel*.9,py+cel*.1)}
+        else{doc.setFillColor(k[0],k[1],k[2]);doc.rect(px,py,cel,cel,'F');if(v===2){doc.setFillColor(255,255,255);doc.circle(px+cel/2,py+cel/2,cel*.2,'F')}}}
+      var w=(c[1]-c[0])*cel,h=(l[1]-l[0])*cel;
+      if(tipo==='real'){doc.setDrawColor(150);doc.setLineWidth(.15);doc.rect(x0,y0,w,h)}
+      else{
+        for(x=c[0];x<=c[1];x++){var f=x%10===0;doc.setDrawColor(f?60:170);doc.setLineWidth(f?.35:.1);doc.line(x0+(x-c[0])*cel,y0,x0+(x-c[0])*cel,y0+h);if(f&&x){doc.setFontSize(6);doc.text(String(x),x0+(x-c[0])*cel,y0-1,{align:'center'})}}
+        for(y=l[0];y<=l[1];y++){f=y%10===0;doc.setDrawColor(f?60:170);doc.setLineWidth(f?.35:.1);doc.line(x0,y0+(y-l[0])*cel,x0+w,y0+(y-l[0])*cel);if(f&&y){doc.setFontSize(6);doc.text(String(y),x0-1,y0+(y-l[0])*cel+.8,{align:'right'})}}
+        doc.setFillColor(200,0,0);var mx=g.W/2,my=g.H/2;
+        if(mx>=c[0]&&mx<=c[1]&&l[0]===0){var a=x0+(mx-c[0])*cel;doc.triangle(a,y0-.3,a-1.6,y0-3.6,a+1.6,y0-3.6,'F')}
+        if(my>=l[0]&&my<=l[1]&&c[0]===0){var b=y0+(my-l[0])*cel;doc.triangle(x0-.3,b,x0-3.6,b-1.6,x0-3.6,b+1.6,'F')}
+      }
+      doc.setDrawColor(0);doc.setLineWidth(.3);doc.line(15,PH-12,65,PH-12);doc.line(15,PH-14,15,PH-10);doc.line(65,PH-14,65,PH-10);doc.setFontSize(8);doc.text('Esta régua tem 5 cm',68,PH-11);
+    })});
+  }
+  var cabe=Math.max(Math.min(184/g.W,251/g.H),Math.min(271/g.W,164/g.H));
+  bloco(cabe>=2.2?Math.min(6,cabe*.999):celulaMenosFolhas(g.W,g.H),'grafico');bloco(real,'real');return doc;
+}
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},g,porCm;
+function desenhar(){
+  var c=$('grafico'),larg=c.clientWidth||320,d=window.devicePixelRatio||1,mar=2,cel=Math.min(14,larg/(g.W+2*mar)),off=(larg-g.W*cel)/2,alt=(g.H+2*mar)*cel;
+  c.width=larg*d;c.height=alt*d;c.style.height=alt+'px';var x=c.getContext('2d');x.scale(d,d);x.clearRect(0,0,larg,alt);
+  var i,j,y0=mar*cel;
+  x.strokeStyle='#e4dac6';x.lineWidth=.5;x.beginPath();
+  for(i=0;i<=g.W;i++){x.moveTo(off+i*cel,y0);x.lineTo(off+i*cel,y0+g.H*cel)}for(j=0;j<=g.H;j++){x.moveTo(off,y0+j*cel);x.lineTo(off+g.W*cel,y0+j*cel)}x.stroke();
+  x.lineWidth=Math.max(1,cel*.3);x.lineCap='round';
+  [1,2].forEach(function(v){x.strokeStyle=$('cor'+v).value;x.beginPath();for(j=0;j<g.H;j++)for(i=0;i<g.W;i++)if(g.m[j][i]===v){var a=off+i*cel,b=y0+j*cel,s=cel*.2,t=cel*.8;x.moveTo(a+s,b+s);x.lineTo(a+t,b+t);x.moveTo(a+s,b+t);x.lineTo(a+t,b+s)}x.stroke()});
+}
+function aviso(t,ruim){var p=document.createElement('p');p.className='aviso'+(ruim?' ruim':'');p.textContent=t;$('aviso').appendChild(p)}
+function atualizar(){
+  $('divConta').hidden=$('tecido').value!=='outro';$('aviso').textContent='';$('res').textContent='';
+  porCm=$('tecido').value==='outro'?num($('conta').value)/10:+$('tecido').value/2.54;
+  g=montarGrafico($('nome').value,+$('letra').value,$('borda').value);
+  var med=g.erro?g:medidas(g,porCm,num($('faixa').value));
+  $('pdf').disabled=!!med.erro;$('grafico').style.display=g.erro?'none':'block';
+  if(!g.erro)desenhar();
+  if(med.erro){aviso(med.erro,true);return}
+  $('res').innerHTML='<b>'+fmt(med.larg)+' × '+fmt(med.alt)+' cm</b> no tecido ('+g.W+' × '+g.H+' pontos)';
+  if(med.cabe===true)aviso('Cabe. Comece a '+fmt(med.inicio)+' cm da beirada para ficar no meio.');
+  else if(med.cabe===false)aviso('Passa '+fmt(-med.sobra)+' cm da largura livre. Tente a letra menor ou divida o nome com /.',true);
+  else aviso('Preencha a largura livre do pano em cm para saber se cabe.',true);
+  if(g.faltou.length)aviso('Sem desenho para: '+g.faltou.join(' '),true);
+  aviso((g.n1+g.n2).toLocaleString('pt-BR')+' pontos no total. Linha: no mínimo '+fmt(med.linhaM)+' m, sem contar arremates.');
+}
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',atualizar)});
+window.addEventListener('resize',function(){if(g&&!g.erro)desenhar()});
+$('pdf').onclick=function(){var n=$('nome').value.trim();gerarPdf(window.jspdf.jsPDF,g,{nome:n,porCm:porCm,cor1:$('cor1').value,cor2:$('cor2').value}).save('ponto-cruz-'+n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-').toLowerCase()+'.pdf')};
+atualizar();
+})();
+</script>
+</body>
+</html>

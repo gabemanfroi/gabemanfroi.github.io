@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medidas da capa dura para caderno artesanal: papelão, tecido e guarda</title>
+<meta name="description" content="Meça o miolo e receba os cortes da capa dura: papelão, lombada, tecido e guardas. Baixe o gabarito da canaleta em tamanho real e calcule o material da encomenda.">
+<link rel="canonical" href="https://gabemanfroi.github.io/medidas-capa-dura-caderno/">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1f3b2f;color:#26221a;font:16px/1.5 Palatino,"Palatino Linotype","Book Antiqua",serif;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px)}
+header{color:#f0d891;text-align:center;padding:18px 14px 14px}
+h1{font-size:1.6rem;line-height:1.15;margin:0 auto;border:1px solid #c9a94f;outline:1px solid #c9a94f;outline-offset:3px;padding:12px;max-width:700px;font-weight:normal}
+header p{color:#f6efdc;margin:12px 0 0}
+main{max-width:980px;margin:0 auto;background:#f4ecd8;padding:14px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}.campos>div{min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
+.campos h2{grid-column:1/-1;margin:4px 0 0}
+label{font-size:.92rem;line-height:1.2;margin-bottom:3px}
+input{width:100%;height:44px;font:inherit;font-size:17px;padding:8px;border:1px solid #6e5a2e;background:#fffdf6;color:#26221a}
+:focus-visible{outline:3px solid #a1481a;outline-offset:1px}
+h2{font-size:1.2rem;color:#1f3b2f;margin:1.3em 0 .3em;font-weight:bold}h3{font-size:1rem;margin:.9em 0 0}p{margin:.3em 0 .6em}
+#resumo{position:sticky;top:0;z-index:2;background:#c9a94f;color:#1d1a10;font-weight:bold;margin:-14px -14px 10px;padding:8px 14px}
+.campos{margin-bottom:14px;align-content:start}
+#desenho{width:100%;display:block;background:#fffdf6;border:1px solid #b7a36d}
+table{width:100%;border-collapse:collapse;margin:10px 0;background:#fffdf6}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #cdbb8a;vertical-align:top}td:last-child{white-space:nowrap;font-weight:bold}th{font-size:.88rem}
+#mat{background:#e3ead9;border-left:5px solid #1f3b2f;padding:8px 10px}
+.erro{background:#fbe3da;color:#8d1f0c;padding:8px 10px}
+button{width:100%;padding:13px;background:#1f3b2f;color:#f6e3a8;border:0;font:bold 1.05rem Palatino,serif;cursor:pointer}button:disabled{opacity:.5}
+a{color:#1f3b2f}footer{padding:12px 0 16px}
+@media(min-width:780px){#resumo{display:none}main{padding:22px 28px}.grade{display:grid;grid-template-columns:360px 1fr;gap:26px}h1{font-size:2.1rem}}
+</style>
+</head>
+<body>
+<header><h1>Medidas da capa dura para caderno</h1><p>Meça o miolo pronto e veja cada corte.</p></header>
+<main>
+<p id="resumo" aria-hidden="true"></p>
+<div class="grade">
+<section class="campos" aria-label="Ferramenta">
+ <h2>Miolo, já costurado e refilado</h2>
+ <div><label for="w">Largura (cm)</label><input id="w" inputmode="decimal" value="14,5"></div>
+ <div><label for="h">Altura (cm)</label><input id="h" inputmode="decimal" value="20,5"></div>
+ <div><label for="e">Grossura, apertado (mm)</label><input id="e" inputmode="decimal" value="12"></div>
+ <div><label for="p">Grossura do papelão (mm)</label><input id="p" inputmode="decimal" value="2"></div>
+ <h2>Seu jeito de montar</h2>
+ <div><label for="s">Capa passa do miolo (mm)</label><input id="s" inputmode="decimal" value="3"></div>
+ <div><label for="g">Canaleta (mm)</label><input id="g" inputmode="decimal" value="8"></div>
+ <div><label for="v">Virada do tecido (mm)</label><input id="v" inputmode="decimal" value="20"></div>
+ <div><label for="n">Quantos cadernos</label><input id="n" inputmode="numeric" value="10"></div>
+ <h2>Material que você compra</h2>
+ <div><label for="fw">Folha de papelão: largura (cm)</label><input id="fw" inputmode="decimal" value="80"></div>
+ <div><label for="fh">Folha de papelão: altura (cm)</label><input id="fh" inputmode="decimal" value="100"></div>
+ <div><label for="tw">Largura do tecido (cm)</label><input id="tw" inputmode="decimal" value="140"></div>
+</section>
+<section>
+ <p id="erro" class="erro" hidden></p>
+ <div id="ok"><svg id="desenho" role="img" aria-label="Capa aberta vista pelo avesso"></svg>
+ <table><thead><tr><th>Cortar para cada caderno</th><th>Largura × altura</th></tr></thead><tbody id="tab"></tbody></table>
+ <p id="mat"></p></div>
+ <button id="pdf">Baixar gabarito em tamanho real (PDF)</button>
+</section>
+</div>
+<h2>Como a conta é feita</h2>
+<p>Altura do papelão = altura do miolo + 2 sobras. Lombada = grossura do miolo + 2 papelões. Com a capa fechada, a canaleta faz a volta na grossura da lombada, então a capa começa a (canaleta − papelão) do dorso. Por isso, largura da capa = largura do miolo + sobra − canaleta + papelão. Tecido = capas + canaletas + lombada + viradas.</p>
+<h2>Exemplo resolvido</h2>
+<p>Miolo de 145 × 205 mm e 12 mm de grossura, papelão 2, sobra 3, canaleta 8, virada 20. Capa: 145 + 3 − 8 + 2 = 142 mm por 205 + 6 = 211 mm. Lombada: 12 + 4 = 16 mm. Tecido: 2 × 142 + 2 × 8 + 16 + 40 = 356 mm por 211 + 40 = 251 mm.</p>
+<h2>Dúvidas</h2>
+<h3>A canaleta de 8 mm serve sempre?</h3>
+<p>Não. Os valores que já vêm na tela são um exemplo. Papelão mais grosso ou tecido encorpado pede mais espaço. Monte uma capa de teste com retalho e veja se abre sem forçar.</p>
+<h3>Para que serve o gabarito?</h3>
+<p>Para colar capa, lombada e capa na distância certa. Ponha a folha impressa debaixo do tecido ou ao lado dele e encoste os papelões nas linhas. Imprima em 100% e confira a régua de 5 cm.</p>
+<h3>Posso deitar o papelão para aproveitar melhor?</h3>
+<p>A conta não gira os papelões, porque a fibra costuma ir no sentido da lombada para a capa empenar menos. Se no seu material isso não importa, troque a largura e a altura da folha e compare.</p>
+<footer><a href="/">Mais ferramentas grátis</a> · </footer>
+</main>
+<script src="jspdf.umd.min.js" defer></script>
+<script id="calc">
+function num(s){s=String(s==null?'':s).trim().replace(/\s/g,'');if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s)?parseFloat(s):NaN}
+function cm(mm){return(mm/10).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:2})}
+function folhasPapelao(c,l,h,n,W,H){ // faixas de altura h; 2n capas de largura c e n lombadas de largura l
+  if(c>W+1e-7||l>W+1e-7||h>H+1e-7)return null;
+  var faixas=[],cap=2*n,lom=n,porFolha=Math.floor((H+1e-7)/h),pc=Math.floor((W+1e-7)/c);
+  while(cap>0){var k=Math.min(pc,cap);cap-=k;faixas.push(W-k*c)}
+  for(var i=0;i<faixas.length&&lom>0;i++)lom-=Math.min(lom,Math.floor((faixas[i]+1e-7)/l));
+  var extra=lom>0?Math.ceil(lom/Math.floor((W+1e-7)/l)):0;
+  return Math.ceil((faixas.length+extra)/porFolha);
+}
+function calcular(o){ // tudo em mm
+  if(!(o.w>=30&&o.w<=600&&o.h>=30&&o.h<=900))return{erro:'O miolo precisa ter entre 3 e 60 cm de largura e até 90 cm de altura.'};
+  if(!(o.e>0&&o.e<=150))return{erro:'Meça a grossura do miolo em mm (até 150).'};
+  if(!(o.p>0&&o.p<=10))return{erro:'A grossura do papelão precisa estar entre 0,1 e 10 mm.'};
+  if(!(o.s>=0&&o.s<=20))return{erro:'A sobra da capa precisa estar entre 0 e 20 mm.'};
+  if(!(o.g>=o.p&&o.g<=30))return{erro:'A canaleta precisa ser pelo menos da grossura do papelão, e no máximo 30 mm.'};
+  if(!(o.v>=5&&o.v<=100))return{erro:'A virada do tecido precisa estar entre 5 e 100 mm.'};
+  if(!(o.n>=1&&o.n<=10000))return{erro:'Informe de 1 a 10.000 cadernos.'};
+  var n=Math.ceil(o.n),r={cw:o.w+o.s-o.g+o.p,ch:o.h+2*o.s,lw:o.e+2*o.p,n:n};
+  r.tw=2*r.cw+2*o.g+r.lw+2*o.v;r.th=r.ch+2*o.v;r.gw=2*o.w;r.gh=o.h;
+  r.papelao=o.fw>0&&o.fh>0?folhasPapelao(r.cw,r.lw,r.ch,n,o.fw,o.fh):undefined;
+  if(o.tl>0){var ops=[[r.tw,r.th],[r.th,r.tw]].filter(function(x){return x[0]<=o.tl+1e-7}).map(function(x){return Math.ceil(n/Math.floor((o.tl+1e-7)/x[0]))*x[1]});r.tecido=ops.length?Math.min.apply(null,ops):null;r.metros=ops.length?Math.ceil(r.tecido/100-1e-6)/10:null}
+  return r;
+}
+function gerarPdf(JsPDF,o,r){
+  var central=r.lw+2*o.g,doc=new JsPDF({unit:'mm',format:'a4'}),x0=105-r.lw/2,y0=38,h=Math.min(r.ch,225),aba=Math.min(r.cw,(190-central)/2),E=x0-o.g,D=x0+r.lw+o.g;
+  doc.setFontSize(14);doc.text('Gabarito da canaleta em tamanho real',10,14);doc.setFontSize(9);
+  doc.text('Encoste os papelões nas linhas grossas. Miolo '+cm(o.w)+' x '+cm(o.h)+' cm, grossura '+cm(o.e)+' cm.',10,20);
+  doc.text(h<r.ch?'A altura foi cortada para caber na folha: continue as linhas com régua até '+cm(r.ch)+' cm.':'A altura das linhas é a altura do papelão.',10,25);
+  doc.setFillColor(232,226,208);doc.rect(E-aba,y0,aba,h,'F');doc.rect(D,y0,aba,h,'F');doc.rect(x0,y0,r.lw,h,'F');
+  doc.setDrawColor(0);doc.setLineWidth(.4);[E,x0,x0+r.lw,D].forEach(function(x){doc.line(x,y0,x,y0+h)});
+  doc.setLineWidth(.2);doc.line(E-aba,y0,D+aba,y0);doc.line(E-aba,y0+h,D+aba,y0+h);doc.setLineDashPattern([2,2],0);doc.setDrawColor(150);doc.line(105,y0-5,105,y0+h+3);doc.setLineDashPattern([],0);
+  doc.setFontSize(10);if(aba>14){doc.text('CAPA',E-aba/2,y0+h/2,{align:'center'});doc.text('CAPA',D+aba/2,y0+h/2,{align:'center'})}
+  doc.text('LOMBADA '+cm(r.lw)+' cm',105,y0+h/2+15,{angle:90});doc.setFontSize(7);doc.text(cm(o.g),E+o.g/2,y0-1.5,{align:'center'});doc.text(cm(o.g),D-o.g/2,y0-1.5,{align:'center'});
+  doc.setDrawColor(0);doc.setLineWidth(.3);doc.line(10,280,60,280);doc.line(10,277,10,283);doc.line(60,277,60,283);doc.setFontSize(9);doc.text('Esta régua tem 5 cm. Imprima em 100%.',63,281);
+  doc.addPage('a4','portrait');doc.setFontSize(14);doc.text('Lista de corte ('+r.n+' caderno'+(r.n>1?'s':'')+')',15,20);doc.setFontSize(11);
+  linhas(r).forEach(function(l,i){var y=34+i*11;doc.text(l[0],15,y);doc.text(l[2]*r.n+' un.',110,y);doc.text(cm(l[3])+' x '+cm(l[4])+' cm',140,y);doc.setDrawColor(190);doc.line(15,y+3,195,y+3)});
+  return doc;
+}
+function linhas(r){return[['Papelão da capa','2 peças',2,r.cw,r.ch],['Papelão da lombada','1 peça',1,r.lw,r.ch],['Tecido ou papel de fora','1 peça',1,r.tw,r.th],['Guarda, aberta (dobre ao meio)','2 peças',2,r.gw,r.gh]]}
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},o,r;
+function atualizar(){
+  var q=function(i){return num($(i).value)};
+  o={w:q('w')*10,h:q('h')*10,e:q('e'),p:q('p'),s:q('s'),g:q('g'),v:q('v'),n:q('n'),fw:q('fw')*10,fh:q('fh')*10,tl:q('tw')*10};r=calcular(o);
+  $('resumo').textContent=r.erro||'Capa '+cm(r.cw)+' × '+cm(r.ch)+' · Lombada '+cm(r.lw)+' · Tecido '+cm(r.tw)+' × '+cm(r.th)+' cm';
+  $('erro').hidden=!r.erro;$('ok').style.display=r.erro?'none':'';$('pdf').disabled=!!r.erro;
+  if(r.erro){$('erro').textContent=r.erro;return}
+  $('tab').innerHTML=linhas(r).map(function(l){return'<tr><td>'+l[0]+', '+l[1]+'</td><td>'+cm(l[3])+' × '+cm(l[4])+' cm</td></tr>'}).join('');
+  var n=r.n===1?'1 caderno':r.n.toLocaleString('pt-BR')+' cadernos';
+  $('mat').textContent='Para '+n+': '+(r.papelao===undefined?'informe a folha de papelão':r.papelao===null?'a capa não cabe na folha de papelão':r.papelao+(r.papelao>1?' folhas':' folha')+' de papelão')+' e '+(r.metros===undefined?'a largura do tecido':r.metros===null?'um tecido mais largo (esta capa não cabe)':r.metros.toLocaleString('pt-BR',{minimumFractionDigits:2})+' m de tecido')+'. Sem contar perdas no corte.';
+  var v=o.v,f=r.tw/24,x=v,s='<rect width="'+r.tw+'" height="'+r.th+'" fill="#2f5d49"/>';
+  function pap(w,t,vert){s+='<rect x="'+x+'" y="'+v+'" width="'+w+'" height="'+r.ch+'" fill="#c9bda0" stroke="#6e5a2e" stroke-width="'+f*.06+'"/>';var cx=x+w/2,cy=v+r.ch/2;s+='<text font-size="'+(vert?Math.min(f,w*.8):f)+'" text-anchor="middle" '+(vert?'transform="translate('+(cx+Math.min(f,w*.8)*.35)+' '+cy+') rotate(-90)"':'x="'+cx+'" y="'+cy+'"')+' fill="#26221a">'+t+'</text>';x+=w+o.g}
+  pap(r.cw,cm(r.cw)+' × '+cm(r.ch));pap(r.lw,'lombada '+cm(r.lw),true);pap(r.cw,cm(r.cw)+' × '+cm(r.ch));
+  $('desenho').setAttribute('viewBox',[-f*.5,-f*1.6,r.tw+f,r.th+f*2.1].join(' '));
+  $('desenho').innerHTML='<text x="'+r.tw/2+'" y="'+(-f*.45)+'" font-size="'+f+'" text-anchor="middle" fill="#26221a">tecido '+cm(r.tw)+' × '+cm(r.th)+' cm</text>'+s;
+}
+document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',atualizar)});
+$('pdf').onclick=function(){gerarPdf(window.jspdf.jsPDF,o,r).save('gabarito-capa-dura.pdf')};
+atualizar();
+})();
+</script>
+</body>
+</html>

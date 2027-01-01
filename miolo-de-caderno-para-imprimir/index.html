@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miolo de caderno para imprimir: PDF pronto para dobrar e costurar</title>
+<meta name="description" content="Monte o miolo do caderno artesanal: pautado, quadriculado, pontilhado ou liso, em A5, A6 ou na sua medida. PDF A4 frente e verso, na ordem de dobrar, com marca dos furos.">
+<link rel="canonical" href="https://gabemanfroi.github.io/miolo-de-caderno-para-imprimir/">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9e4da;color:#1d2a44;font:16px/28px "Gill Sans","Segoe UI",Calibri,sans-serif}
+.folha{max-width:960px;margin:0 auto;background:#fff repeating-linear-gradient(transparent 0 27px,#c9dcef 27px 28px);border-left:0;padding:0 14px 28px 30px;position:relative}
+.folha:before{content:"";position:absolute;top:0;bottom:0;left:19px;border-left:2px solid #e58a92}
+h1{font-size:1.6rem;line-height:28px;margin:0;padding-top:28px;color:#17386f}
+.sub{margin:0 0 14px}
+.ferr{background:#17386f;color:#fff;padding:14px;margin-left:-4px;border-radius:3px;line-height:1.4}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.campos>div{min-width:0}
+label{display:block;font-size:.9rem}
+input,select{width:100%;height:44px;font:inherit;font-size:17px;padding:8px;border:0;border-bottom:3px solid #f0a63a;background:#fff;color:#1d2a44}
+:focus-visible{outline:3px solid #f0a63a;outline-offset:2px}
+#res{margin:12px 0;font-size:1.05rem}#res b{color:#ffd28c}
+.erro{background:#fff;color:#9d1420;padding:6px 8px}
+.lados{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lados figure{margin:0}.lados svg{width:100%;background:#fff;display:block}.lados figcaption{font-size:.85rem;text-align:center;padding-top:3px}
+button{width:100%;margin-top:12px;background:#f0a63a;color:#14213b;border:0;padding:13px;font:bold 1.08rem "Gill Sans","Segoe UI",sans-serif;cursor:pointer}button:disabled{opacity:.5}
+.dica{font-size:.95rem;margin:10px 0 0}
+h2{font-size:1.25rem;line-height:28px;margin:28px 0 0;color:#17386f}h3{font-size:1rem;line-height:28px;margin:0}p{margin:0 0 28px}h3+p{margin-bottom:0}a{color:#17386f}
+@media(min-width:760px){.folha{padding:0 40px 28px 74px}.folha:before{left:54px}.campos{grid-template-columns:repeat(4,1fr)}h1{font-size:2.2rem}.lados{max-width:640px;margin:auto}button{width:auto;padding:13px 26px}}
+</style>
+</head>
+<body>
+<div class="folha">
+<h1>Miolo de caderno para imprimir</h1>
+<p class="sub">O PDF já sai na ordem certa: imprima, dobre, fure e costure.</p>
+<section class="ferr" aria-label="Ferramenta">
+<div class="campos">
+ <div><label for="tam">Página pronta</label><select id="tam"><option value="148.5x210" selected>A5, sem corte</option><option value="105x148.5">A6, 2 por folha</option><option value="140x200">14 × 20 cm</option><option value="100x140">10 × 14 cm</option><option value="outro">Outra medida</option></select></div>
+ <div><label for="pauta">Folha</label><select id="pauta"><option value="linhas">Pautada</option><option value="quadros">Quadriculada</option><option value="pontos">Pontilhada</option><option value="liso">Lisa</option></select></div>
+ <div class="outra" hidden><label for="lw">Largura (cm)</label><input id="lw" inputmode="decimal" value="12"></div>
+ <div class="outra" hidden><label for="lh">Altura (cm)</label><input id="lh" inputmode="decimal" value="17"></div>
+ <div><label for="pag">Páginas do caderno</label><input id="pag" inputmode="numeric" value="80"></div>
+ <div><label for="fol">Folhas por bloco</label><input id="fol" inputmode="numeric" value="5"></div>
+ <div><label for="esp">Espaço da pauta (mm)</label><input id="esp" inputmode="decimal" value="7"></div>
+ <div><label for="furos">Furos na dobra</label><input id="furos" inputmode="numeric" value="5"></div>
+ <div><label for="numer">Número na página</label><select id="numer"><option value="nao">Não</option><option value="sim">Sim</option></select></div>
+ <div><label for="modo">Impressora</label><select id="modo"><option value="auto">Frente e verso</option><option value="mao">Viro o papel na mão</option></select></div>
+</div>
+<p id="res" aria-live="polite"></p>
+<div class="lados"><figure><svg id="frente" role="img" aria-label="Primeira folha, frente"></svg><figcaption>Folha 1, frente</figcaption></figure><figure><svg id="verso" role="img" aria-label="Primeira folha, verso"></svg><figcaption>Folha 1, verso</figcaption></figure></div>
+<button id="pdf">Baixar miolo em PDF</button>
+<p class="dica" id="dica"></p>
+</section>
+<h2>Como a conta é feita</h2>
+<p>Cada folha dobrada dá 4 páginas. Um bloco de 5 folhas dá 20 páginas: na folha de fora ficam as páginas 20 e 1 na frente, e 2 e 19 no verso. O total é arredondado para fechar blocos inteiros. Os furos vão no miolo de cada bloco, com distâncias iguais e 1,5 cm livre em cima e embaixo.</p>
+<h2>Exemplo resolvido</h2>
+<p>Caderno A5 com 80 páginas e 5 folhas por bloco: 5 × 4 = 20 páginas por bloco, 80 ÷ 20 = 4 blocos, 4 × 5 = 20 folhas A4. Em A6 cabem dois pares por folha, então bastam 10 folhas A4.</p>
+<h2>Dúvidas</h2>
+<h3>Como imprimo no tamanho certo?</h3>
+<p>Escolha 100% ou “tamanho real” e papel A4. Não escolha “livreto” na impressora: o PDF já está na ordem. A última folha traz uma régua de 5 cm para conferir.</p>
+<h3>O verso saiu de cabeça para baixo. Por quê?</h3>
+<p>A impressora virou pela borda errada. Troque entre “borda curta” e “borda longa”. Antes do caderno todo, imprima só as páginas 1 e 2 do PDF.</p>
+<h3>Quantas folhas posso pôr em cada bloco?</h3>
+<p>Depende da grossura do papel. Dobre algumas folhas do papel que você vai usar: se a dobra estufar, diminua. Quanto mais folhas, mais as de dentro passam da beirada; refile depois de costurar.</p>
+<footer><a href="/">Mais ferramentas grátis</a> · </footer>
+</div>
+<script src="jspdf.umd.min.js" defer></script>
+<script id="calc">
+function num(s){s=String(s==null?'':s).trim().replace(/\s/g,'');if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s)?parseFloat(s):NaN}
+function planejar(o){ // medidas em mm
+  if(!(o.w>=40&&o.h>=50))return{erro:'A página pronta precisa ter pelo menos 4 × 5 cm.'};
+  if(!(o.paginas>=1&&o.paginas<=800))return{erro:'Informe de 1 a 800 páginas.'};
+  if(!(o.folhas>=1&&o.folhas<=20))return{erro:'Use de 1 a 20 folhas por bloco.'};
+  if(o.pauta!=='liso'&&!(o.esp>=3&&o.esp<=20))return{erro:'O espaço da pauta precisa estar entre 3 e 20 mm.'};
+  if(!(o.furos>=0&&o.furos<=15))return{erro:'Use de 0 a 15 furos.'};
+  var f=Math.round(o.folhas),ppb=4*f,blocos=Math.ceil(Math.ceil(o.paginas)/ppb),W2=2*o.w,best=null;
+  [[297,210],[210,297]].forEach(function(p){var c=Math.floor((p[0]+.01)/W2),l=Math.floor((p[1]+.01)/o.h);if(c*l>(best?best.c*best.l:0))best={PW:p[0],PH:p[1],c:c,l:l}});
+  if(!best)return{erro:'Aberta, a página não cabe no A4. O par de páginas pode ter no máximo 29,7 × 21 cm (ou 21 × 29,7).'};
+  var pares=blocos*f,k=best.c*best.l,a4=Math.ceil(pares/k);
+  return{PW:best.PW,PH:best.PH,c:best.c,l:best.l,k:k,w:o.w,h:o.h,f:f,ppb:ppb,blocos:blocos,total:blocos*ppb,pares:pares,a4:a4,mx:(best.PW-best.c*W2)/2,my:(best.PH-best.l*o.h)/2,o:o,borda:best.PW>best.PH?'curta':'longa',corta:k>1||best.PW-W2>.5||best.PH-o.h>.5};
+}
+function paginasDoPar(p,i){ // i = folha dobrada na ordem da encadernação
+  var b=Math.floor(i/p.f),s=i%p.f,base=b*p.ppb;
+  return{bloco:b,dentro:s===p.f-1,fora:s===0,frente:[base+p.ppb-2*s,base+1+2*s],verso:[base+2+2*s,base+p.ppb-1-2*s]};
+}
+function posicoesFuros(h,n){if(n<1)return[];if(n===1)return[h/2];var r=[];for(var i=0;i<n;i++)r.push(15+i*(h-30)/(n-1));return r}
+function lado(p,j,verso){ // elementos de um lado da folha A4 j
+  var out=[],o=p.o,sobe=o.h<80?8:12;
+  for(var r=0;r<p.l;r++)for(var c=0;c<p.c;c++){
+    var pos=r*p.c+c,i=j+pos*p.a4; if(i>=p.pares)continue;
+    var col=verso?p.c-1-c:c,x0=p.mx+col*2*p.w,y0=p.my+r*p.h,d=paginasDoPar(p,i),ns=verso?d.verso:d.frente;
+    for(var q=0;q<2;q++){
+      var px=x0+q*p.w,esq=px+(q?12:8),dir=px+p.w-(q?8:12),top=y0+sobe+6,base=y0+p.h-sobe,n,e=o.esp,a;
+      if(o.pauta==='linhas')for(a=top;a<=base+.001;a+=e)out.push({t:'l',x1:esq,y1:a,x2:dir,y2:a,g:.2,cor:'#9ab4cf'});
+      if(o.pauta==='quadros'){top=y0+sobe;var nc=Math.floor((dir-esq)/e),nl=Math.floor((base-top)/e),xi=esq+(dir-esq-nc*e)/2;
+        for(n=0;n<=nl;n++)out.push({t:'l',x1:xi,y1:top+n*e,x2:xi+nc*e,y2:top+n*e,g:.15,cor:'#a9bfd6'});
+        for(n=0;n<=nc;n++)out.push({t:'l',x1:xi+n*e,y1:top,x2:xi+n*e,y2:top+nl*e,g:.15,cor:'#a9bfd6'})}
+      if(o.pauta==='pontos'){top=y0+sobe;nc=Math.floor((dir-esq)/e);xi=esq+(dir-esq-nc*e)/2;
+        for(a=top;a<=base+.001;a+=e)out.push({t:'p',x1:xi,y1:a,x2:xi+nc*e+.01,y2:a,g:.45,cor:'#8a97a8',e:e})}
+      if(o.numerar)out.push({t:'t',x:q?dir:esq,y:y0+p.h-5,s:String(ns[q]),al:q?'right':'left'});
+    }
+    var fx=x0+p.w;
+    if(verso&&d.dentro)posicoesFuros(p.h,Math.round(o.furos)).forEach(function(f){out.push({t:'f',x:fx,y:y0+f})});
+    if(!verso&&d.fora){var passo=Math.min(6,(p.h-30)/p.blocos);out.push({t:'l',x1:fx,y1:y0+15+d.bloco*passo,x2:fx,y2:y0+15+d.bloco*passo+passo*.8,g:1.2,cor:'#555555'})}
+    if(p.corta&&!verso)[[x0,y0,-1,-1],[x0+2*p.w,y0,1,-1],[x0,y0+p.h,-1,1],[x0+2*p.w,y0+p.h,1,1]].forEach(function(m){
+      // marcas para dentro; mais compridas quando encostam na beirada, onde a impressora não pinta
+      var mh=m[0]<4||m[0]>p.PW-4?10:3,mv=m[1]<4||m[1]>p.PH-4?10:3;
+      out.push({t:'l',x1:m[0],y1:m[1],x2:m[0]-m[2]*mh,y2:m[1],g:.15,cor:'#333333'},{t:'l',x1:m[0],y1:m[1],x2:m[0],y2:m[1]-m[3]*mv,g:.15,cor:'#333333'})});
+  }
+  return out;
+}
+function gerarPdf(JsPDF,p){
+  var or=p.PW>p.PH?'landscape':'portrait',doc=new JsPDF({unit:'mm',format:'a4',orientation:or,compress:true}),ordem=[],j,prim=true;
+  if(p.o.modo==='mao'){for(j=0;j<p.a4;j++)ordem.push([j,false]);for(j=0;j<p.a4;j++)ordem.push([j,true])}
+  else for(j=0;j<p.a4;j++)ordem.push([j,false],[j,true]);
+  ordem.forEach(function(u){
+    if(!prim)doc.addPage('a4',or);prim=false;
+    lado(p,u[0],u[1]).forEach(function(e){
+      if(e.t==='t'){doc.setFontSize(8);doc.setTextColor(90);doc.text(e.s,e.x,e.y,{align:e.al});return}
+      if(e.t==='f'){doc.setFillColor(40,40,40);doc.circle(e.x,e.y,.5,'F');return}
+      doc.setDrawColor(e.cor);doc.setLineWidth(e.g);
+      if(e.t==='p'){doc.setLineCap('round');doc.setLineDashPattern([0,e.e],0)}
+      doc.line(e.x1,e.y1,e.x2,e.y2);
+      if(e.t==='p'){doc.setLineDashPattern([],0);doc.setLineCap('butt')}
+    });
+  });
+  doc.addPage('a4','portrait');doc.setTextColor(30);doc.setFontSize(15);doc.text('Conferência e montagem (não faz parte do miolo)',20,25);doc.setFontSize(11);
+  ['Página pronta: '+String(p.w/10).replace('.',',')+' x '+String(p.h/10).replace('.',',')+' cm. Total: '+p.total+' páginas em '+p.blocos+' bloco(s) de '+p.f+' folha(s).',
+   'Folhas A4: '+p.a4+'. Imprima em 100%.'+(p.o.modo==='mao'?' Primeiro as páginas 1 a '+p.a4+' do PDF, depois '+(p.a4+1)+' a '+2*p.a4+' no verso.':' Frente e verso, virar na borda '+p.borda+'.'),
+   p.k>1?'Corte as pilhas nas marcas. Ponha a pilha de cima (ou da esquerda) sobre a outra, na ordem.':p.corta?'Corte nas marcas dos cantos antes de dobrar.':'Não precisa cortar antes de dobrar.',
+   'Separe de '+p.f+' em '+p.f+' folhas. Dobre cada grupo ao meio, com as bolinhas dos furos do lado de dentro.',
+   'Fure nas bolinhas. Na lombada, os tracinhos formam uma escada quando os blocos estão na ordem.'].forEach(function(t,i){doc.text(doc.splitTextToSize(t,170),20,37+i*13)});
+  doc.setDrawColor(0);doc.setLineWidth(.3);doc.line(20,115,70,115);doc.line(20,112,20,118);doc.line(70,112,70,118);doc.text('Esta régua tem 5 cm',74,116);
+  return doc;
+}
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},p;
+function svg(el,ps){
+  el.setAttribute('viewBox','0 0 '+p.PW+' '+p.PH);
+  el.innerHTML=ps.map(function(e){
+    if(e.t==='f')return'<circle cx="'+e.x+'" cy="'+e.y+'" r="2" fill="#c2182b"/>';
+    if(e.t==='t')return'<text x="'+e.x+'" y="'+e.y+'" font-size="7" fill="#333" text-anchor="'+(e.al==='right'?'end':'start')+'">'+e.s+'</text>';
+    return'<line x1="'+e.x1+'" y1="'+e.y1+'" x2="'+e.x2+'" y2="'+e.y2+'" stroke="'+e.cor+'" stroke-width="'+Math.max(e.g*2,e.t==='p'?1:.4)+'"'+(e.t==='p'?' stroke-linecap="round" stroke-dasharray="0 '+e.e+'"':'')+'/>';
+  }).join('');
+  // marcações só da tela: dobra e número das páginas
+  var extra='',v=el.id==='verso';for(var r=0;r<p.l;r++)for(var c=0;c<p.c;c++){var i=(r*p.c+c)*p.a4;if(i>=p.pares)continue;var col=v?p.c-1-c:c,x=p.mx+col*2*p.w,y=p.my+r*p.h,d=paginasDoPar(p,i),n=v?d.verso:d.frente;
+    extra+='<line x1="'+(x+p.w)+'" y1="'+y+'" x2="'+(x+p.w)+'" y2="'+(y+p.h)+'" stroke="#e58a92" stroke-width="1" stroke-dasharray="5 4"/>';
+    for(var q=0;q<2;q++)extra+='<circle cx="'+(x+(q+.5)*p.w)+'" cy="'+(y+p.h/2)+'" r="17" fill="#fff" stroke="#17386f"/><text x="'+(x+(q+.5)*p.w)+'" y="'+(y+p.h/2+6)+'" font-size="17" font-weight="bold" fill="#17386f" text-anchor="middle">'+n[q]+'</text>'}
+  el.innerHTML+=extra;
+}
+function atualizar(){
+  var t=$('tam').value,outro=t==='outro';document.querySelectorAll('.outra').forEach(function(e){e.hidden=!outro});
+  $('esp').disabled=$('pauta').value==='liso';
+  var wh=outro?[num($('lw').value)*10,num($('lh').value)*10]:t.split('x').map(Number);
+  p=planejar({w:wh[0],h:wh[1],paginas:num($('pag').value),folhas:num($('fol').value),pauta:$('pauta').value,esp:num($('esp').value),furos:num($('furos').value),numerar:$('numer').value==='sim',modo:$('modo').value});
+  $('pdf').disabled=!!p.erro;$('res').className=p.erro?'erro':'';document.querySelector('.lados').style.display=p.erro?'none':'';
+  if(p.erro){$('res').textContent=p.erro;$('dica').textContent='';return}
+  $('res').innerHTML='<b>'+p.a4+' folhas A4</b> → '+p.blocos+(p.blocos>1?' blocos':' bloco')+' de '+p.f+(p.f>1?' folhas':' folha')+' = '+p.total+' páginas';
+  svg($('frente'),lado(p,0,false));svg($('verso'),lado(p,0,true));
+  $('dica').textContent=p.o.modo==='auto'?'Na impressora: 100%, frente e verso, virar na borda '+p.borda+'.':'Imprima em 100% as páginas 1 a '+p.a4+'. Devolva o papel e imprima '+(p.a4+1)+' a '+2*p.a4+'. Teste antes com uma folha só.';
+}
+document.querySelectorAll('input,select').forEach(function(e){e.addEventListener('input',atualizar)});
+$('pdf').onclick=function(){gerarPdf(window.jspdf.jsPDF,p).save('miolo-de-caderno.pdf')};
+atualizar();
+})();
+</script>
+</body>
+</html>
