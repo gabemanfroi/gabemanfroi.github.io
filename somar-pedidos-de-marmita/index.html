@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somar pedidos de marmita: cole as mensagens e veja o total</title>
+<meta name="description" content="Cole as mensagens do WhatsApp e veja quantas marmitas de cada prato fazer e o que vai para cada cliente. Grátis, sem cadastro.">
+<link rel="canonical" href="https://gabemanfroi.github.io/somar-pedidos-de-marmita/">
+<meta name="theme-color" content="#1d2a22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d2a22'/%3E%3Cpath d='M7 9h18M7 16h18M7 23h11' stroke='%23ffc24b' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#dfe5da;color:#18211b;font:17px/1.5 "Trebuchet MS","Segoe UI",Roboto,sans-serif}
+.m{max-width:1080px;margin:0 auto;padding:0 16px}
+header{background:#1d2a22;color:#f4f1e6;padding:18px 0 20px}
+h1{font-size:clamp(25px,6vw,40px);line-height:1.12;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:#c9d3c8;max-width:60ch}
+.grade{display:grid;gap:16px;padding-top:16px}
+@media(max-width:859px){.ent{order:2}}
+@media(min-width:860px){.grade{grid-template-columns:1fr 1fr;align-items:start}}
+label,.rot{display:block;font-weight:700;margin:0 0 4px}
+textarea{width:100%;font:16px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:2px solid #1d2a22;border-radius:4px;background:#fff;color:#18211b;resize:vertical}
+.dica{font-size:15px;color:#3c4a40;margin:4px 0 14px}
+.visor{background:#10140f;color:#ffc24b;border-radius:6px;padding:14px 16px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.visor ul{list-style:none;margin:0;padding:0}
+.visor li{display:flex;gap:14px;align-items:baseline;border-bottom:1px solid #3a3f33;padding:5px 0}
+.visor li b{font-size:32px;line-height:1.1;min-width:2.2ch;text-align:right;font-variant-numeric:tabular-nums}
+.visor li span{color:#f5eedb;overflow-wrap:anywhere;min-width:0}
+.visor li.zero{opacity:.62}
+.visor p{margin:10px 0 0;color:#f5eedb}
+.bts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}#aviso{margin:10px 0 0}
+button{font:700 16px/1 sans-serif;font-family:inherit;padding:13px 16px;border:2px solid #1d2a22;border-radius:4px;background:#fff;color:#18211b;cursor:pointer}
+button.f{background:#1d2a22;color:#fff}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #b3470b;outline-offset:2px}
+h2{font-size:23px;margin:30px 0 10px;line-height:1.2}
+#comandas{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));align-items:start}
+.c{background:#fff;padding:12px 14px 20px;min-width:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),95% 100%,90% calc(100% - 7px),85% 100%,80% calc(100% - 7px),75% 100%,70% calc(100% - 7px),65% 100%,60% calc(100% - 7px),55% 100%,50% calc(100% - 7px),45% 100%,40% calc(100% - 7px),35% 100%,30% calc(100% - 7px),25% 100%,20% calc(100% - 7px),15% 100%,10% calc(100% - 7px),5% 100%,0 calc(100% - 7px))}
+.c h3{margin:0 0 4px;font-size:18px;overflow-wrap:anywhere}
+.c ul{margin:0 0 8px;padding:0;list-style:none;font-weight:700}
+.c q{display:block;quotes:none;font-size:15px;color:#46524a;white-space:pre-line;overflow-wrap:anywhere;border-top:1px dashed #9aa79d;padding-top:6px}
+.av{background:#ffe3c2;color:#6b2a00;padding:6px 8px;margin:0 0 8px;font-size:15px}
+.txt{max-width:68ch}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:left;border-bottom:1px solid #9aa79d;padding:6px 8px 6px 0;vertical-align:top}
+footer{margin-top:36px;padding:20px 0;background:#1d2a22;color:#f4f1e6}footer a{color:#ffc24b}
+footer p{margin:0 0 6px}
+@media print{header p,.ent,.bts,.txt,footer{display:none}body,header,.visor{background:#fff;color:#000}.visor,.visor li span,.visor p{color:#000}.c{break-inside:avoid;border:1px solid #000;clip-path:none}.grade{display:block}}
+</style>
+</head>
+<body>
+<header><div class="m"><h1>Somar pedidos de marmita</h1><p>Cole as conversas do WhatsApp. Sai quantas marmitas de cada prato fazer e a comanda de cada cliente.</p></div></header>
+<main class="m">
+<div class="grade">
+<section class="ent">
+<label for="msg">Mensagens dos clientes</label>
+<textarea id="msg" rows="9"></textarea>
+<p class="dica">Estes pedidos são um exemplo. Apague e cole os seus. Nada sai do seu aparelho.</p>
+<label for="pratos">Seus pratos, um por linha</label>
+<textarea id="pratos" rows="5"></textarea>
+<p class="dica">Depois do sinal de igual, escreva os outros jeitos que o cliente usa. Vende por tamanho? Faça uma linha para cada: <b>Frango G = frango g, frango grande</b>.</p>
+</section>
+<section>
+<p class="rot" id="rt">Para fazer</p>
+<div class="visor" aria-live="polite" aria-labelledby="rt"><ul id="tot"></ul><p id="soma"></p></div>
+<div class="bts"><button class="f" id="copiar" type="button">Copiar resumo</button><button id="imprimir" type="button">Imprimir comandas</button><button id="limpar" type="button">Limpar</button></div>
+<p id="aviso" class="av" hidden></p>
+</section>
+</div>
+<h2>Comanda de cada cliente</h2>
+<div id="comandas"></div>
+
+<section class="txt">
+<h2>Como a soma é feita</h2>
+<p>A página procura os nomes dos seus pratos em cada mensagem e pega o número que vem junto: “2 frango”, “duas de frango”, “frango x2”. Prato sem número conta como 1. Número que sobrou, troca, cancelamento ou mensagem sem prato conhecido aparece marcado para você conferir.</p>
+<h2>Exemplo resolvido</h2>
+<table><tr><th>Mensagem</th><th>Conta</th></tr><tr><td>Ana: 2 frango e 1 feijoada</td><td>2 frango, 1 feijoada</td></tr><tr><td>Beto: uma feijoada</td><td>1 feijoada</td></tr><tr><td>Total</td><td><b>2 frango, 2 feijoada</b></td></tr></table>
+<h2>Dúvidas</h2>
+<h3>Como copio várias mensagens de uma vez?</h3>
+<p>No WhatsApp, segure uma mensagem, toque nas outras e escolha copiar. Ao colar, costumam vir o nome e o horário de cada pessoa, e a página usa o nome na comanda. Se vier sem nome, deixe uma linha vazia entre um pedido e outro.</p>
+<h3>O cliente mandou duas mensagens. Soma as duas?</h3>
+<p>Soma e avisa. Se a segunda era uma correção, apague a primeira do campo e o total se ajusta.</p>
+<h3>Ele lê áudio ou foto?</h3>
+<p>Não, só texto. Para um áudio, escreva uma linha com o nome, por exemplo “Carla: 2 feijoada”.</p>
+</section>
+</main>
+<footer><div class="m"><p><a href="/">Mais ferramentas grátis</a></p></div></footer>
+<script id="calc">
+var PAL={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12};
+// Mantém o mesmo comprimento do texto original, para as posições baterem.
+function norm(s){return Array.from(String(s)).map(function(c){var d=c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return d.length===1?d:(c.length===1?c:' '.repeat(c.length))}).join('')}
+function lerPratos(t){
+  return String(t||'').split('\n').map(function(l){
+    var p=l.split('='),nome=p[0].trim();if(!nome)return null;
+    var ap=[nome].concat((p[1]||'').split(',')).map(function(a){return norm(a).trim().replace(/\s+/g,' ')}).filter(Boolean);
+    return {nome:nome,ap:ap};
+  }).filter(Boolean);
+}
+function separar(t){
+  var linhas=String(t||'').replace(/[\u200e\u200f\u202a-\u202e]/g,'').replace(/\r/g,'').split('\n'),out=[],cur=null,vazia=true;
+  linhas.forEach(function(l){
+    var m=l.match(/^\s*\[[^\]]*\d[^\]]*\]\s*([^:]{1,60}):\s*(.*)$/)||l.match(/^\s*\d{1,2}\/\d{1,2}(?:\/\d{2,4})?,?\s+\d{1,2}:\d{2}(?::\d{2})?\s*(?:[ap]m)?\s*-\s*([^:]{1,60}):\s*(.*)$/i);
+    if(m){cur={nome:m[1].trim(),txt:m[2],cab:true};out.push(cur);vazia=false;return}
+    if(!l.trim()){if(cur&&!cur.cab)cur=null;vazia=true;return}
+    var n=l.match(/^\s*([^\d:,;]{2,40}):\s*(.*)$/);
+    if(n&&(!cur||!cur.cab)){cur={nome:n[1].trim(),txt:n[2],talvez:true};out.push(cur);vazia=false;return}
+    if(!cur){cur={nome:'',txt:l};out.push(cur)}else cur.txt+=(cur.txt?'\n':'')+l;
+    vazia=false;
+  });
+  return out.filter(function(o){return o.txt.trim()});
+}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function achar(txt,pratos){
+  var n=norm(txt),hits=[],aps=[];
+  pratos.forEach(function(p,i){p.ap.forEach(function(a){aps.push([a,i])})});
+  aps.sort(function(a,b){return b[0].length-a[0].length});
+  aps.forEach(function(a){
+    var re=new RegExp('(^|[^a-z0-9])('+a[0].split(' ').map(function(w){return esc(w)+'(?:s|es)?'}).join('\\s+')+')(?![a-z0-9])','g'),m;
+    while((m=re.exec(n))){
+      var i=m.index+m[1].length,f=i+m[2].length;re.lastIndex=f;
+      if(!hits.some(function(h){return i<h.f&&f>h.i}))hits.push({i:i,f:f,p:a[1]});
+    }
+  });
+  return hits.sort(function(a,b){return a.i-b.i});
+}
+function numeros(txt,hits){
+  var n=norm(txt),out=[],m,re=/meia duzia|(\d+|uma?|dois|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze)?\s*duzias?|\d+(?:[.,:\/h-]\d+)*|[a-z]+/g;
+  while((m=re.exec(n))){
+    var t=m[0],i=m.index,f=i+t.length,v=null,frac=false;
+    if(t==='meia duzia')v=6;
+    else if(/duzias?$/.test(t))v=12*(m[1]?(PAL[m[1]]||+m[1]):1);
+    else if(/^\d/.test(t)){
+      var dep=n.slice(f,f+6),ant=n.slice(Math.max(0,i-3),i);
+      if(/[:\/h-]/.test(t)||/^\s*(h|hs|hora|horas|min|reais)\b/.test(dep)||/r\$\s*$/.test(ant))continue;
+      if(/[.,]/.test(t)||/^\s*g\b|^\s*(ml|kg)\b/.test(dep))frac=true;
+      v=frac?NaN:+t;
+    }else if(PAL[t])v=PAL[t];
+    if(v===null)continue;
+    if(hits.some(function(h){return i<h.f&&f>h.i}))continue;
+    out.push({i:i,f:f,v:v,art:t==='um'||t==='uma'});
+  }
+  return out;
+}
+var FILL=/^(\s|x|\*|-|:|\(|\)|\b(de|do|da|o|a|marmitas?|marmitex|quentinhas?|pratos?|potes?|caixas?|un|unid|unidades?|porcao|porcoes)\b)*$/;
+var LIMITE=999;
+function lerMsg(txt,pratos){
+  var n=norm(txt),hits=achar(txt,pratos),nums=numeros(txt,hits),itens=[],av=[],usado=[];
+  hits.forEach(function(h,k){
+    var ant=k?hits[k-1].f:0,prox=k<hits.length-1?hits[k+1].i:n.length,q=null;
+    var gap=n.slice(ant,h.i);
+    if(/(^|[^a-z])(sem|nao|nem)\s+(\w+\s+)?$/.test(gap)){av.push('tem “sem” ou “não” antes de '+pratos[h.p].nome);return}
+    for(var j=nums.length-1;j>=0;j--){var x=nums[j];
+      if(x.f<=h.i&&x.i>=ant&&usado.indexOf(j)<0&&FILL.test(n.slice(x.f,h.i))){q=x.v;usado.push(j);break}}
+    if(q===null&&k&&/^\s*(de|com|c\/|ao?|na|no)\s+$/.test(gap)){if(hits[k-1].p!==h.p)av.push('“'+txt.slice(hits[k-1].i,h.f)+'” contou como um prato só');return}
+    if(q===null)for(j=0;j<nums.length;j++){x=nums[j];
+      if(x.i>=h.f&&x.f<=prox&&usado.indexOf(j)<0&&/^[\sx:*=(-]*$/.test(n.slice(h.f,x.i))){
+        var resto=n.slice(x.f,prox);
+        if(prox===n.length||/[,;.\n)]|\se\s/.test(resto)||!FILL.test(resto)){q=x.v;usado.push(j)}
+        break}}
+    if(q===null)q=1;
+    if(!(q<=LIMITE)){av.push('quantidade estranha em '+pratos[h.p].nome+', não somei');return}
+    if(q===0)return;
+    itens.push({p:h.p,q:q});
+  });
+  if(!hits.length)av.push('não achei nenhum prato da sua lista');
+  var sobra=nums.filter(function(x,j){return usado.indexOf(j)<0&&!x.art}).map(function(x){return txt.slice(x.i,x.f).trim()});
+  if(hits.length&&sobra.length)av.push('número que não usei: '+sobra.join(', '));
+  if(/cancel|troc|em vez|no lugar|desist|corrig|na verdade|alias/.test(n))av.push('parece troca ou cancelamento');
+  return {itens:itens,avisos:av};
+}
+function somar(msgs,listaPratos){
+  var pratos=lerPratos(listaPratos),tot=pratos.map(function(){return 0}),cli=[],idx=Object.create(null);
+  separar(msgs).forEach(function(m,i){
+    var r=lerMsg(m.txt,pratos);
+    // "Feijoada: 2" não é cliente chamado Feijoada
+    if(m.talvez&&achar(m.nome,pratos).length){m.txt=m.nome+': '+m.txt;m.nome='';r=lerMsg(m.txt,pratos)}
+    var k=m.nome?norm(m.nome):'#'+i,c=idx[k];
+    if(!c){c=idx[k]={nome:m.nome||'Pedido '+(i+1),q:pratos.map(function(){return 0}),txt:[],avisos:[],n:0};cli.push(c)}
+    c.n++;c.txt.push(m.txt.trim());c.avisos=c.avisos.concat(r.avisos);
+    r.itens.forEach(function(x){c.q[x.p]+=x.q;tot[x.p]+=x.q});
+  });
+  cli.forEach(function(c){if(c.n>1)c.avisos.push('mandou '+c.n+' mensagens, somei todas')});
+  return {pratos:pratos.map(function(p){return p.nome}),tot:tot,cli:cli,total:tot.reduce(function(a,b){return a+b},0)};
+}
+function resumo(r){
+  var l=['PARA FAZER'];r.pratos.forEach(function(p,i){if(r.tot[i])l.push(r.tot[i]+' x '+p)});
+  l.push('Total: '+r.total,'','POR CLIENTE');
+  r.cli.forEach(function(c){var t=r.pratos.map(function(p,i){return c.q[i]?c.q[i]+' '+p:''}).filter(Boolean).join(', ');l.push(c.nome+': '+(t||'conferir')+(c.avisos.length&&t?' (conferir)':''))});
+  return l.join('\n');
+}
+</script>
+<script>
+var $=function(i){return document.getElementById(i)},R;
+$('msg').value='[10:02, 04/01] Ana: Bom dia! 2 frango e 1 feijoada\n[10:05, 04/01] Beto: me vê uma feijoada sem couve\n[10:11, 04/01] Carla Salão: três de carne de panela, entrega 12h\n[10:20, 04/01] Ana: aliás, mais 1 carne\n[10:31, 04/01] Davi: quero o de sempre';
+$('pratos').value='Frango com batata = frango\nFeijoada = feijuca\nCarne de panela = carne, panela';
+function el(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
+function ver(){
+  R=somar($('msg').value,$('pratos').value);
+  $('tot').replaceChildren.apply($('tot'),R.pratos.map(function(p,i){var l=el('li',null,R.tot[i]?'':'zero');l.append(el('b',R.tot[i]),el('span',p));return l}));
+  var conf=R.cli.filter(function(c){return c.avisos.length}).length;
+  $('soma').textContent=!R.pratos.length?'Escreva pelo menos um prato na sua lista.':!R.cli.length?'Cole as mensagens para somar.':'Total '+R.total+' em '+R.cli.length+(R.cli.length===1?' cliente':' clientes');
+  $('aviso').hidden=!conf;$('aviso').textContent=conf===1?'1 comanda precisa da sua conferência.':conf+' comandas precisam da sua conferência.';
+  var ord=R.cli.slice().sort(function(a,b){return (b.avisos.length>0)-(a.avisos.length>0)});
+  $('comandas').replaceChildren.apply($('comandas'),ord.map(function(c){
+    var d=el('article',null,'c'),u=el('ul');d.append(el('h3',c.nome));
+    R.pratos.forEach(function(p,i){if(c.q[i])u.append(el('li',c.q[i]+' × '+p))});d.append(u);
+    if(c.avisos.length)d.append(el('p','Confira: '+c.avisos.join('; ')+'.','av'));
+    d.append(el('q',c.txt.join('\n')));return d}));
+}
+$('msg').oninput=$('pratos').oninput=ver;
+$('limpar').onclick=function(){$('msg').value='';ver();$('msg').focus()};
+$('imprimir').onclick=function(){print()};
+$('copiar').onclick=function(){var b=this,t=resumo(R);function ok(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar resumo'},1800)}
+  function velho(){var a=el('textarea');a.value=t;document.body.append(a);a.select();var f=document.execCommand('copy');a.remove();if(f)ok();else b.textContent='Não deu para copiar'}
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,velho);else velho()};
+ver();
+</script>
+</body>
+</html>

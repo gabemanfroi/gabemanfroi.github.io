@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cronograma de produção para confeitaria: que horas começar</title>
+<meta name="description" content="Diga a hora da entrega e as etapas de cada encomenda. Veja que horas começar, sem dois bolos no forno ao mesmo tempo. Grátis, sem cadastro.">
+<link rel="canonical" href="https://gabemanfroi.github.io/cronograma-de-producao-confeitaria/">
+<meta name="theme-color" content="#ff5a1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff5a1f'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23fff'/%3E%3Cpath d='M16 9v7l5 4' stroke='%23111' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font:17px/1.45 "Helvetica Neue",Helvetica,Arial,Roboto,sans-serif}
+.m{max-width:1080px;margin:0 auto;padding:0 16px}
+header{background:#ff5a1f;padding:16px 0 14px}
+h1{font-size:clamp(25px,6.6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;max-width:56ch}header a{color:#111;font-weight:700}
+.grade{display:grid;gap:20px 40px;margin-top:16px}
+@media(min-width:880px){.grade{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.grade>*{min-width:0}
+#ini{font-size:clamp(22px,5.6vw,32px);font-weight:800;line-height:1.15;letter-spacing:-.01em;margin:0 0 4px}
+.dia{background:#111;color:#fff;font-weight:700;padding:6px 10px;margin-top:14px}
+.ln{display:grid;grid-template-columns:62px 12px 1fr;gap:0 10px;align-items:stretch;border-bottom:1px solid #cfcfcf}
+.ln time{font-weight:800;font-size:19px;padding:9px 0;font-variant-numeric:tabular-nums}
+.ln i{background:#111}.ln.forno i{background:#ff5a1f}.ln.espera i{background:repeating-linear-gradient(#8a8a8a 0 3px,#fff 3px 6px)}.ln.entrega i{background:#0a7d3c}
+.ln div{padding:9px 0;min-width:0;overflow-wrap:anywhere}
+.ln b{display:block;line-height:1.2}.ln small{font-size:15px;color:#444}
+.ln.entrega b{color:#086230}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:8px 0 0;padding:0;list-style:none}
+.leg i{display:inline-block;width:12px;height:12px;margin-right:6px;background:#111}.leg .f{background:#ff5a1f}.leg .e{background:repeating-linear-gradient(#8a8a8a 0 3px,#fff 3px 6px)}
+h2{font-size:24px;letter-spacing:-.01em;line-height:1.15;margin:26px 0 8px}.grade h2{margin-top:0}
+h3{font-size:18px;margin:16px 0 2px}
+fieldset{border:2px solid #111;margin:0 0 14px;padding:12px;min-width:0}
+legend{font-weight:800;padding:0 6px}
+label{display:block;font-weight:700;font-size:15px;min-width:0}
+input,select{width:100%;min-width:0;font:16px/1.3 sans-serif;font-family:inherit;color:#111;background:#fff;border:1px solid #555;border-radius:0;padding:9px;margin-top:3px}
+.et{display:grid;grid-template-columns:1fr 78px;gap:6px;border-top:1px solid #cfcfcf;padding:10px 0}
+.et .bt{display:flex;gap:6px;grid-column:1/-1}.et select{margin:0;flex:1}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+button{font:700 16px/1.1 sans-serif;font-family:inherit;border:2px solid #111;background:#fff;color:#111;padding:12px 14px;cursor:pointer}
+button.p{padding:8px 11px;min-width:42px}
+button.f{background:#111;color:#fff}
+button.x{border:0;text-decoration:underline;padding:10px 0;margin-left:14px;font-weight:400}
+.bts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #0057d9;outline-offset:2px}
+.av{background:#ffe5db;border-left:6px solid #ff5a1f;padding:8px 10px;margin:8px 0}.av:empty{display:none}
+.nota{font-size:15px;color:#444;margin:0 0 12px}
+.txt>*{max-width:66ch}.txt p{margin:0 0 8px}
+footer{background:#111;color:#fff;margin-top:34px;padding:20px 0}footer a{color:#ff9a73}footer p{margin:0 0 6px}
+@media print{header p,.ent,.bts,.txt,footer{display:none}header{background:#fff;padding:0}.grade{display:block}.ln,.dia{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ln i{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="m"><h1>Cronograma de produção para confeitaria</h1><p>Diga a hora da entrega. A página conta para trás e mostra que horas começar cada etapa. <a href="#encs">Colocar minhas encomendas</a></p></div></header>
+<main class="m">
+<div class="grade">
+<section>
+<p id="ini" aria-live="polite"></p>
+<p class="av" id="av"></p>
+<ul class="leg"><li><i></i>Mão na massa</li><li><i class="f"></i>Forno</li><li><i class="e"></i>Espera</li></ul>
+<div id="ag"></div>
+<div class="bts"><button class="f" id="copiar" type="button">Copiar agenda</button><button id="imprimir" type="button">Imprimir</button></div>
+</section>
+<section class="ent">
+<h2>Encomendas</h2>
+<p class="nota">Encomendas e tempos são um exemplo. Use os tempos da sua cozinha, como 50 min ou 1h30. Fica salvo só neste aparelho.</p>
+<fieldset><legend>Seu horário na cozinha</legend><div class="g" style="margin:0"><label>Começa às<input type="time" id="de"></label><label>Para às<input type="time" id="ate"></label></div></fieldset>
+<div id="encs"></div>
+<div class="bts"><button id="mais" type="button">Adicionar encomenda</button><button id="exemplo" type="button">Voltar ao exemplo</button></div>
+</section>
+</div>
+<section class="txt">
+<h2>Como a conta é feita</h2>
+<p>A página parte da hora da entrega e coloca a última etapa logo antes dela, depois a penúltima, até a primeira. Mão na massa e forno só entram no seu horário de trabalho. Você faz uma coisa por vez e o forno recebe uma encomenda por vez. Se duas batem, uma vai para mais cedo. Espera (esfriar, gelar) começa assim que a etapa anterior termina e pode passar a noite.</p>
+<h2>Exemplo resolvido</h2>
+<p>Entrega às 15h. Decorar leva 1h: começa às 14h. Gelar leva 4h: começa às 10h. Rechear leva 40 min: começa às 9h20. Se a cozinha abre às 8h e falta assar por 50 min e esfriar por 2h, essas etapas não cabem na mesma manhã e o forno vai para a véspera.</p>
+<h2>Dúvidas</h2>
+<h3>Enquanto um bolo está no forno, posso mexer em outro?</h3>
+<p>Sim. O forno não ocupa as suas mãos no cálculo. Por isso separe “bater massa” (mão na massa) de “assar” (forno).</p>
+<h3>Cabem dois bolos no meu forno. Como faço?</h3>
+<p>Se eles assam juntos, coloque os dois na mesma encomenda ou marque um deles como espera no lugar de forno.</p>
+<h3>Posso deixar o bolo parado entre uma etapa e outra?</h3>
+<p>Quando a agenda precisa encaixar, pode sobrar um intervalo entre duas etapas. Ele aparece escrito na linha. Se a sua receita não aguenta essa pausa, mude a ordem ou o horário de trabalho.</p>
+</section>
+</main>
+<footer><div class="m"><p><a href="/">Mais ferramentas grátis</a></p></div></footer>
+<script id="calc">
+// Tempo interno: minutos corridos no relógio local, sem fuso.
+function dur(s){
+  s=String(s==null?'':s).trim().toLowerCase().replace(/\s/g,'');if(!s)return 0;var m;
+  if(m=s.match(/^(\d+)(?:h|:)(\d{1,2})(?:m|min)?$/))return +m[1]*60+ +m[2];
+  if(m=s.match(/^(\d+(?:[.,]\d+)?)(?:h|hs|hora|horas)$/))return Math.round(+m[1].replace(',','.')*60);
+  if(m=s.match(/^(\d+)(?:m|min|mins|minutos)?$/))return +m[1];
+  return NaN;
+}
+function hm(s){var m=/^(\d\d?):(\d\d)/.exec(s||'');return m?+m[1]*60+ +m[2]:NaN}
+function paraMin(s){var m=/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(s||'');return m?Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5])/6e4:NaN}
+var DIA=1440,LIM=20160;
+// Último início possível para a etapa, terminando até "fim".
+function encaixar(fim,d,tipo,ocup,de,ate){
+  var t=fim-d;if(tipo==='espera')return t;
+  for(var k=0;k<5000;k++){
+    var base=Math.floor(t/DIA)*DIA,ini=base+de,lim=base+ate;
+    if(t<ini){t=base-DIA+ate-d;continue}
+    if(t+d>lim){t=lim-d;continue}
+    var c=null;ocup.forEach(function(o){if(t<o.f&&t+d>o.i&&(!c||o.i<c.i))c=o});
+    if(!c)return t;
+    t=c.i-d;
+  }
+  return null;
+}
+function agendar(encs,de,ate){
+  de=hm(de);ate=hm(ate);
+  if(isNaN(de)||isNaN(ate)||ate<=de)return {erro:'O fim do seu horário precisa ser depois do começo.'};
+  var fila=[],av=[],ocup={mao:[],forno:[]},out=[];
+  for(var i=0;i<encs.length;i++){
+    var e=encs[i],nome=String(e.nome||'').trim()||'Encomenda '+(i+1),f=paraMin(e.entrega),et=[];
+    if(isNaN(f))return {erro:nome+': escolha o dia e a hora da entrega.'};
+    for(var j=0;j<e.etapas.length;j++){
+      var s=e.etapas[j],d=dur(s.t),n=String(s.n||'').trim()||'Etapa '+(j+1);
+      if(isNaN(d))return {erro:nome+', '+n+': escreva o tempo como 50 min ou 1h30.'};
+      if(d>LIM)return {erro:nome+', '+n+': o máximo por etapa é 14 dias.'};
+      if(d===0){av.push(nome+', '+n+': sem tempo, ficou fora da agenda.');continue}
+      if(s.tipo!=='espera'&&d>ate-de)return {erro:nome+', '+n+': não cabe em um dia de trabalho. Divida em duas etapas.'};
+      et.push({n:n,d:d,tipo:s.tipo});
+    }
+    fila.push({nome:nome,i:i,fim:f,entrega:f,et:et,feitas:[]});
+    out.push({i:f,f:f,tipo:'entrega',n:'Entregar',enc:nome,folga:0});
+  }
+  for(;;){
+    var m=null;fila.forEach(function(q){if(q.et.length&&(!m||q.fim>m.fim))m=q});
+    if(!m)break;
+    var x=m.et.pop(),t=encaixar(m.fim,x.d,x.tipo,ocup[x.tipo]||[],de,ate);
+    if(t===null)return {erro:'Não encontrei espaço na agenda. Aumente o seu horário.'};
+    var r={i:t,f:t+x.d,tipo:x.tipo,n:x.n,enc:m.nome,folga:m.fim-t-x.d};
+    if(x.tipo!=='espera')ocup[x.tipo].push(r);
+    out.push(r);m.feitas.unshift(r);m.fim=t;
+  }
+  // A espera começa assim que a etapa anterior termina; a folga fica depois dela.
+  fila.forEach(function(q){var c=q.feitas;c.forEach(function(x,i){
+    if(i&&x.tipo==='espera'){var d=x.f-x.i;x.i=c[i-1].f;x.f=x.i+d}
+  });c.forEach(function(x,i){x.folga=(i<c.length-1?c[i+1].i:q.entrega)-x.f})});
+  out.sort(function(a,b){return a.i-b.i||(a.tipo==='entrega')-(b.tipo==='entrega')});
+  return {agenda:out,avisos:av};
+}
+function durTxt(d){var h=Math.floor(d/60),m=d%60;return h?h+'h'+(m?('0'+m).slice(-2):''):m+' min'}
+function horaTxt(t){var m=((t%DIA)+DIA)%DIA;return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+m%60).slice(-2)}
+function diaTxt(t){var d=new Date(t*6e4);return ['domingo','segunda','terça','quarta','quinta','sexta','sábado'][d.getUTCDay()]+', '+('0'+d.getUTCDate()).slice(-2)+'/'+('0'+(d.getUTCMonth()+1)).slice(-2)}
+</script>
+<script>
+var $=function(i){return document.getElementById(i)},K='cronograma-confeitaria-1',R;
+function p2(n){return ('0'+n).slice(-2)}
+function dataEm(d,h){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+h}
+function ex(){var d=new Date();d.setDate(d.getDate()+((6-d.getDay()+7)%7||7));if((d-new Date())/864e5<2.5)d.setDate(d.getDate()+7);
+  return {de:'08:00',ate:'20:00',encs:[
+  {nome:'Bolo da Júlia',entrega:dataEm(d,'15:00'),etapas:[{n:'Bater massa',t:'30 min',tipo:'mao'},{n:'Assar',t:'50 min',tipo:'forno'},{n:'Esfriar',t:'2h',tipo:'espera'},{n:'Rechear e montar',t:'40 min',tipo:'mao'},{n:'Gelar',t:'4h',tipo:'espera'},{n:'Decorar',t:'1h',tipo:'mao'}]},
+  {nome:'Cento de brigadeiro',entrega:dataEm(d,'14:00'),etapas:[{n:'Cozinhar o ponto',t:'40 min',tipo:'mao'},{n:'Esfriar',t:'3h',tipo:'espera'},{n:'Enrolar',t:'1h30',tipo:'mao'}]}]}}
+var S=ex();try{var g=JSON.parse(localStorage.getItem(K));if(g&&Array.isArray(g.encs))S=g}catch(e){}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function bot(c,x,a,fn){var b=el('button',c,x);b.type='button';if(a)b.setAttribute('aria-label',a);b.onclick=fn;return b}
+function inp(o,k,tp,rot,vis){var i=el('input');i.type=tp;i.value=o[k]||'';i.oninput=function(){o[k]=i.value;ver()};if(vis){var l=el('label',0,rot);l.append(i);return l}i.setAttribute('aria-label',rot);return i}
+function desenhar(){
+  $('de').value=S.de;$('ate').value=S.ate;
+  $('encs').replaceChildren.apply($('encs'),S.encs.map(function(e,i){
+    var f=el('fieldset');f.append(el('legend',0,'Encomenda '+(i+1)),inp(e,'nome','text','Nome',1),inp(e,'entrega','datetime-local','Entrega',1));
+    var h=el('p','nota','Etapas, na ordem em que você faz');h.style.margin='12px 0 4px';f.append(h);
+    e.etapas.forEach(function(s,j){var d=el('div','et'),n='etapa '+(j+1),b=el('div','bt'),q=el('select');
+      [['mao','Mão na massa'],['forno','Forno'],['espera','Espera']].forEach(function(o){var x=el('option',0,o[1]);x.value=o[0];q.append(x)});
+      q.value=s.tipo;q.setAttribute('aria-label','Tipo da '+n);q.onchange=function(){s.tipo=q.value;ver()};
+      b.append(q);if(j)b.append(bot('p','↑','Subir '+n,function(){e.etapas.splice(j-1,0,e.etapas.splice(j,1)[0]);desenhar()}));
+      b.append(bot('p','×','Tirar '+n,function(){e.etapas.splice(j,1);desenhar()}));
+      d.append(inp(s,'n','text','Nome da '+n),inp(s,'t','text','Tempo da '+n),b);f.append(d)});
+    f.append(bot('p','Adicionar etapa','',function(){e.etapas.push({n:'',t:'30 min',tipo:'mao'});desenhar()}));
+    if(S.encs.length>1)f.append(bot('x','Tirar encomenda','',function(){S.encs.splice(i,1);desenhar()}));
+    return f}));
+  ver();
+}
+function ver(){
+  R=agendar(S.encs,S.de,S.ate);try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+  $('copiar').disabled=$('imprimir').disabled=!!R.erro;
+  if(R.erro){$('ini').textContent='Falta acertar um dado';$('av').textContent=R.erro;$('ag').replaceChildren();return}
+  var a=R.agenda,n=new Date(),agora=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate(),n.getHours(),n.getMinutes())/6e4,av=R.avisos.slice();
+  $('ini').textContent='Comece '+diaTxt(a[0].i)+', às '+horaTxt(a[0].i);
+  if(a[0].i<agora)av.unshift('Esse horário já passou. Mude a entrega, encurte etapas ou aumente o seu horário.');
+  $('av').textContent=av.join(' ');
+  var dia='',ns=[];a.forEach(function(x){var d=diaTxt(x.i);if(d!==dia)ns.push(el('div','dia',dia=d));
+    var l=el('div','ln '+x.tipo),c=el('div');c.append(el('b',0,x.n+(x.tipo==='entrega'?' '+x.enc:'')));
+    if(x.tipo!=='entrega')c.append(el('small',0,x.enc+' · '+durTxt(x.d=x.f-x.i)+', até '+(diaTxt(x.f)!==d?diaTxt(x.f)+' ':'')+horaTxt(x.f)+(x.folga>0?' · depois, intervalo de '+durTxt(x.folga):'')));
+    l.append(el('time',0,horaTxt(x.i)),el('i'),c);ns.push(l)});
+  $('ag').replaceChildren.apply($('ag'),ns);
+}
+$('de').oninput=function(){S.de=this.value;ver()};$('ate').oninput=function(){S.ate=this.value;ver()};
+$('mais').onclick=function(){var u=S.encs[S.encs.length-1];S.encs.push({nome:'',entrega:u?u.entrega:ex().encs[0].entrega,etapas:[{n:'Preparar',t:'1h',tipo:'mao'}]});desenhar();$('encs').lastChild.querySelector('input').focus()};
+$('exemplo').onclick=function(){if(confirm('Trocar suas encomendas pelo exemplo?')){S=ex();desenhar()}};
+$('imprimir').onclick=function(){print()};
+$('copiar').onclick=function(){var b=this,dia='',t=R.agenda.map(function(x){var d=diaTxt(x.i),p=d!==dia?(dia?'\n':'')+(dia=d).toUpperCase()+'\n':'';return p+horaTxt(x.i)+' '+x.n+' ('+x.enc+')'}).join('\n');
+  function ok(){b.textContent='Copiada';setTimeout(function(){b.textContent='Copiar agenda'},1800)}
+  function velho(){var a=el('textarea');a.value=t;document.body.append(a);a.select();var f=document.execCommand('copy');a.remove();if(f)ok();else b.textContent='Não deu para copiar'}
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,velho);else velho()};
+desenhar();
+</script>
+</body>
+</html>

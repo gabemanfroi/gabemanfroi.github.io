@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantidade de recheio para bolo: gramas por camada</title>
+<meta name="description" content="Calcule quantos gramas de recheio vão em cada camada do bolo, com a espessura que você quer e o peso do seu recheio. Diz quantas receitas fazer. Grátis.">
+<link rel="canonical" href="https://gabemanfroi.github.io/quantidade-de-recheio-para-bolo/">
+<meta name="theme-color" content="#cfe3c0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23cfe3c0'/%3E%3Cpath d='M5 7h22v5H5zM5 20h22v5H5z' fill='%235a2c17'/%3E%3Cpath d='M5 12h22v8H5z' fill='%23e5487d'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#cfe3c0;color:#3a1a0c;font:17px/1.5 "Gill Sans","Gill Sans MT",Optima,Candara,Roboto,sans-serif;font-size:18px}
+.m{max-width:980px;margin:0 auto;padding:0 16px}
+h1{font-family:Rockwell,"Roboto Slab","Noto Serif",Georgia,serif;font-size:clamp(27px,7vw,50px);line-height:1.06;margin:16px 0 4px;text-wrap:balance}
+header p{margin:0 0 14px;max-width:50ch}
+#bolo svg{display:block;width:100%;height:auto;max-height:330px}
+.grade{display:grid;gap:12px 36px}
+@media(min-width:800px){.grade{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;margin-top:14px}}
+.grade>*{min-width:0}
+#g{font-family:Rockwell,"Roboto Slab","Noto Serif",Georgia,serif;font-weight:700;font-size:clamp(40px,13vw,68px);line-height:1;margin:4px 0 0;overflow-wrap:anywhere}
+#g small{font-size:.4em;display:block;margin-top:4px}
+.sai{margin:10px 0;padding:0;list-style:none}.sai li{border-top:2px solid #3a1a0c;padding:6px 0}
+.pn{background:#5a2c17;color:#fff3e6;padding:16px;border-radius:22px 22px 4px 4px}
+label{display:block;font-weight:700;min-width:0;line-height:1.25}
+input,select{width:100%;min-width:0;font:18px/1.3 sans-serif;font-family:inherit;color:#3a1a0c;background:#fff8ef;border:0;border-radius:6px;padding:10px;margin-top:4px}
+.d{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;margin-bottom:14px}.d .t{grid-column:1/-1}
+.pn h2{font-size:20px;margin:6px 0 6px;color:#ffb3cd}.pn p{margin:0 0 10px;font-size:16px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #e5487d;outline-offset:2px}
+.av{background:#fff8ef;border-left:8px solid #c01f58;padding:8px 12px;margin:8px 0}.av:empty{display:none}
+h2{font-family:Rockwell,"Roboto Slab","Noto Serif",Georgia,serif;font-size:25px;line-height:1.2;margin:26px 0 6px}h3{font-size:19px;margin:16px 0 2px}
+.txt>*{max-width:62ch}.txt p{margin:0 0 8px}
+footer{background:#5a2c17;color:#fff3e6;margin-top:32px;padding:20px 0}footer a{color:#ffb3cd}footer p{margin:0 0 6px}
+@media print{body{background:#fff}.pn,.txt,footer{display:none}#bolo svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="m"><h1>Quantidade de recheio para bolo</h1><p>Quantos gramas colocar em cada camada, para todas saírem iguais na balança.</p></header>
+<main class="m">
+<div class="grade">
+<section>
+<p id="g" aria-live="polite"></p>
+<p class="av" id="av"></p>
+<div id="bolo"></div>
+<ul class="sai" id="sai"></ul>
+</section>
+<section class="pn">
+<p>Os valores são um exemplo. Troque pelos do seu bolo.</p>
+<div class="d">
+<label class="t">Formato<select id="fo"><option value="r">Redondo</option><option value="q">Quadrado</option><option value="t">Retangular</option></select></label>
+<label id="la"><span>Diâmetro (cm)</span><input id="a" inputmode="decimal" value="20"></label>
+<label id="lb" hidden>Comprimento (cm)<input id="b" inputmode="decimal" value="30"></label>
+<label>Camadas de recheio<input id="n" inputmode="numeric" value="3"></label>
+<label>Altura do recheio (cm)<input id="h" inputmode="decimal" value="1,5"></label>
+<label>Altura de cada massa (cm)<input id="ma" inputmode="decimal" value="2"></label>
+<label>Borda sem recheio (cm)<input id="bo" inputmode="decimal" value="0"></label>
+</div>
+<h2>O peso do seu recheio</h2>
+<p>Encha um copo medidor com o recheio pronto, sem o peso do copo, e anote. Um recheio aerado pesa menos que um brigadeiro.</p>
+<div class="d">
+<label>Medida do copo (ml)<input id="ml" inputmode="decimal" value="200"></label>
+<label>Peso do recheio (g)<input id="pe" inputmode="decimal" value="220"></label>
+<label>Sua receita rende (g)<input id="re" inputmode="decimal" value="600"></label>
+<label>Fazer a mais (%)<input id="so" inputmode="decimal" value="5"></label>
+</div>
+</section>
+</div>
+<section class="txt">
+<h2>Como a conta é feita</h2>
+<p>Área do bolo × altura do recheio dá o volume de uma camada, em ml. O copo que você pesou diz quantos gramas tem cada ml. Volume × peso por ml dá os gramas por camada. A borda sem recheio é descontada em toda a volta.</p>
+<h2>Exemplo resolvido</h2>
+<p>Bolo redondo de 20 cm com 1,5 cm de recheio: 3,14 × 10 × 10 × 1,5 = 471 ml. Se 200 ml pesam 220 g, cada ml pesa 1,1 g. São 518 g por camada. Com 3 camadas, 1.555 g. Com 5% a mais, 1.633 g.</p>
+<h2>Dúvidas</h2>
+<h3>Quantas camadas de recheio tem um bolo com 4 massas?</h3>
+<p>Três: o recheio fica entre as massas, então é sempre uma a menos.</p>
+<h3>Para que serve a borda sem recheio?</h3>
+<p>Para quando você faz um anel de contenção na beirada com outro creme. Coloque a largura do anel. Sem anel, deixe zero.</p>
+<h3>O recheio afundou e a camada ficou mais baixa. Por quê?</h3>
+<p>A conta considera o recheio firme. Massa muito molhada absorve um pouco, e o peso das camadas de cima aperta as de baixo. Anote quanto usou e ajuste a porcentagem a mais na próxima vez.</p>
+</section>
+</main>
+<footer><div class="m"><p><a href="/">Mais ferramentas grátis</a></p></div></footer>
+<script id="calc">
+function num(s){
+  s=String(s==null?'':s).trim();if(!s)return 0;
+  if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');
+  else if(/^[1-9]\d{0,2}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  return /^\d*\.?\d+$|^\d+\.$/.test(s)?+s:NaN;
+}
+function recheio(o){
+  var v={};for(var k in o)v[k]=k==='fo'?o[k]:num(o[k]);
+  var e=function(t){return {erro:t}};
+  if(!(v.a>=5&&v.a<=150))return e('O tamanho do bolo precisa ficar entre 5 e 150 cm.');
+  if(v.fo==='t'&&!(v.b>=5&&v.b<=150))return e('O comprimento precisa ficar entre 5 e 150 cm.');
+  if(!(v.n>=1&&v.n<=12)||v.n!==Math.floor(v.n))return e('Camadas de recheio: use um número inteiro de 1 a 12.');
+  if(!(v.h>0&&v.h<=10))return e('A altura do recheio precisa ficar entre 0,1 e 10 cm.');
+  if(!(v.ma>=0&&v.ma<=15))return e('A altura da massa precisa ficar entre 0 e 15 cm.');
+  if(!(v.ml>0&&v.ml<=1e5&&v.pe>0&&v.pe<=1e5))return e('Diga a medida do copo e o peso do recheio que coube nele.');
+  var dens=v.pe/v.ml;if(dens<.1||dens>2)return e('O peso não combina com a medida do copo. Confira os dois números.');
+  if(!(v.so>=0&&v.so<=100))return e('Fazer a mais: use de 0 a 100%.');
+  if(isNaN(v.re)||v.re>1e6)return e('Confira quanto a sua receita rende.');
+  if(isNaN(v.bo))return e('Borda: use só números.');
+  var a=v.a-2*v.bo,b=(v.fo==='t'?v.b:v.a)-2*v.bo;
+  if(a<=0||b<=0)return e('A borda é maior que o bolo.');
+  var ar=v.fo==='r'?Math.PI*a*a/4:a*b,ml=ar*v.h,g=ml*dens,tot=g*v.n,com=tot*(1+v.so/100);
+  return {v:v,area:ar,ml:ml,g:g,total:tot,comSobra:com,receitas:v.re>0?com/v.re:0,altura:v.n*v.h+(v.n+1)*v.ma};
+}
+</script>
+<script>
+var $=function(i){return document.getElementById(i)},IDS=['fo','a','b','n','h','ma','bo','ml','pe','re','so'];
+function f(n,c){return n.toLocaleString('pt-BR',{maximumFractionDigits:c||0})}
+function desenho(r){
+  var v=r.v,H=r.altura,W=v.a,mx=Math.max(W,H*1.1),s=250/mx,w=W*s,x=(340-w)/2-20,y=12,o='',bx=Math.min(v.bo*s,w/2);
+  function ret(c,h,x0,w0){o+='<rect x="'+x0+'" y="'+y+'" width="'+w0+'" height="'+h+'" fill="'+c+'"/>'}
+  for(var i=0;i<=v.n;i++){
+    ret('#5a2c17',v.ma*s,x,w);y+=v.ma*s;
+    if(i<v.n){var h=v.h*s;ret('#fff3e6',h,x,w);ret('#e5487d',h,x+bx,w-2*bx);
+      o+='<path d="M'+(x+w+3)+' '+(y+h/2)+'h10" stroke="#3a1a0c" stroke-width="1.5"/><text x="'+(x+w+16)+'" y="'+(y+h/2+4)+'" font-size="'+Math.max(6,Math.min(14,(h+v.ma*s)*.8))+'" font-weight="700" fill="#3a1a0c">'+f(r.g)+' g</text>';y+=h}
+  }
+  o+='<rect x="'+(x-16)+'" y="'+y+'" width="'+(w+32)+'" height="6" rx="3" fill="#fff"/>';
+  return '<svg viewBox="0 0 350 '+(y+12)+'" role="img" aria-label="Corte do bolo com '+v.n+' camadas de recheio de '+f(r.g)+' gramas">'+o+'</svg>';
+}
+function ver(){
+  var o={};IDS.forEach(function(i){o[i]=$(i).value});
+  $('lb').hidden=o.fo!=='t';$('la').firstChild.textContent=o.fo==='r'?'Diâmetro (cm)':o.fo==='q'?'Lado (cm)':'Largura (cm)';
+  var r=recheio(o);
+  if(r.erro){$('g').textContent='';$('av').textContent=r.erro;$('bolo').innerHTML='';$('sai').replaceChildren();return}
+  $('av').textContent='';$('g').textContent=f(r.g)+' g';var s=document.createElement('small');s.textContent=r.v.n===1?'de recheio na camada':'de recheio em cada camada';$('g').append(s);
+  $('bolo').innerHTML=desenho(r);
+  var l=['Total: '+f(r.total)+' g. Com '+f(r.v.so,1)+'% a mais: '+f(r.comSobra)+' g.'];
+  if(r.receitas)l.push('Faça '+f(r.receitas,1)+(r.receitas<1.95?' receita':' receitas')+' de '+f(r.v.re)+' g.');
+  l.push('O bolo fica com '+f(r.altura,1)+' cm de altura, sem a cobertura.');
+  $('sai').replaceChildren.apply($('sai'),l.map(function(t){var i=document.createElement('li');i.textContent=t;return i}));
+}
+IDS.forEach(function(i){$(i).addEventListener('input',ver)});
+ver();
+</script>
+</body>
+</html>

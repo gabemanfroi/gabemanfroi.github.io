@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de compras para confeitaria: some as receitas da semana</title>
+<meta name="description" content="Cole suas receitas, diga quanto foi encomendado e veja quantos pacotes e latas comprar, já descontando o que tem em casa. Grátis, sem cadastro.">
+<link rel="canonical" href="https://gabemanfroi.github.io/lista-de-compras-confeitaria/">
+<meta name="theme-color" content="#1c3f94">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M0 9h32M0 17h32M0 25h32' stroke='%238fb0ea' stroke-width='2'/%3E%3Cpath d='M9 0v32' stroke='%23d8324a' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--az:#1c3f94;--li:#c9d8f3}
+body{margin:0;background:#fdfdfb;color:#1a2340;font:17px/1.5 Verdana,"DejaVu Sans",Roboto,sans-serif;font-size:16px}
+.m{max-width:1000px;margin:0 auto;padding:0 16px}
+header{border-bottom:3px solid #d8324a;padding:18px 0 14px}
+h1{font-family:Georgia,"Noto Serif",serif;color:var(--az);font-size:clamp(25px,6.2vw,42px);line-height:1.12;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;max-width:60ch}header a{color:var(--az);font-weight:700}
+h2{font-family:Georgia,"Noto Serif",serif;color:var(--az);font-size:25px;line-height:1.2;margin:28px 0 8px}
+h3{font-size:17px;margin:16px 0 4px}
+.grade{display:grid;gap:0 32px}
+@media(min-width:880px){.grade{grid-template-columns:5fr 6fr;align-items:start}.folha{grid-column:2;grid-row:1}.rec{grid-column:1;grid-row:1}}
+.folha{background:repeating-linear-gradient(#fff 0 43px,var(--li) 43px 44px);border:1px solid var(--li);border-left:0;margin-top:18px;box-shadow:inset 34px 0 #fff,inset 36px 0 #d8324a;padding:0 10px 0 46px;min-width:0}
+.folha h2{margin:0;height:44px;line-height:46px;font-size:21px}
+.folha ul{list-style:none;margin:0;padding:0}
+.it label{display:flex;gap:10px;min-height:44px;align-items:center;cursor:pointer;line-height:1.2}
+.it input[type=checkbox]{width:22px;height:22px;flex:none;margin-left:-39px;margin-right:7px;accent-color:var(--az)}
+.it b{overflow-wrap:anywhere;min-width:0;flex:1}
+.it .q{color:var(--az);font-weight:700;text-align:right;max-width:52%}
+.it input:checked~b,.it input:checked~.q{text-decoration:line-through;opacity:.65}
+.it small{display:block;min-height:44px;font-size:14px;line-height:20px;padding-top:2px;color:#3d4868}
+.cx{border:1px solid #8a9cc6;background:#fff;padding:12px;margin:12px 0;border-radius:3px;min-width:0}
+.cx legend{font-weight:700;color:var(--az);padding:0 6px}
+label.c{display:block;font-weight:700;font-size:15px;min-width:0}
+input:not([type=checkbox]),textarea,select{width:100%;font:16px/1.4 sans-serif;font-family:inherit;border:1px solid #5a6b96;border-radius:3px;padding:9px;background:#fff;color:inherit;margin-top:3px;min-width:0}
+.d2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0;align-items:end}
+.bts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:700 15px/1.1 sans-serif;font-family:inherit;border:2px solid var(--az);background:#fff;color:var(--az);padding:12px 14px;border-radius:3px;cursor:pointer}
+button.f{background:var(--az);color:#fff}
+button.x{border:0;text-decoration:underline;padding:10px 0;font-weight:400;color:#a3162d}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #d8324a;outline-offset:2px}
+.nota{font-size:15px;color:#3d4868}
+.av{background:#ffe9ec;color:#841024;padding:8px 10px;font-size:15px}
+.casa{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.casa fieldset{margin:0}.casa .d2{margin:4px 0 0}
+.txt{max-width:68ch}
+footer{border-top:3px solid #d8324a;margin-top:34px;padding:18px 0}footer a{color:var(--az)}footer p{margin:0 0 6px}
+@media print{header p,.rec,.bts,.estq,.txt,footer{display:none}.grade{display:block}.folha{background:#fff;box-shadow:none;border:0}.it{border-bottom:1px solid var(--li);break-inside:avoid}.it label,.it small{min-height:0}.it label{padding-top:5px}}
+</style>
+</head>
+<body>
+<header><div class="m"><h1>Lista de compras para confeitaria</h1><p>Some todas as encomendas da semana e saiba quantas latas e pacotes comprar. <a href="#recs">Colocar minhas receitas</a></p></div></header>
+<main class="m">
+<div class="grade">
+<section class="folha" aria-label="Lista de compras">
+<h2>Comprar</h2><ul id="lista" aria-live="polite"></ul>
+</section>
+<section class="rec">
+<h2>Receitas e encomendas</h2>
+<p class="nota">As três receitas são um exemplo. Troque pelas suas.</p>
+<div id="recs"></div>
+<div class="bts"><button id="mais" type="button">Adicionar receita</button></div>
+<label class="c">Quantas receitas fazer<select id="arr"><option value="1">Arredondar para receita inteira</option><option value="0.5">Arredondar para meia receita</option><option value="0">Conta exata</option></select></label>
+</section>
+</div>
+<div class="bts"><button class="f" id="copiar" type="button">Copiar lista</button><button id="imprimir" type="button">Imprimir</button><button id="exemplo" type="button">Voltar ao exemplo</button></div>
+<div id="avs"></div>
+<section class="estq">
+<h2>Embalagem e o que já tem em casa</h2>
+<p class="nota">Use a mesma unidade da linha. Embalagem em branco: a lista mostra só a quantidade. Suas receitas ficam salvas neste aparelho e não são enviadas.</p>
+<div class="casa" id="casa"></div>
+</section>
+
+<section class="txt">
+<h2>Como a conta é feita</h2>
+<p>Encomenda dividida pelo rendimento dá o número de receitas. Cada ingrediente é multiplicado por esse número e somado entre as receitas. Do total sai o que você já tem, e o que falta é arredondado para embalagens fechadas.</p>
+<h2>Exemplo resolvido</h2>
+<p>O brigadeiro rende 30 e a encomenda é de 100: 100 ÷ 30 = 3,33, então 4 receitas. Com 395 g de leite condensado em cada, são 1.580 g. Se você tem 395 g em casa, faltam 1.185 g: 3 latas de 395 g.</p>
+<h2>Dúvidas</h2>
+<h3>Posso escrever xícara e colher?</h3>
+<p>Pode. Xícara soma com xícara e colher com colher. A página não transforma xícara em grama, porque o peso muda com o ingrediente. Para saber quantos pacotes comprar, escreva em gramas.</p>
+<h3>Por que o mesmo ingrediente apareceu duas vezes?</h3>
+<p>Ou o nome está diferente (“chocolate” e “chocolate em pó”), ou a unidade não combina (gramas numa receita e xícaras na outra). Deixe igual nas duas e as linhas se juntam.</p>
+<h3>Minha receita rende em quilos. Como coloco?</h3>
+<p>Use a mesma medida nos dois campos. Rende 2 (kg) e encomenda 6 (kg) dá 3 receitas.</p>
+</section>
+</main>
+<footer><div class="m"><p><a href="/">Mais ferramentas grátis</a></p></div></footer>
+<script id="calc">
+var MAX=1e7;
+function num(s){
+  s=String(s==null?'':s).trim().replace(/\s/g,'');if(!s)return 0;
+  if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');
+  else if(/^[1-9]\d{0,2}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  return /^\d*\.?\d+$|^\d+\.$/.test(s)?+s:NaN;
+}
+function fmt(n,c){return (Math.round(n*100)/100).toLocaleString('pt-BR',{maximumFractionDigits:c==null?2:c})}
+var UN={kg:['g',1000],quilo:['g',1000],quilos:['g',1000],g:['g',1],gr:['g',1],grama:['g',1],gramas:['g',1],mg:['g',.001],l:['ml',1000],lt:['ml',1000],litro:['ml',1000],litros:['ml',1000],ml:['ml',1],
+ un:['un',1],und:['un',1],unidade:['un',1],unidades:['un',1],duzia:['un',12],duzias:['un',12]};
+[['xícara','xicara xicaras xic'],['colher de sopa','cs'],['colher de chá','cc'],['colher','colher colheres'],['lata','lata latas'],['caixinha','caixa caixas caixinha caixinhas cx'],['pacote','pacote pacotes pct'],['pitada','pitada pitadas'],['copo','copo copos'],['folha','folha folhas'],['barra','barra barras'],['pote','pote potes']].forEach(function(p){p[1].split(' ').forEach(function(k){UN[k]=[p[0],1]})});
+var FR={'½':.5,'¼':.25,'¾':.75,'⅓':1/3,'⅔':2/3,'⅛':.125};
+function sem(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function qtd(s){
+  s=s.trim();var t=0,m;
+  if(m=s.match(/^(.*?)([½¼¾⅓⅔⅛])$/)){t=FR[m[2]];return m[1].trim()?num(m[1])+t:t}
+  if(m=s.match(/^(?:(\d+)\s+)?(\d+)\/(\d+)$/))return +m[3]?(+(m[1]||0))+m[2]/m[3]:NaN;
+  return num(s);
+}
+var Q='(\\d+\\s+\\d+\\/\\d+|\\d+\\/\\d+|[\\d.,]*\\d\\s*[½¼¾⅓⅔⅛]?|[½¼¾⅓⅔⅛])';
+function lerLinha(l){
+  l=String(l).replace(/^\s*[-•*–]\s*/,'').trim();if(!l)return null;
+  var m=l.match(new RegExp('^'+Q+'\\s*(.*)$')),q,r,n;
+  if(m){q=qtd(m[1]);r=m[2].trim()}
+  else if(m=l.match(new RegExp('^(.+?)[\\s:–-]+'+Q+'\\s*([A-Za-zÀ-ú]*)\\.?$'))){
+    q=qtd(m[2]);if(m[3]&&!UN[sem(m[3])])return {nome:l,q:null};r=(m[3]?m[3]+' ':'')+m[1].trim();
+  }else return {nome:l,q:null};
+  var u='un',f=1,c=r.match(/^colher(?:es)?\s*(?:\(?\s*(?:de\s+)?(sopa|ch[aá]|caf[eé]|sobremesa)\s*\)?)\s*(.*)$/i);
+  if(c){u='colher de '+sem(c[1]).replace('cha','chá').replace('cafe','café');r=c[2]}
+  else if(c=r.match(/^([A-Za-zÀ-ú]+)\.?(?=\s|$)\s*(.*)$/)){var k=UN[sem(c[1])];if(k&&c[2]){u=k[0];f=k[1];r=c[2]}}
+  n=r.replace(/^d[eao]\s+/i,'').trim();
+  if(!n||isNaN(q))return {nome:l,q:null};
+  return {nome:n,q:q*f,u:u};
+}
+function chave(n,u){return sem(n).replace(/[^a-z0-9% ]/g,' ').split(/\s+/).filter(Boolean).map(function(w){return w.length>3?w.replace(/s$/,''):w}).join(' ')+'|'+u}
+function vezes(ped,rende,arr){
+  if(!(rende>0)||!(ped>0))return 0;
+  var v=ped/rende;return arr>0?Math.ceil(v/arr-1e-9)*arr:v;
+}
+function calcular(recs,arr,estq){
+  var map=Object.create(null),ord=[],soltos=[],av=[],rs=[];
+  recs.forEach(function(r,i){
+    var nome=r.nome.trim()||'Receita '+(i+1),p=num(r.ped),y=num(r.rende),v=0;
+    if(isNaN(p)||isNaN(y))av.push(nome+': use só números em rende e encomenda.');
+    else if(p>MAX||y>MAX)av.push(nome+': número grande demais.');
+    else if(p>0&&y===0)av.push(nome+': diga quanto a receita rende.');
+    else v=vezes(p,y,arr);
+    rs.push({nome:nome,v:v});if(!v)return;
+    r.ing.split('\n').forEach(function(l){
+      var x=lerLinha(l);if(!x)return;
+      if(x.q===null){if(soltos.indexOf(x.nome)<0)soltos.push(x.nome);return}
+      if(x.q>MAX){av.push(nome+': número grande demais em “'+x.nome+'”.');return}
+      var k=chave(x.nome,x.u);if(!map[k]){map[k]={k:k,nome:x.nome,u:x.u,q:0,em:[]};ord.push(map[k])}
+      map[k].q+=x.q*v;if(map[k].em.indexOf(nome)<0)map[k].em.push(nome);
+    });
+  });
+  ord.forEach(function(o){
+    var e=estq[o.k]||{},t=num(e.tem),p=num(e.emb);
+    if(isNaN(t)||isNaN(p))av.push(o.nome+': use só números na embalagem e no que tem em casa.');
+    t=t>0?t:0;p=p>0?p:0;
+    o.tem=t;o.falta=Math.max(0,o.q-t);if(o.falta<1e-6)o.falta=0;
+    o.emb=p;o.n=p?Math.ceil(o.falta/p-1e-9):0;o.sobra=p?o.n*p+t-o.q:0;
+  });
+  return {itens:ord,soltos:soltos,avisos:av,recs:rs};
+}
+function med(q,u){return med0(q,u).replace(/ /g,'\u00a0')}
+function med0(q,u){
+  if((u==='g'||u==='ml')&&q>=1000)return fmt(q/1000,3)+(u==='g'?' kg':' L');
+  if(u==='un')return fmt(q)+' un';
+  if(u==='g'||u==='ml')return fmt(q,1)+' '+u;
+  return fmt(q)+' '+(q>1?u.replace(/^(\S+)/,function(w){return w==='colher'?'colheres':w+'s'}):u);
+}
+function linha(o){return o.falta===0?'já tem':o.emb?o.n+' × '+med(o.emb,o.u):med(o.falta,o.u)}
+</script>
+<script>
+var $=function(i){return document.getElementById(i)},K='lista-confeitaria-1',R,riscado={};
+var EX={arr:'1',recs:[
+ {nome:'Brigadeiro',rende:'30',ped:'100',ing:'395 g de leite condensado\n30 g de chocolate em pó\n15 g de manteiga\n150 g de granulado'},
+ {nome:'Bolo de chocolate',rende:'1',ped:'2',ing:'4 ovos\n300 g de farinha de trigo\n250 g de açúcar\n60 g de chocolate em pó\n240 ml de leite'},
+ {nome:'Beijinho',rende:'30',ped:'50',ing:'395 g de leite condensado\n15 g de manteiga\n100 g de coco ralado'}],
+ estq:{}};
+[['leite condensado','g','395','395'],['chocolate em pó','g','200',''],['manteiga','g','200','50'],['granulado','g','500',''],['ovos','un','12','3'],['farinha de trigo','g','1000','400'],['açúcar','g','1000',''],['leite','ml','1000',''],['coco ralado','g','100','']].forEach(function(x){EX.estq[chave(x[0],x[1])]={emb:x[2],tem:x[3]}});
+function novo(){return JSON.parse(JSON.stringify(EX))}
+var S=novo();
+try{var g=JSON.parse(localStorage.getItem(K));if(g&&Array.isArray(g.recs)&&g.estq)S=g}catch(e){}
+function el(t,a,f){var e=document.createElement(t);for(var k in a||{})k==='text'?e.textContent=a[k]:k in e?e[k]=a[k]:e.setAttribute(k,a[k]);(f||[]).forEach(function(x){e.append(x)});return e}
+function campo(rot,obj,k,ex){var i=el(ex&&ex.area?'textarea':'input',ex&&ex.area?{rows:5}:{inputMode:ex&&ex.n?'decimal':'text'});i.value=obj[k]||'';i.oninput=function(){obj[k]=i.value;calc(ex&&ex.estq)};return el('label',{className:'c'},[rot,i])}
+function desenhar(){
+  $('arr').value=S.arr;
+  $('recs').replaceChildren.apply($('recs'),S.recs.map(function(r,i){
+    var x=el('button',{type:'button',className:'x',text:'Tirar esta receita'});x.onclick=function(){S.recs.splice(i,1);desenhar()};
+    return el('fieldset',{className:'cx'},[el('legend',{text:'Receita '+(i+1)}),campo('Nome',r,'nome'),el('div',{className:'d2'},[campo('Uma receita rende',r,'rende',{n:1}),campo('Encomendaram',r,'ped',{n:1})]),campo('Ingredientes, um por linha',r,'ing',{area:1}),x])}));
+  calc();
+}
+function calc(soLista){
+  R=calcular(S.recs,+S.arr,S.estq);
+  var l=R.itens.map(function(o){
+    var c=el('input',{type:'checkbox',checked:!!riscado[o.k]});c.onchange=function(){riscado[o.k]=c.checked};
+    var det='Precisa de '+med(o.q,o.u)+(o.tem?', tem '+med(o.tem,o.u):'')+(o.emb&&o.n&&o.sobra>.005?', sobra '+med(o.sobra,o.u):'')+'. '+o.em.join(', ');
+    return el('li',{className:'it'},[el('label',{},[c,el('b',{text:o.nome}),el('span',{className:'q',text:linha(o)})]),el('small',{text:det})])});
+  R.soltos.forEach(function(s){l.push(el('li',{className:'it'},[el('label',{},[el('input',{type:'checkbox'}),el('b',{text:s}),el('span',{className:'q',text:'sem quantidade'})])]))});
+  if(!l.length)l=[el('li',{className:'it'},[el('label',{text:'Preencha uma receita e a encomenda.'})])];
+  $('lista').replaceChildren.apply($('lista'),l);
+  var fz=R.recs.filter(function(r){return r.v}).map(function(r){return fmt(r.v)+' × '+r.nome}).join(', ');
+  $('avs').replaceChildren.apply($('avs'),(fz?[el('p',{text:'Receitas para fazer: '+fz+'.'})]:[]).concat(R.avisos.map(function(a){return el('p',{className:'av',text:a})})));
+  if(!soLista)$('casa').replaceChildren.apply($('casa'),R.itens.map(function(o){
+    var e=S.estq[o.k]||(S.estq[o.k]={emb:'',tem:''});
+    return el('fieldset',{className:'cx'},[el('legend',{text:o.nome+' ('+o.u+')'}),el('div',{className:'d2'},[campo('Embalagem com',e,'emb',{n:1,estq:1}),campo('Tenho em casa',e,'tem',{n:1,estq:1})])])}));
+  try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+}
+$('arr').onchange=function(){S.arr=this.value;calc()};
+$('mais').onclick=function(){S.recs.push({nome:'',rende:'1',ped:'1',ing:''});desenhar();$('recs').lastChild.querySelector('input').focus()};
+$('exemplo').onclick=function(){if(confirm('Trocar suas receitas pelo exemplo?')){S=novo();riscado={};desenhar()}};
+$('imprimir').onclick=function(){print()};
+$('copiar').onclick=function(){var b=this,t='LISTA DE COMPRAS\n'+R.itens.filter(function(o){return o.falta>0}).map(function(o){return '- '+o.nome+': '+linha(o)}).concat(R.soltos.map(function(s){return '- '+s})).join('\n');
+  function ok(){b.textContent='Copiada';setTimeout(function(){b.textContent='Copiar lista'},1800)}
+  function velho(){var a=el('textarea');a.value=t;document.body.append(a);a.select();var f=document.execCommand('copy');a.remove();if(f)ok();else b.textContent='Não deu para copiar'}
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,velho);else velho()};
+desenhar();
+</script>
+</body>
+</html>

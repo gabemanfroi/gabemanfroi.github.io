@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como cortar bolo redondo: desenho do corte e número de fatias</title>
+<meta name="description" content="Digite o diâmetro de cada andar e o tamanho da fatia. Veja o desenho de onde passar a faca e quantas fatias rende. Grátis, para imprimir.">
+<link rel="canonical" href="https://gabemanfroi.github.io/como-cortar-bolo-redondo/">
+<meta name="theme-color" content="#6a1230">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%236a1230'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23fbe9cf'/%3E%3Cpath d='M16 5v22M5 16h22' stroke='%236a1230' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#6a1230;color:#fdf3e4;font:18px/1.5 Palatino,"Palatino Linotype","Noto Serif",Georgia,serif}
+.m{max-width:1040px;margin:0 auto;padding:0 16px}
+h1{font-size:clamp(28px,7.5vw,54px);line-height:1.05;margin:18px 0 6px;font-weight:700;text-wrap:balance}
+header p{margin:0 0 12px;max-width:52ch}
+.grade{display:grid;gap:10px 40px}
+@media(min-width:820px){.grade{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}}
+.grade>*{min-width:0}
+#des{display:grid;gap:14px;justify-items:center}
+#des figure{margin:0;width:100%;text-align:center}
+#des svg{display:block;width:100%;height:auto;max-height:420px;margin:0 auto}
+#des.duo{grid-template-columns:1fr 1fr;align-items:end}.duo figcaption{font-size:16px;line-height:1.25}figcaption{font-weight:700;font-size:19px;margin-top:2px}
+#res{font-size:clamp(24px,6vw,34px);line-height:1.15;font-weight:700;margin:4px 0}
+#sub{margin:0 0 8px}
+.cs{background:#fdf3e4;color:#3b0a1b;padding:16px;border-radius:14px}
+label,legend{display:block;font-weight:700;font-size:17px;min-width:0}
+fieldset{border:0;margin:0 0 14px;padding:0;min-width:0}
+input[type=text],select{width:100%;font:18px/1.3 sans-serif;font-family:inherit;color:inherit;background:#fff;border:2px solid #6a1230;border-radius:8px;padding:9px;margin-top:3px;min-width:0}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;align-items:end}
+.op{display:flex;gap:8px;margin-top:5px}
+.op label{flex:1;position:relative}
+.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.op span{display:block;text-align:center;border:2px solid #6a1230;border-radius:8px;padding:10px 4px}
+.op input:checked+span{background:#6a1230;color:#fdf3e4}
+.op input:focus-visible+span{outline:3px solid #d9861a;outline-offset:2px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:400}.ck input{width:22px;height:22px;accent-color:#6a1230;flex:none}
+button{font:700 17px/1.1 sans-serif;font-family:inherit;border:0;border-radius:8px;background:#f4b942;color:#2c0713;padding:14px 18px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #d9861a;outline-offset:2px}
+.nota{font-size:16px;margin:0 0 12px}
+.av{background:#f4b942;color:#2c0713;border-radius:8px;padding:8px 12px;margin:8px 0}.av:empty{display:none}
+ol{padding-left:24px;margin:8px 0}
+.txt{border-top:1px solid #b76b83;margin-top:26px}.txt>*{max-width:64ch}
+h2{font-size:26px;line-height:1.2;margin:22px 0 6px}h3{font-size:19px;margin:16px 0 2px}.txt p{margin:0 0 8px}
+footer{padding:22px 0}footer a{color:#ffd98a}footer p{margin:0 0 6px}
+@media print{body{background:#fff;color:#000}header p,.cs,.txt,footer,button{display:none}#des{grid-template-columns:1fr 1fr}#des svg{max-height:85mm}figcaption{color:#000}figure{break-inside:avoid}.grade{display:block}.av{border:1px solid #000;background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="m"><h1>Como cortar bolo redondo</h1><p>O desenho mostra onde passar a faca em cada andar e quantas fatias saem.</p></header>
+<main class="m">
+<div class="grade">
+<section>
+<p id="res" aria-live="polite"></p><p id="sub"></p><p class="av" id="av"></p>
+<div id="des"></div>
+<ol id="passos"></ol>
+<button id="imprimir" type="button">Imprimir o guia para quem vai cortar</button>
+</section>
+<section class="cs">
+<p class="nota">As medidas abaixo são um exemplo. Troque pelas do seu bolo.</p>
+<fieldset><legend>Diâmetro de cada andar (cm)</legend><div class="g" style="margin:6px 0 0">
+<label>De baixo<input type="text" id="d0" inputmode="decimal" value="25"></label><label>2º andar<input type="text" id="d1" inputmode="decimal" value="15"></label><label>3º andar<input type="text" id="d2" inputmode="decimal" placeholder="não tem"></label><label>4º andar<input type="text" id="d3" inputmode="decimal" placeholder="não tem"></label></div></fieldset>
+<fieldset><legend>Tamanho da fatia, vista de cima</legend><div class="g" style="margin:6px 0 0"><label>Largura (cm)<input type="text" id="L" inputmode="decimal" value="2,5"></label><label>Comprimento (cm)<input type="text" id="P" inputmode="decimal" value="5"></label></div></fieldset>
+<fieldset><legend>Jeito de cortar</legend><div class="op"><label><input type="radio" name="j" value="aneis" checked><span>Em anéis</span></label><label><input type="radio" name="j" value="tiras"><span>Em tiras</span></label></div></fieldset>
+<div class="g"><label>Convidados<input type="text" id="conv" inputmode="numeric" value="40"></label></div>
+<label class="ck"><input type="checkbox" id="guarda">Guardar o andar de cima, sem cortar</label>
+</section>
+</div>
+<section class="txt">
+<h2>Como a conta é feita</h2>
+<p>Cada fatia ocupa largura × comprimento na parte de cima do bolo. Nos anéis, a página calcula a área de cada anel e divide pela área da fatia, sempre arredondando para baixo. O miolo entra do mesmo jeito. Nas tiras, cada tira é dividida em pedaços de área igual. Perto da borda o formato muda, mas a quantidade de bolo é a mesma.</p>
+<h2>Exemplo resolvido</h2>
+<p>Bolo de 20 cm, fatia de 2,5 × 5 cm, ou 12,5 cm². O anel de fora, com 5 cm, tem 235,6 cm² e dá 18 fatias. O miolo de 10 cm tem 78,5 cm² e dá 6. Total: 24 fatias.</p>
+<h2>Dúvidas</h2>
+<h3>Anéis ou tiras?</h3>
+<p>Em anéis, a fatia fica com a cobertura da lateral na parte de fora. Em tiras, são só cortes retos, mais simples para quem nunca cortou um bolo grande.</p>
+<h3>Preciso separar os andares antes?</h3>
+<p>Sim, o desenho considera cada andar fora do bolo, apoiado sozinho. Tire primeiro o de cima e retire os suportes antes de cortar.</p>
+<h3>E a altura do bolo?</h3>
+<p>Ela não muda o número de fatias, só o tamanho de cada uma. Para um bolo bem alto, diminua a largura. Para um baixo, aumente.</p>
+</section>
+</main>
+<footer class="m"><p><a href="/">Mais ferramentas grátis</a></p></footer>
+<script id="calc">
+function num(s){s=String(s==null?'':s).trim();if(!s)return 0;if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');return /^\d*\.?\d+$|^\d+\.$/.test(s)?+s:NaN}
+function piso(x){return Math.floor(x+1e-9)}
+// Anéis de fora para dentro; o que sobra com raio até 1,5 fatia vira miolo.
+function aneis(D,L,P){
+  var r=D/2,a=L*P,out=[];
+  while(r>P*1.5+1e-9){out.push({re:r,ri:r-P,n:Math.max(1,piso(Math.PI*(r*r-(r-P)*(r-P))/a))});r-=P}
+  out.push({re:r,ri:0,n:Math.max(1,piso(Math.PI*r*r/a))});
+  return {partes:out,total:out.reduce(function(s,x){return s+x.n},0)};
+}
+function tiras(D,L,P){
+  var R=D/2,k=Math.max(1,Math.round(D/P)),h=D/k,a=L*P,out=[],N=600;
+  for(var t=0;t<k;t++){
+    var y0=-R+t*h,y1=y0+h,dx=D/N,ac=[0],s=0;
+    for(var i=0;i<N;i++){var x=-R+(i+.5)*dx,c=Math.sqrt(R*R-x*x);s+=Math.max(0,Math.min(y1,c)-Math.max(y0,-c))*dx;ac.push(s)}
+    var n=Math.max(1,piso(s/a+1e-4)),cor=[];
+    for(var q=1,j=0;q<n;q++){var alvo=s*q/n;while(ac[j+1]<alvo)j++;cor.push(-R+(j+(alvo-ac[j])/(ac[j+1]-ac[j]))*dx)}
+    out.push({y0:y0,y1:y1,n:n,cortes:cor});
+  }
+  return {partes:out,h:h,total:out.reduce(function(s,x){return s+x.n},0)};
+}
+function bolo(ds,L,P,jeito,guarda){
+  L=num(L);P=num(P);var nomes=['Andar de baixo','2º andar','3º andar','4º andar'],an=[],av=[];
+  if(!(L>=1&&L<=20&&P>=1&&P<=20))return {erro:'A fatia precisa ter entre 1 e 20 cm de largura e de comprimento.'};
+  for(var i=0;i<ds.length;i++){var d=num(ds[i]);
+    if(d===0)continue;
+    if(!(d>=8&&d<=80))return {erro:nomes[i]+': use um diâmetro entre 8 e 80 cm.'};
+    if(an.length&&d>=an[an.length-1].d)av.push(nomes[i]+' está do mesmo tamanho ou maior que o de baixo dele. Confira.');
+    an.push({nome:nomes[i],d:d});
+  }
+  if(!an.length)return {erro:'Digite o diâmetro de pelo menos um andar.'};
+  if(an.length===1)an[0].nome='Bolo';
+  an.forEach(function(x,i){x.guardado=!!guarda&&an.length>1&&i===an.length-1;x.corte=jeito==='tiras'?tiras(x.d,L,P):aneis(x.d,L,P)});
+  return {andares:an,avisos:av,L:L,P:P,total:an.reduce(function(s,x){return s+(x.guardado?0:x.corte.total)},0)};
+}
+</script>
+<script>
+var $=function(i){return document.getElementById(i)};
+function f(n){return (Math.round(n*10)/10).toLocaleString('pt-BR')}
+function svg(a,jeito){
+  var R=a.d/2,s='',w=Math.max(.16,a.d*.007);
+  if(a.guardado)s='<text y="'+R*.08+'" text-anchor="middle" font-size="'+R*.24+'" fill="#6a1230" font-weight="700">guardar</text>';
+  else if(jeito==='aneis'){var g=0;
+    a.corte.partes.forEach(function(p,i){
+      if(p.ri)s+='<circle r="'+p.ri+'" fill="none" stroke="#b3123f" stroke-width="'+w*1.7+'"/>';
+      if(p.n>1)for(var k=0;k<p.n;k++){var t=-Math.PI/2+k*2*Math.PI/p.n;s+='<path d="M'+p.ri*Math.cos(t)+' '+p.ri*Math.sin(t)+'L'+p.re*Math.cos(t)+' '+p.re*Math.sin(t)+'" stroke="#6a1230" stroke-width="'+w+'"/>'}
+    });
+    var p=a.corte.partes[0];
+    if(p.n>1){var t1=-Math.PI/2,t2=t1+2*Math.PI/p.n,c=Math.cos,z=Math.sin,gr=2*Math.PI/p.n>Math.PI?1:0;
+      s='<path d="M'+p.re*c(t1)+' '+p.re*z(t1)+'A'+p.re+' '+p.re+' 0 '+gr+' 1 '+p.re*c(t2)+' '+p.re*z(t2)+'L'+p.ri*c(t2)+' '+p.ri*z(t2)+(p.ri?'A'+p.ri+' '+p.ri+' 0 '+gr+' 0 '+p.ri*c(t1)+' '+p.ri*z(t1):'')+'Z" fill="#f4b942"/>'+s}
+  }else a.corte.partes.forEach(function(p,i){
+    if(i){var x=Math.sqrt(Math.max(0,R*R-p.y0*p.y0));s+='<path d="M'+-x+' '+p.y0+'H'+x+'" stroke="#b3123f" stroke-width="'+w*1.7+'"/>'}
+    p.cortes.forEach(function(x){var c=Math.sqrt(Math.max(0,R*R-x*x)),y0=Math.max(p.y0,-c),y1=Math.min(p.y1,c);if(y1>y0)s+='<path d="M'+x+' '+y0+'V'+y1+'" stroke="#6a1230" stroke-width="'+w+'"/>'})});
+  var b=R*1.1;
+  return '<svg viewBox="'+[-b,-b,2*b,2*b].join(' ')+'" role="img" aria-label="'+a.nome+' visto de cima, '+(a.guardado?'guardado':a.corte.total+' fatias')+'"><circle r="'+R*1.09+'" fill="#fff"/><circle r="'+R+'" fill="#fbdfb8"/>'+s+'<circle r="'+R+'" fill="none" stroke="#6a1230" stroke-width="'+w*1.5+'"/></svg>';
+}
+function ver(){
+  var j=document.querySelector('[name=j]:checked').value,r=bolo([0,1,2,3].map(function(i){return $('d'+i).value}),$('L').value,$('P').value,j,$('guarda').checked);
+  $('imprimir').disabled=!!r.erro;
+  if(r.erro){$('res').textContent='Falta uma medida';$('sub').textContent='';$('av').textContent=r.erro;$('des').innerHTML='';$('passos').innerHTML='';return}
+  $('res').textContent=r.total+(r.total===1?' fatia':' fatias')+' de '+f(r.L)+' × '+f(r.P)+' cm';
+  var c=num($('conv').value),t='';
+  if(isNaN(c)||c>1e6)t='Confira o número de convidados.';else if(c>0){c=Math.ceil(c);t=r.total>=c?'Uma para cada um dos '+c+' convidados'+(r.total>c?', e sobram '+(r.total-c)+'.':'.'):'Faltam '+(c-r.total)+' fatias para '+c+' convidados.'}
+  $('sub').textContent=t;$('av').textContent=r.avisos.join(' ');
+  $('des').className=r.andares.length>1?'duo':'';$('des').innerHTML=r.andares.map(function(a){return '<figure>'+svg(a,j)+'<figcaption>'+a.nome+', '+f(a.d)+' cm: '+(a.guardado?'guardar inteiro':a.corte.total+' fatias')+'</figcaption></figure>'}).join('');
+  var ps=[];if(r.andares.length>1)ps.push('Separe os andares e corte um de cada vez.');
+  r.andares.forEach(function(a){if(a.guardado)return;var p=a.corte.partes,n=a.nome+': ';
+    if(j==='aneis')ps.push(n+(p.length>1?p.slice(0,-1).map(function(x,i){return (i?'mais um círculo a ':'corte um círculo a ')+f(r.P)+(i?' cm do anterior':' cm da borda')+' e divida o anel em '+x.n}).join('; ')+'; divida o miolo em '+p[p.length-1].n+'.':'divida em '+p[0].n+' fatias a partir do centro.'));
+    else ps.push(n+(p.length>1?'corte '+p.length+' tiras de '+f(a.corte.h)+' cm. De uma ponta à outra, divida em '+p.map(function(x){return x.n}).join(', ')+' pedaços.':'divida em '+p[0].n+' pedaços.'))});
+  $('passos').replaceChildren.apply($('passos'),ps.map(function(x){var l=document.createElement('li');l.textContent=x;return l}));
+}
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',ver)});
+$('imprimir').onclick=function(){print()};
+ver();
+</script>
+</body>
+</html>
