@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de confirmação de presença: cole as respostas e conte</title>
+<meta name="description" content="Cole as respostas do grupo e veja quantos adultos e crianças vão, quem recusou e quem ainda não respondeu. Grátis, sem cadastro.">
+<link rel="canonical" href="https://gabemanfroi.github.io/lista-de-confirmacao-de-presenca/">
+<meta name="theme-color" content="#0c3b2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c3b2e'/%3E%3Cpath d='M8 17l5 5L24 10' fill='none' stroke='%23ffd23f' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c3b2e;color:#f3fbf6;font:16px/1.5 "Avenir Next","Segoe UI",Roboto,sans-serif}
+main,footer{max-width:1040px;margin:auto;padding:0 16px}
+h1{font-size:clamp(1.6rem,6vw,2.7rem);line-height:1.1;margin:22px 0 6px;letter-spacing:-.02em;text-wrap:balance}
+.sub{margin:0 0 16px;color:#bfe3d0;max-width:56ch}
+.placar{display:grid;grid-template-columns:1.4fr 1fr 1fr;background:#ffd23f;color:#1c2a10;border-radius:14px;overflow:hidden}
+.placar div{padding:10px 12px;border-left:2px dashed #b48f10}
+.placar div:first-child{border:0}
+.placar b{display:block;font-size:clamp(1.9rem,9vw,3.4rem);line-height:1;font-variant-numeric:tabular-nums}
+.placar span{font-size:.85rem;font-weight:600}
+.resto{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 2px 18px;color:#d8f0e3}
+.duas{display:grid;gap:18px}
+@media(min-width:820px){.duas{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+label{display:block;font-weight:600;margin-bottom:4px}
+textarea{width:100%;font-family:inherit;font-size:1rem;line-height:1.4;padding:10px;border:0;border-radius:10px;background:#f3fbf6;color:#10251c;resize:vertical}
+.dica{font-size:.88rem;color:#bfe3d0;margin:6px 0 12px}
+button{font-family:inherit;font-size:1rem;font-weight:600;border:0;border-radius:10px;padding:12px 16px;cursor:pointer;background:#ffd23f;color:#1c2a10;min-height:44px}
+button.leve{background:#1d5a47;color:#fff}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ff8c61;outline-offset:2px}
+.bts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+ul.nomes{list-style:none;margin:0;padding:0;background:#f3fbf6;color:#10251c;border-radius:12px;overflow:hidden}
+.nomes li{padding:10px 12px;border-bottom:1px solid #cfe2d7;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center}
+.nomes li.vai{box-shadow:inset 5px 0 #1b9a5a}.nomes li.nao{box-shadow:inset 5px 0 #c8442f}.nomes li.talvez,.nomes li.conferir{box-shadow:inset 5px 0 #e0a100}
+.nomes strong{overflow-wrap:anywhere}
+.nomes q{grid-column:1/-1;font-size:.88rem;color:#456356;overflow-wrap:anywhere;quotes:none}
+.nomes select{font:inherit;padding:7px;border-radius:8px;border:1px solid #7d9a8c;background:#fff;color:#10251c;min-height:38px}
+.cont{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.92rem;align-items:center}
+.cont span{display:inline-flex;align-items:center;gap:6px}
+.cont button{min-height:36px;width:38px;padding:0;background:#d9ebe1;color:#10251c;font-size:1.2rem}
+.cont b{min-width:1.2em;text-align:center;font-variant-numeric:tabular-nums}
+.alerta{font-size:.85rem;font-weight:700;color:#7a4c00}
+.faltam{background:#1d5a47;border-radius:12px;padding:10px 14px;margin:12px 0;overflow-wrap:anywhere}
+.texto{max-width:68ch;padding:26px 0}
+.texto h2{font-size:1.35rem;margin:26px 0 6px;line-height:1.2}
+.texto h3{font-size:1.02rem;margin:16px 0 2px}.texto p{margin:4px 0 10px}
+a{color:#ffd23f}
+[hidden]{display:none!important}
+@media print{body,.placar,.nomes,ul.nomes,.faltam{background:#fff;color:#000}.sub,.texto,footer,.bts,.dica,.duas>section:first-child,.cont button{display:none!important}.resto,.nomes q{color:#333}.nomes li{break-inside:avoid}.duas{display:block}}
+footer{border-top:1px solid #2c6b56;padding-top:16px;padding-bottom:30px;display:flex;flex-wrap:wrap;gap:8px 24px}
+</style>
+</head>
+<body>
+<main>
+<h1>Lista de confirmação de presença: cole as respostas e veja quantos vão</h1>
+<p class="sub">Copie as mensagens do grupo ou escreva um nome por linha. A lista separa adultos, crianças, quem recusou e quem sumiu.</p>
+
+<div class="placar" aria-live="polite">
+  <div><b id="t-total">0</b><span>pessoas vão</span></div>
+  <div><b id="t-ad">0</b><span>adultos</span></div>
+  <div><b id="t-cr">0</b><span>crianças</span></div>
+</div>
+<div class="resto" id="resto"></div>
+
+<div class="duas">
+<section>
+  <label for="msgs">Respostas que você recebeu</label>
+  <textarea id="msgs" rows="11" spellcheck="false"></textarea>
+  <p class="dica">A conversa acima é um exemplo. Apague e cole a sua.</p>
+  <label for="conv">Quem você convidou (opcional, um por linha)</label>
+  <textarea id="conv" rows="4" spellcheck="false"></textarea>
+  <p class="dica">Serve para achar quem ainda não respondeu. Use o nome como está salvo no seu celular.</p>
+  <div class="bts"><button class="leve" id="limpar">Limpar tudo</button></div>
+  <p class="dica" id="aviso" role="status">Chegou resposta nova? Cole no fim. Os ajustes que você fez à mão continuam, a não ser que a mesma pessoa responda de novo.</p>
+</section>
+<section>
+  <ul class="nomes" id="nomes"></ul>
+  <div class="faltam" id="faltam" hidden></div>
+  <div class="bts"><button id="copiar">Copiar resumo</button><button class="leve" id="csv">Baixar planilha (CSV)</button></div>
+  <p class="dica" id="ok" role="status"></p>
+</section>
+</div>
+
+<div class="texto">
+<h2>Como a contagem é feita</h2>
+<p>Cada pessoa que respondeu conta como um adulto. Números escritos (“somos 4”, “+2”, “2 crianças”) e parentes citados (“eu e meu marido”, “minha filha”) entram na soma. Se a pessoa mandou mais de uma mensagem, a resposta mais recente vale. Frase que a página não entendeu aparece com o aviso “confira”.</p>
+<p>É leitura de palavras, não adivinhação: passe o olho na lista e ajuste com os botões antes de fechar com o buffet.</p>
+<h2>Exemplo resolvido</h2>
+<p>“Somos 4, 2 adultos e 2 crianças” soma 2 adultos e 2 crianças. “Vou sim, eu e meu marido” soma 2 adultos. “Infelizmente não vou conseguir” não soma ninguém. Total: 4 adultos e 2 crianças, 6 pessoas.</p>
+<h2>Dúvidas</h2>
+<h3>Como copio as mensagens do grupo?</h3>
+<p>No computador, selecione as mensagens com o mouse e copie. No celular, toque e segure uma mensagem, marque as outras e toque em copiar. O arquivo de texto de “exportar conversa” também funciona: abra, copie e cole aqui.</p>
+<h3>As mensagens vão para algum lugar?</h3>
+<p>Não. A leitura acontece no seu aparelho. A lista fica guardada só neste navegador, para você continuar depois, e some quando você toca em “Limpar tudo”.</p>
+<h3>E quem respondeu “acho que vou”?</h3>
+<p>Fica em “talvez” e não entra no total. Quando a pessoa decidir, troque a situação na lista.</p>
+</div>
+</main>
+<footer><a href="/">Mais ferramentas grátis</a></footer>
+
+<script id="calc">
+var NUMS={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10};
+var MAX=99;
+function norm(s){return String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();}
+function limita(n){n=Math.floor(Number(n));return isFinite(n)&&n>0?Math.min(n,MAX):0;}
+var RE_SISTEMA=/criptografia de ponta|criptografadas|entrou usando|adicionou|saiu do grupo|^.{0,40} saiu$|criou (o|este) grupo|mudou (o|a) |midia oculta|imagem ocultada|figurinha omitida|figurinha ocultada|audio ocultado|mensagem apagada|apagou esta mensagem|esta mensagem foi apagada/;
+function separa(texto){
+  var out=[],atual=null;
+  String(texto||'').replace(/[\u200e\u200f\u202a-\u202e]/g,'').split(/\r?\n/).forEach(function(l){
+    l=l.trim(); if(!l){return;}
+    var m=l.match(/^\[?\d{1,2}[\/:.]\d{1,2}[^\]\-]*?(?:\]| - )\s*([^:]{1,60}):\s*(.*)$/);
+    if(m){atual={nome:m[1].trim().replace(/^~\s*/,''),texto:m[2],chat:true};out.push(atual);return;}
+    if(/^\[?\d{1,2}\/\d{1,2}\/\d{2,4}[, ]/.test(l)){atual=null;return;}
+    if(atual&&atual.chat){atual.texto+=' '+l;return;}
+    l=l.replace(/^(\d{1,3}\s*[.)ºª-]|[-*•✅☑✔]\uFE0F?)\s*/,'');
+    var p=l.match(/^([^:,;()+\d–]{2,60}?)(?:\s*[:,;(–]\s*|\s+-\s+|\s*(?=\+)|\s+(?=\d))(.*)$/);
+    if(!l)return;
+    out.push(p?{nome:p[1].trim(),texto:p[2].replace(/\)$/,''),chat:false}:{nome:l,texto:'',chat:false});
+  });
+  return out.filter(function(x){return !RE_SISTEMA.test(norm(x.texto));});
+}
+function situacao(t,chat){
+  var s=norm(t).replace(/nao (vou|vamos|quero|posso) perder|nao vejo a hora|nao perco|nao (vou|vamos) faltar|nao falto/g,' vou ');
+  if(/\bnao (vou|vamos|vai|vao|poderei|poderemos|posso|podemos|consigo|conseguimos|conseguirei|irei|iremos|estarei|estaremos|da|rola|comparec\w*)\b(?! saber)|\binfelizmente\b|\bausente\b|\bfico de fora\b|\bnao confirm\w*|^nao\b|\brecus\w+/.test(s)&&!/\bnao sei\b/.test(s))return 'nao';
+  if(/\btalvez\b|\bacho que\b|\bvou ver\b|\bvamos ver\b|\bnao sei\b|\bconfirmo (depois|amanha|mais tarde|ate)\b|\bdepois (eu )?confirmo\b|\ba confirmar\b|\b(te|lhe|ja) aviso\b|\bvou tentar\b|\bse der\b|\bpendente\b/.test(s))return 'talvez';
+  if(/\b(vou|vamos|irei|iremos|confirmad\w*|confirmo|confirmamos|confirmando|confirma|presenca|presente|estarei|estaremos|pode contar|sim|bora|com certeza|claro|dentro|somos|ok|certeza|chego|chegamos)\b|👍|✅|🙌|🙋/.test(s)||/^\+?\s*\d+/.test(s))return 'vai';
+  return chat?'conferir':'vai';
+}
+function pessoas(t){
+  var s=' '+norm(t)+' ',duvida=false,ad=null,cr=0,total=null,extra=0,m;
+  s=s.replace(/\d{1,2}(:|h)\d{0,2}\b|\b(as|às|dia|lá pelas)\s+\d{1,2}\b(?!\s*(crianca|adulto|pessoa))/g,' ');
+  Object.keys(NUMS).forEach(function(k){if(k!=='um'&&k!=='uma')s=s.replace(new RegExp('\\b'+k+'\\b','g'),NUMS[k]);});
+  s=s.replace(/\b(um|uma)(?= (crianca|adulto|bebe|filh|pessoa|acompanhante|convidad))/g,'1');
+  var K='(?:criancas?|filh[oa]s?|filhinh[oa]s?|bebes?|kids?|pequen[oa]s?|menin[oa]s?|net[oa]s?)';
+  s=s.replace(new RegExp('(\\d+)\\s*(?:meus |minhas )?'+K+'\\b','g'),function(_,n){cr+=limita(n);return ' ';});
+  s=s.replace(/(\d+)\s*adult[oa]s?\b/g,function(_,n){ad=(ad||0)+limita(n);return ' ';});
+  s=s.replace(new RegExp('\\b(?:meus|minhas|os|as|nossos|nossas)\\s+(?:criancas|filh[oa]s|bebes|pequen[oa]s|menin[oa]s|net[oa]s)\\b','g'),function(){if(!cr){cr+=2;duvida=true;}return ' ';});
+  s=s.replace(new RegExp('\\b(?:meu|minha|nosso|nossa|o|a)\\s+(?:crianca|filh[oa]|filhinh[oa]|bebe|pequen[oa]|net[oa])\\b','g'),function(){cr+=1;return ' ';});
+  m=s.match(/\b(?:somos|seremos|vamos em|vamos|iremos em|total de|total)\s*(?:em\s*)?(\d+)\b/)||s.match(/\b(\d+)\s*pessoas\b/)||s.match(/^\s*(\d+)\s*$/);
+  if(m)total=limita(m[1]);
+  else if((m=s.match(/(?:\+|\bmais)\s*(\d+)/)))extra+=limita(m[1]);
+  else if((m=s.match(/(\d+)\s*(?:acompanhantes?|convidad[oa]s?)/)))extra+=limita(m[1]);
+  else if((m=s.match(/\b(?:levo|levarei|com)\s+(\d+)\b/)))extra+=limita(m[1]);
+  var par=s.match(/\b(marido|espos[oa]|mulher|namorad[oa]|noiv[oa]|mae|pai|sogr[oa]|irmao|irma|amig[oa]|avo|prim[oa]|ti[oa]|companheir[oa]|acompanhante|cunhad[oa])\b/g);
+  if(par&&!extra)extra+=par.length;
+  if(!par&&!extra&&total===null&&ad===null){
+    m=s.match(/\beu(?:,| e) (.*)/);
+    if(m){var fim=m[1].split(/[.!?;]|\b(?:vamos|vou|estaremos|iremos|confirmad\w*|confirmamos|com certeza|pra|para|na|no|sim)\b/)[0];
+      extra+=fim.split(/,| e /).map(function(x){return x.trim();}).filter(function(x){return /^(?:(?:o|a) )?[a-z]{2,}( [a-z]{2,}){0,2}$/.test(x);}).length;}
+  }
+  if(ad===null){if(total!==null){ad=Math.max(0,total-cr);if(cr>=total&&cr){ad=1;duvida=true;}}else ad=1+extra;}
+  else if(total!==null&&total!==ad+cr)duvida=true;
+  return {adultos:Math.min(ad,MAX),criancas:Math.min(cr,MAX),duvida:duvida};
+}
+function temNumero(t){var p=pessoas(t);return p.adultos!==1||p.criancas!==0;}
+function contar(texto){
+  var mapa={},ordem=[];
+  separa(texto).forEach(function(x){
+    var k=norm(x.nome); if(!k)return;
+    var st=situacao(x.texto,x.chat),e=mapa[k];
+    if(!e){e=mapa[k]={nome:x.nome,status:'conferir',adultos:1,criancas:0,frase:'',duvida:false};ordem.push(e);}
+    if(st==='conferir'&&!temNumero(x.texto)&&e.frase)return;
+    if(st==='conferir'&&e.status!=='conferir')st=e.status;
+    if(temNumero(x.texto)||!e.frase){var p=pessoas(x.texto);e.adultos=p.adultos;e.criancas=p.criancas;e.duvida=p.duvida;}
+    e.status=st;e.frase=(e.frase?e.frase+' / ':'')+x.texto;
+  });
+  return ordem;
+}
+function totais(l){
+  var r={adultos:0,criancas:0,total:0,vai:0,nao:0,talvez:0,conferir:0};
+  l.forEach(function(e){r[e.status]++;if(e.status==='vai'){r.adultos+=limita(e.adultos);r.criancas+=limita(e.criancas);}});
+  r.total=r.adultos+r.criancas;return r;
+}
+function semResposta(convidados,lista){
+  var resp=lista.map(function(e){return norm(e.nome);}),usados={};
+  return String(convidados||'').split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean).filter(function(c){
+    var n=norm(c),i=resp.findIndex(function(r,j){return !usados[j]&&r===n;});
+    if(i<0){var cand=[];resp.forEach(function(r,j){if(!usados[j]&&(r.indexOf(n+' ')===0||n.indexOf(r+' ')===0))cand.push(j);});if(cand.length===1)i=cand[0];}
+    if(i>=0){usados[i]=1;return false;}return true;});
+}
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},CH='confirmacao-festa-v1',lista=[];
+var EX='[19:02, 12/03/2027] Ana Paula: Vou sim! Eu e meu marido\n[19:04, 12/03/2027] Tio Beto: Somos 4, 2 adultos e 2 crianças\n[19:10, 12/03/2027] Carla: Infelizmente não vou conseguir 😢\n[19:31, 12/03/2027] Diego: acho que vou, te aviso até sexta\n[20:15, 12/03/2027] Fernanda: Confirmada, levo minha filha\n[20:40, 12/03/2027] Léo: que horas começa?\n[21:05, 12/03/2027] Vó Lúcia: não perco por nada';
+var EC='Ana Paula\nTio Beto\nCarla\nDiego\nFernanda\nLéo\nVó Lúcia\nMarcos\nPatrícia';
+var ROT={vai:'Vai',nao:'Não vai',talvez:'Talvez',conferir:'Confira'};
+function salva(){try{localStorage.setItem(CH,JSON.stringify({m:$('msgs').value,c:$('conv').value,l:lista}));}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function passo(e,k,rot){var s=el('span');[-1,0,1].forEach(function(d){if(!d){s.append(el('b','',e[k]));return;}
+  var b=el('button','',d<0?'−':'+');b.setAttribute('aria-label',(d<0?'Menos ':'Mais ')+rot+' de '+e.nome);b.onclick=function(){e[k]=Math.max(0,Math.min(99,e[k]+d));e.duvida=false;e.mao=true;s.querySelector('b').textContent=e[k];var a=s.parentNode.querySelector('.alerta');if(a)a.remove();soma();};s.append(b);});
+  s.append(' '+rot);return s;}
+function faltando(){return semResposta($('conv').value,lista);}
+function soma(){var t=totais(lista);$('t-total').textContent=t.total;$('t-ad').textContent=t.adultos;$('t-cr').textContent=t.criancas;
+  var f=faltando();$('resto').textContent='';[[t.nao,'não vão'],[t.talvez,'talvez'],[t.conferir,'para conferir'],[f.length,'sem resposta']].forEach(function(p){$('resto').append(el('span','',p[0]+' '+p[1]));});
+  $('faltam').hidden=!f.length;$('faltam').textContent='Ainda sem resposta: '+f.join(', ');salva();}
+function desenha(){var u=$('nomes');u.textContent='';
+  if(!lista.length)u.append(el('li','','Nenhuma resposta ainda. Cole as mensagens ao lado.'));
+  lista.forEach(function(e){var li=el('li',e.status);li.append(el('strong','',e.nome));
+    var s=el('select');s.setAttribute('aria-label','Situação de '+e.nome);Object.keys(ROT).forEach(function(k){var o=el('option','',ROT[k]);o.value=k;o.selected=k===e.status;s.append(o);});
+    s.onchange=function(){e.status=s.value;e.mao=true;li.className=e.status;c.hidden=e.status==='nao';soma();};li.append(s);
+    if(e.frase)li.append(el('q','','“'+e.frase+'”'));
+    var c=el('div','cont');c.append(passo(e,'adultos','adultos'),passo(e,'criancas','crianças'));if(e.duvida)c.append(el('span','alerta','confira o número'));c.hidden=e.status==='nao';li.append(c);u.append(li);});soma();}
+function resumo(){var t=totais(lista),l=['Vão '+t.total+' pessoas: '+t.adultos+' adultos e '+t.criancas+' crianças.',''];
+  [['vai','Confirmados'],['talvez','Talvez'],['conferir','Conferir'],['nao','Não vão']].forEach(function(p){var g=lista.filter(function(e){return e.status===p[0];});if(!g.length)return;l.push(p[1]+':');g.forEach(function(e){l.push('- '+e.nome+(p[0]==='vai'?' ('+e.adultos+' ad.'+(e.criancas?' + '+e.criancas+' cr.':'')+')':''));});l.push('');});
+  var f=faltando();if(f.length)l.push('Sem resposta: '+f.join(', '));return l.join('\n').trim();}
+function copia(t){function velho(){var a=el('textarea');a.value=t;document.body.append(a);a.select();var r=document.execCommand('copy');a.remove();$('ok').textContent=r?'Resumo copiado.':'Não deu para copiar neste navegador.';}
+  if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(t).then(function(){$('ok').textContent='Resumo copiado.';},velho);else velho();}
+function ler(){var antes={};lista.forEach(function(e){if(e.mao)antes[norm(e.nome)]=e;});lista=contar($('msgs').value).map(function(e){var a=antes[norm(e.nome)];return a&&a.frase===e.frase?a:e;});desenha();}
+$('msgs').oninput=ler;$('conv').oninput=soma;
+$('limpar').onclick=function(){if(!confirm('Apagar as mensagens e a lista deste aparelho?'))return;$('msgs').value='';$('conv').value='';ler();};
+$('copiar').onclick=function(){copia(resumo());};
+$('csv').onclick=function(){var q=function(x){x=String(x);if(/^[=+\-@]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"';};
+  var t='\ufeffNome;Situação;Adultos;Crianças;Resposta\r\n'+lista.map(function(e){var v=e.status!=='nao';return [q(e.nome),q(ROT[e.status]),v?e.adultos:0,v?e.criancas:0,q(e.frase)].join(';');}).concat(faltando().map(function(n){return [q(n),q('Sem resposta'),0,0,'""'].join(';');})).join('\r\n');
+  var a=el('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='confirmados.csv';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);};
+var g=null;try{g=JSON.parse(localStorage.getItem(CH));}catch(e){}
+if(g&&Array.isArray(g.l)&&typeof g.m==='string'){$('msgs').value=g.m;$('conv').value=g.c||'';lista=g.l;desenha();}else{$('msgs').value=EX;$('conv').value=EC;ler();}
+})();
+</script>
+</body></html>

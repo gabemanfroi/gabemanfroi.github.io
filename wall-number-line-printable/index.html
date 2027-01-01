@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wall Number Line Printable: Any Range, True Spacing</title>
+<meta name="description" content="Print a classroom wall number line of any length. Choose range, step and exact spacing; it splits into strips that join on A4 or Letter. Fractions too.">
+<link rel="canonical" href="https://gabemanfroi.github.io/wall-number-line-printable/">
+<meta property="og:title" content="Wall Number Line Printable: Any Range, True Spacing">
+<meta property="og:description" content="Print a classroom wall number line of any length. Choose range, step and exact spacing; it splits into strips that join on A4 or Letter. Fractions too.">
+<meta property="og:url" content="https://gabemanfroi.github.io/wall-number-line-printable/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20fill%3D'%23ffd23e'%2F%3E%3Cpath%20d%3D'M0%2016h32M6%209v14M16%206v20M26%209v14'%20stroke%3D'%2314213d'%20stroke-width%3D'3'%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}body{margin:0;overflow-wrap:break-word}
+input,select,textarea,button{font:inherit;color:inherit;max-width:100%}input,select,textarea{width:100%;font-size:16px;min-width:0}textarea{resize:vertical;display:block}
+label,.lab{display:block}fieldset{border:0;padding:0;margin:0;min-width:0}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+#sheet svg{display:block;width:auto;height:auto;max-width:100%;margin:0 auto}#pager{display:flex;gap:10px;align-items:center;justify-content:center}
+#pager button{min-width:44px;min-height:40px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+body{background:#ffd23e;color:#14213d;font:16px/1.5 "Century Gothic","Avant Garde",Futura,"Trebuchet MS",system-ui,sans-serif}
+.wrap,footer{max-width:1160px;margin:0 auto;padding:0 16px}h1{font-size:clamp(28px,5.6vw,60px);line-height:1;margin:18px 0 8px;font-weight:700;letter-spacing:-.02em;text-wrap:balance}header p{margin:0 0 14px;max-width:60ch}
+.wall{background:#fff;margin:0 -16px 16px;overflow-x:auto;border-top:3px solid #14213d;border-bottom:3px solid #14213d}#strip{height:92px;display:block}
+.tool{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}#sheet svg{max-height:38vh;outline:2px solid #14213d}
+label{font-size:14.5px;font-weight:600}.controls input,.controls select{background:#fff;border:2px solid #14213d;border-radius:0;padding:8px 10px;min-height:46px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.two{margin-top:12px}.chk{display:flex;align-items:center;gap:10px;min-height:46px;margin-top:8px}.chk input{width:22px;min-height:22px;height:22px;accent-color:#14213d}
+.bar{position:sticky;bottom:0;background:#ffd23e;padding:10px 0;display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:end}#dl{background:#14213d;color:#fff;border:0;min-height:48px;font-weight:700}#pager{margin-top:10px}#pager button{background:#fff;border:2px solid #14213d}
+#stats{font-weight:700;margin:12px 0 4px}#msg{color:#8c1414;font-weight:600;margin:4px 0}:focus-visible{outline:3px solid #0b4f9e;outline-offset:2px}
+.more{background:#fff}article{max-width:66ch;padding:20px 0 28px}h2{font-size:24px;line-height:1.2;margin:24px 0 6px}h3{font-size:16.5px;margin:16px 0 2px}article p{margin:0 0 10px}footer{padding-top:16px;padding-bottom:30px;font-size:14.5px}footer a{color:#14213d;margin-right:18px}.tool{padding-bottom:26px}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}.controls{order:-1}#sheet svg{max-height:60vh}h1{margin-top:32px}.wall{margin:0 0 24px;border:3px solid #14213d}}
+</style>
+</head>
+<body>
+<div class="wrap"><header><h1>Wall number line</h1><p>Pick the range and the exact spacing. It prints as strips that join into one long line.</p></header>
+<div class="wall" tabindex="0" role="region" aria-label="The joined line; scroll sideways"><svg id="strip"></svg></div></div>
+<main><div class="wrap"><form id="f" class="tool"><div class="stage"><div id="sheet"></div><div id="pager"><button type="button" id="prev" aria-label="Previous sheet">←</button><span id="pageno"></span><button type="button" id="next" aria-label="Next sheet">→</button></div></div>
+<div class="controls"><div class="g3"><label>From <input id="from" value="-20"></label><label>To <input id="to" value="20"></label><label>Step <input id="step" value="1"></label></div>
+<div class="two"><label>Between marks <input id="space" inputmode="decimal"></label><label>Unit <select id="unit"><option value="in">inches</option><option value="mm">mm</option></select></label><label>Number every <select id="every"><option value="1">mark<option value="2">2 marks<option value="4">4 marks<option value="5">5 marks<option value="10">10 marks</select></label><label>Strips per sheet <select id="rows"><option>1<option selected>2<option>3</select></label></div>
+<label class="chk"><input type="checkbox" id="color" checked> Negative in red, positive in blue</label><p id="stats" aria-live="polite"></p><p id="msg" role="status" hidden></p><div class="bar"><label>Paper <select id="paper" name="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select></label><button type="button" id="dl">Download PDF</button></div></div></form></div>
+<div class="more"><div class="wrap"><article><h2>How it is split</h2><p>A strip holds as many whole marks as the paper is wide, after margins and a 10 mm glue strip. Cuts fall halfway between two marks, never on a number. When strip 2 covers the grey glue strip of strip 1, the gap between marks stays the same across the join.</p>
+<h2>Example: -20 to 20, 1 inch apart, on Letter</h2><p>That is 41 marks. A landscape sheet has 10.05 usable inches, so 10 marks fit on a strip. 41 marks need 5 strips, which is 3 sheets at two strips per sheet. Joined, the line is 41 inches long.</p>
+<h2>Questions</h2><h3>Can I make a fraction number line?</h3><p>Yes. Type the step as a fraction, such as 1/4 or 1/8. Labels are simplified, so 2/4 prints as 1/2 and 5/4 as 1 1/4.</p>
+<h3>How do I know it printed at the right size?</h3><p>Every sheet has a small bar to measure with a ruler. If it is short, turn off "Fit to page" and print at 100%.</p>
+<h3>Can I print a blank line for pupils to fill in?</h3><p>Not fully blank. Number every 5 or 10 marks and the rest stay as plain ticks to fill in.</p></article></div></div></main>
+<footer><p>Nothing you type leaves your device.</p><p><a href="/">More free tools</a> </p></footer>
+<script src="jspdf.umd.min.js"></script>
+<script>
+/*CORE-START*/
+// Pages are lists of drawing operations in millimetres. The preview and the PDF draw the same list.
+const PAPER={letter:[215.9,279.4],a4:[210,297]};
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const HB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+const MM=72/25.4;
+function textWidth(s,pt,bold){let t=0;for(const ch of String(s)){let c=ch.normalize('NFD').charCodeAt(0);const v=(bold?HB:HW)[c-32];t+=v===undefined?(c===0x2019||c===0x2018?278:c===0x2014?1000:600):v}return t*pt/1000/MM}
+// The PDF uses a built-in Western font: keep what it has, drop accents it lacks, report the rest.
+function clean(s,lost){let o='';for(const ch of String(s==null?'':s).replace(/[\t\r\n]+/g,' ')){const c=ch.charCodeAt(0);
+ if((c>31&&c<127)||(c>160&&c<256)||'–—‘’“”•€…'.includes(ch)){o+=ch;continue}
+ if(c===160){o+=' ';continue}
+ const m={'♯':'#','♭':'b','Ł':'L','ł':'l','İ':'I','ı':'i','Đ':'D','đ':'d','′':"'",'−':'-'}[ch];if(m){o+=m;continue}
+ const b=ch.normalize('NFD')[0];if(b!==ch&&b.charCodeAt(0)<127){o+=b;continue}
+ if(c<32||c===0xFE0F||c===0x200D||(c>126&&c<161))continue;
+ o+='?';if(lost)lost.add(ch)}return o.trim()}
+function wrap(s,pt,max,bold){const out=[];let line='';for(let w of String(s).split(/\s+/)){if(!w)continue;
+ const t=line?line+' '+w:w;if(textWidth(t,pt,bold)<=max){line=t;continue}
+ if(line)out.push(line);line='';
+ while(textWidth(w,pt,bold)>max&&w.length>1){let k=w.length-1;while(k>1&&textWidth(w.slice(0,k),pt,bold)>max)k--;out.push(w.slice(0,k));w=w.slice(k)}line=w}
+ if(line)out.push(line);return out.length?out:['']}
+function fitSize(s,max,pt,min,bold){const w=textWidth(s,1,bold);return Math.max(min,Math.min(pt,w?max/w:pt))}
+function clip(s,pt,max,bold){if(textWidth(s,pt,bold)<=max)return s;while(s.length>1&&textWidth(s+'…',pt,bold)>max)s=s.slice(0,-1);return s.trim()+'…'}
+function num(v,def,min,max,label,notes){const t=String(v==null?'':v).trim().replace(',','.');if(!t)return def;let n=Number(t);
+ if(!Number.isFinite(n)){if(notes)notes.push(`${label}: "${t.slice(0,20)}" is not a number, using ${def}.`);return def}
+ if(n<min||n>max){const k=n<min?min:max;if(notes)notes.push(`${label} goes from ${min} to ${max}, using ${k}.`);return k}return n}
+const line=(x1,y1,x2,y2,w=.2,c='#000',dash)=>({t:'line',x1,y1,x2,y2,w,c,dash});
+const rect=(x,y,w,h,o={})=>({t:'rect',x,y,w,h,...o});
+const text=(x,y,s,pt,o={})=>({t:'text',x,y,s:String(s),pt,...o});
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function parseDate(s){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return null;const d=new Date(Date.UTC(+m[1],m[2]-1,+m[3]));return d.getUTCDate()===+m[3]?d:null}
+const addDays=(d,n)=>new Date(d.getTime()+n*864e5);
+const dayMonth=d=>MONTHS[d.getUTCMonth()]+' '+d.getUTCDate();
+function toSVG(ops,W,H,label){const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${e(label)}" font-family="Helvetica,Arial,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>`+ops.map(o=>{
+ if(o.t==='line')return `<line x1="${o.x1}" y1="${o.y1}" x2="${o.x2}" y2="${o.y2}" stroke="${o.c}" stroke-width="${o.w}"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;
+ if(o.t==='rect')return `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.fill||'none'}"${o.stroke?` stroke="${o.stroke}" stroke-width="${o.sw||.2}"`:''}/>`;
+ return `<text x="${o.x}" y="${o.y}" font-size="${o.pt/MM}"${o.b?' font-weight="700"':''} fill="${o.c||'#000'}"${o.a?` text-anchor="${o.a==='c'?'middle':'end'}"`:''}${o.r?` transform="rotate(180 ${o.x} ${o.y})"`:''}>${e(o.s)}</text>`}).join('')+'</svg>'}
+function toPDF(JsPDF,job){const o=job.W>job.H?'landscape':'portrait',d=new JsPDF({unit:'mm',format:[job.W,job.H],orientation:o,compress:true});
+ d.setProperties({title:job.title||job.file});d.viewerPreferences({PrintScaling:'None'});
+ job.pages.forEach((ops,i)=>{if(i)d.addPage([job.W,job.H],o);for(const q of ops){
+ if(q.t==='line'){d.setDrawColor(q.c);d.setLineWidth(q.w);d.setLineDashPattern(q.dash?String(q.dash).split(' ').map(Number):[],0);d.line(q.x1,q.y1,q.x2,q.y2)}
+ else if(q.t==='rect'){if(q.fill)d.setFillColor(q.fill);if(q.stroke){d.setDrawColor(q.stroke);d.setLineWidth(q.sw||.2);d.setLineDashPattern([],0)}d.rect(q.x,q.y,q.w,q.h,q.fill&&q.stroke?'FD':q.fill?'F':'S')}
+ else{d.setFont('helvetica',q.b?'bold':'normal');d.setFontSize(q.pt);d.setTextColor(q.c||'#000000');const w=d.getTextWidth(q.s),k=q.a==='c'?w/2:q.a==='r'?w:0;d.text(q.s,q.r?q.x+k:q.x-k,q.y,q.r?{angle:180}:{})}}});return d}
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1};
+function parseRat(s){const t=String(s==null?'':s).trim().replace(/−/g,'-').replace(',','.');let m;if(m=/^(-?)(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/.exec(t)){const d=+m[4];if(!d||d>1000)return null;const n=(+(m[2]||0))*d+ +m[3];return red(m[1]?-n:n,d)}
+ if(!/^-?(\d+\.?\d*|\.\d+)$/.test(t))return null;const k=Math.min(4,(t.split('.')[1]||'').length),d=10**k;return red(Math.round(Number(t)*d),d)}
+function red(n,d){const g=gcd(n,d);return[n/g,d/g]}
+function fmt(n,d,frac){const r=red(n,d);if(r[1]===1)return{s:String(r[0]).replace('-0','0')};if(!frac)return{s:String(Math.round(n/d*1e4)/1e4)};const neg=r[0]<0,a=Math.abs(r[0]),w=Math.floor(a/r[1]);return{neg,w:w?String(w):'',n:String(a%r[1]),d:String(r[1])}}
+function labW(f){return f.s!==undefined?textWidth(f.s,1,true):(f.neg?textWidth('-',1,true):0)+(f.w?textWidth(f.w,1,true)+.02:0)+Math.max(textWidth(f.n,.62,true),textWidth(f.d,.62,true))}
+function build(o){const notes=[],[H,W]=PAPER[o.paper]||PAPER.a4;let a=parseRat(o.from),b=parseRat(o.to),s=parseRat(o.step);
+ if(!a||!b)return{error:'Type a first and a last number, such as -20 and 20.'};if(!s||!s[0])return{error:'The step must be a number above zero, such as 1, 0.5 or 1/4.'};s=[Math.abs(s[0]),s[1]];
+ if(Math.max(Math.abs(a[0]/a[1]),Math.abs(b[0]/b[1]),s[0]/s[1])>1e6)return{error:'Numbers can go up to one million.'};
+ if(a[0]/a[1]>b[0]/b[1]){[a,b]=[b,a];notes.push('First and last number were swapped.')}
+ const D=a[1]*b[1]*s[1]/(1),A=a[0]*D/a[1],Z=b[0]*D/b[1],S=s[0]*D/s[1],N=Math.floor((Z-A)/S)+1,frac=/\//.test(o.step+o.from+o.to);
+ if(N<2)return{error:'The step is larger than the whole line.'};if(N>601)return{error:`That makes ${N.toLocaleString('en-US')} marks. Use a bigger step (600 is the limit).`};
+ if((Z-A)%S)notes.push(`The steps do not land on the last number, so the line ends at ${Math.round((A+S*(N-1))/D*1e4)/1e4}.`);
+ const inch=o.unit==='in',usable=W-24,maxS=inch?Math.floor(usable/25.4*100)/100:Math.floor(usable),sv=num(o.space,inch?1:25,inch?.2:5,maxS,'Spacing',notes),sp=inch?sv*25.4:sv,every=Math.round(num(o.every,1,1,100,'Label every',notes)),rows=Math.round(num(o.rows,2,1,3,'Strips per sheet',notes)),fit=Math.max(1,Math.floor(usable/sp+1e-9)),group=every>1&&fit>=every,k=group?Math.floor(fit/every)*every:fit,ph=group?Math.floor(every/2):0,cells=group?N+every-1:N,strips=Math.ceil(cells/k),L=8,T=8,gap=5,sh=(H-T-14-gap*(rows-1))/rows,pages=[];
+ const labels=Array.from({length:N},(_,i)=>i%every?null:fmt(A+S*i,D,frac));// biggest number that stays clear of its neighbours and of the cut lines
+ let pt=Math.min(sh*.34*MM/(frac?1.35:1),110);labels.forEach((f,i)=>{if(!f)return;const j=(i+ph)%k,c=Math.min(k,cells-(i+ph-j));pt=Math.min(pt,sp*Math.min(every,2*j+1,2*(c-j)-1)*.8/labW(f))});pt=Math.max(4,pt);
+ if(pt<7)notes.push('The numbers are tiny at this spacing. Label fewer marks or widen the spacing.');const ticks=[];
+ for(let q=0;q<strips;q++){const r=q%rows;if(!r)pages.push([]);const p=pages[pages.length-1],y=T+r*(sh+gap),c=Math.min(k,cells-q*k),w=c*sp,by=y+sh*.36,last=q===strips-1;
+  p.push(rect(L,y,w,sh,{stroke:'#8a8a8a',sw:.2}));if(!last){p.push(rect(L+w,y,10,sh,{fill:'#eeeeee',stroke:'#8a8a8a',sw:.2}));const t=`glue strip ${q+2} here`.split(' ');t.forEach((u,j)=>p.push(text(L+w+5,y+sh/2+(j-1.5)*3.8,u,8,{a:'c',c:'#333333'})))}
+  p.push(rect(L,by-.6,w,1.2,{fill:'#111111'}));
+  for(let j=0;j<c;j++){const i=q*k+j-ph;if(i<0||i>=N)continue;const x=L+(j+.5)*sp,f=labels[i],v=A+S*i,col=o.color?(v<0?'#b3261e':v>0?'#0b4f9e':'#111111'):'#111111',th=f?sh*.14:sh*.07,tw=Math.min(1.4,sp*.15);ticks.push({strip:q,page:pages.length-1,x,y:by,v:v/D});p.push(rect(x-tw/2,by-th,tw,th*2,{fill:f?col:'#555555'}));if(!f)continue;
+   const em=pt/MM,ty=by+sh*.14+3+em*(frac?1.02:.74),W1=labW(f)*pt;let fx=x-W1/2;if(f.s!==undefined){
+    p.push(text(x,ty,f.s,pt,{b:1,a:'c',c:col}));continue}
+   if(f.neg){p.push(text(fx,ty,'-',pt,{b:1,c:col}));fx+=textWidth('-',pt,true)}if(f.w){p.push(text(fx,ty,f.w,pt,{b:1,c:col}));fx+=textWidth(f.w,pt,true)+.02*pt}const fw=x+W1/2-fx,z=pt*.62,my=ty-em*.34;p.push(text(fx+fw/2,my-em*.1,f.n,z,{b:1,a:'c',c:col}),rect(fx,my-em*.025,fw,em*.05,{fill:col}),text(fx+fw/2,my+em*.55,f.d,z,{b:1,a:'c',c:col}))}
+  if(r===0){const bl=inch?50.8:50;p.push(line(L,H-7,L+bl,H-7,.3),line(L,H-8.5,L,H-5.5,.3),line(L+bl,H-8.5,L+bl,H-5.5,.3),text(L+bl+3,H-6,`Size check: this bar must measure ${inch?'2 in':'50 mm'}. Print at 100%, not "fit to page".`,7.5,{c:'#333333'}))}}
+ const mm=cells*sp;return{cells,ph,pt,W,H,pages,notes,ticks,N,strips,sp,k,labels,len:mm,stats:`${N} marks, ${strips} strip${strips>1?'s':''} on ${pages.length} sheet${pages.length>1?'s':''}. On the wall: ${inch?`${Math.floor(mm/304.8)} ft ${+(mm/25.4%12).toFixed(1)} in`:`${(Math.round(mm/10)/100).toFixed(2)} m`}.`,file:'wall-number-line',title:'Wall number line'}}
+/*CORE-END*/
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let job=null,cur=0;
+function showSheet(){cur=Math.max(0,Math.min(cur,job.pages.length-1));$('#sheet').innerHTML=toSVG(job.pages[cur],job.W,job.H,`Preview of sheet ${cur+1}`);
+ $('#pageno').textContent=`Sheet ${cur+1} of ${job.pages.length}`;$('#prev').disabled=!cur;$('#next').disabled=cur>=job.pages.length-1;$('#pager').hidden=job.pages.length<2}
+function run(){const r=build(read());const bad=!!r.error;$('#dl').disabled=bad;$('#sheet').style.opacity=bad?.3:1;
+ $('#msg').textContent=bad?r.error:[...(r.notes||[]),r.lost&&r.lost.size?`The PDF font has no ${[...r.lost].slice(0,6).join(' ')}, so it prints as "?".`:''].filter(Boolean).join(' ');
+ $('#msg').hidden=!$('#msg').textContent;if(bad){$('#stats').textContent='';return}job=r;$('#stats').textContent=r.stats;showSheet();if(typeof after==='function')after(r)}
+function boot(){const us=/^en-(US|CA)$|^es-(US|MX)$/.test(navigator.language||'');$('#paper').value=us?'letter':'a4';
+ $('#f').addEventListener('input',run);$('#f').addEventListener('submit',e=>e.preventDefault());
+ $('#prev').onclick=()=>{cur--;showSheet()};$('#next').onclick=()=>{cur++;showSheet()};
+ $('#dl').onclick=()=>{try{toPDF(window.jspdf.jsPDF,job).save(job.file+'.pdf')}catch(e){$('#msg').hidden=false;$('#msg').textContent='The PDF could not be made: '+e.message}};run()}
+function nextMonday(){const d=new Date();d.setDate(d.getDate()+(8-d.getDay())%7);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+const read=()=>{const o={};for(const k of['paper','from','to','step','space','unit','every','rows'])o[k]=$('#'+k).value;o.color=$('#color').checked;return o};
+const us0=/^en-(US|CA)$/.test(navigator.language||'');$('#unit').value=us0?'in':'mm';$('#space').value=us0?'1':'25';
+$('#unit').addEventListener('change',()=>{const v=num($('#space').value,0,0,1e4);if(v)$('#space').value=$('#unit').value==='mm'?Math.round(v*25.4*10)/10:Math.round(v/25.4*100)/100;run()});
+function after(r){const u=92,sc=Math.max(1100/r.cells,Math.min(46,r.sp*1.6)),s=$('#strip'),W=Math.round(r.cells*sc),fs=Math.min(26,sc*.84*(+$('#every').value)/Math.max(...r.labels.filter(Boolean).map(f=>f.s!==undefined?textWidth(f.s,1,true)*MM:1.9)));
+ let h=`<rect width="${W}" height="${u}" fill="#fff"/>`;for(let q=1;q<r.strips;q++)h+=`<line x1="${q*r.k*sc}" x2="${q*r.k*sc}" y1="0" y2="${u}" stroke="#9aa3b5" stroke-dasharray="4 4"/>`;h+=`<rect y="32" width="${W}" height="4" fill="#14213d"/>`;
+ r.ticks.forEach((t,i)=>{const x=(i+r.ph+.5)*sc,f=r.labels[i],c=$('#color').checked?(t.v<0?'#b3261e':t.v>0?'#0b4f9e':'#14213d'):'#14213d';h+=`<rect x="${x-1.2}" y="${f?20:27}" width="2.4" height="${f?28:14}" fill="${c}"/>`;if(f)h+=`<text x="${x}" y="74" font-size="${fs.toFixed(1)}" text-anchor="middle" font-weight="700" fill="${c}" font-family="Helvetica,Arial,sans-serif">${f.s!==undefined?f.s:(f.neg?'-':'')+(f.w?f.w+' ':'')+f.n+'/'+f.d}</text>`});
+ s.setAttribute('width',W);s.setAttribute('viewBox',`0 0 ${W} ${u}`);s.innerHTML=h}
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista de chá de fraldas: qual tamanho cada convidado leva</title>
+<meta name="description" content="Cole os convidados e divida os tamanhos de fralda entre eles, com a mensagem pronta para cada um. Convidado novo não muda quem já foi avisado. Grátis.">
+<link rel="canonical" href="https://gabemanfroi.github.io/lista-cha-de-fraldas/">
+<meta name="theme-color" content="#fff0a8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 7h28c0 12-7 19-14 19S2 19 2 7z' fill='%235b3f9e'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--t:#39236e;--l:#ded2fb}
+body{margin:0;color:var(--t);background:#fff0a8;font:17px/1.5 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",Nunito,Roboto,sans-serif}
+.topo{background:repeating-linear-gradient(90deg,#fff0a8 0 26px,#ffe684 26px 52px);padding:18px 0 46px}
+.m{max-width:900px;margin:auto;padding:0 16px}
+h1{font-size:clamp(1.6rem,6.4vw,2.6rem);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.topo p{margin:0;max-width:52ch}
+.varal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:-34px}
+.fr{text-align:center}
+.fr .f{background:#fff;border:3px solid var(--t);border-radius:10px 10px 50% 50%/10px 10px 70% 70%;padding:8px 2px 20px;position:relative}
+.fr b{display:block;font-size:1.35rem;line-height:1.1}.fr .f span{font-size:clamp(1.3rem,7vw,2.2rem);line-height:1;font-weight:800;color:#a3245f;font-variant-numeric:tabular-nums}
+.fr small{font-size:.8rem}
+.fr label{display:block;font-size:.8rem;margin-top:6px}
+input,textarea{font:inherit;color:var(--t);border:2px solid #8c77c4;border-radius:12px;padding:9px;background:#fff;width:100%}
+.fr input{text-align:center;padding:8px 2px}
+.corpo{background:#fff;padding:18px 0 10px}
+.g{display:grid;gap:0 28px}@media(min-width:780px){.g{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto 1fr}.g .r{grid-column:2;grid-row:1/3}}
+.g label{display:block;font-weight:700;margin-bottom:12px}
+.g textarea,.g label input{display:block;margin-top:4px;font-weight:400}
+.dica{font-size:.88rem;margin:-6px 0 12px;color:#55448a}
+ol{list-style:none;margin:0;padding:0}
+ol li{display:grid;grid-template-columns:3.4rem minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:2px dotted #c9b9f0}
+.tam{background:var(--l);border-radius:10px;text-align:center;font-weight:800;padding:6px 2px;line-height:1.2}
+li span{overflow-wrap:anywhere}li small{display:block;color:#55448a}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;background:var(--t);color:#fff;padding:10px 18px;cursor:pointer;min-height:44px}
+li button{background:#fff;color:var(--t);border:2px solid var(--t);padding:6px 12px}
+li button.ja{background:#dff3e0;border-color:#22662c;color:#164a1e}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #a3245f;outline-offset:2px}
+.texto{max-width:66ch}h2{font-size:1.4rem;line-height:1.2;margin:28px 0 6px}h3{font-size:1.05rem;margin:14px 0 0}.texto p{margin:4px 0 8px}
+@media print{body,.topo{background:#fff}.varal{margin-top:8px}.fr label,.dica,.texto,footer,button,.topo p,.g>div:not(.r){display:none!important}.g{display:block}ol li{break-inside:avoid}}
+a{color:var(--t)}footer{padding:16px 0 28px}footer .m{display:flex;flex-wrap:wrap;gap:8px 24px}
+</style>
+</head>
+<body>
+<div class="topo"><div class="m"><h1>Lista de chá de fraldas: quem leva qual tamanho</h1><p>Cole os convidados. Cada um recebe um tamanho e a mensagem sai pronta para mandar.</p></div></div>
+<div class="corpo"><main class="m">
+<div class="varal" id="varal"></div>
+<p class="dica" style="margin:10px 0 18px">A proporção acima é um exemplo, não uma recomendação: diga quantos pacotes quer de cada tamanho a cada 10. Zero tira o tamanho da lista.</p>
+<div class="g">
+<div>
+<label>Convidados, um por linha<textarea id="conv" rows="6" spellcheck="false"></textarea></label>
+<p class="dica">Os nomes são de exemplo. Convidado novo? Coloque no fim da lista: o tamanho dos outros não muda.</p>
+</div>
+<div class="r"><p id="res" style="font-weight:700;margin:0 0 4px" role="status"></p><ol id="lista"></ol><p><button id="tudo">Copiar a lista inteira</button></p></div>
+<div>
+<label>Pacotes por convidado<input id="pac" inputmode="numeric" value="1"></label>
+<label>Mimo junto com a fralda (opcional, um por linha)<textarea id="mimo" rows="3">lenço umedecido
+algodão
+sabonete de bebê</textarea></label>
+<label>Mensagem<textarea id="msg" rows="6">Oi, {nome}! O chá do bebê é dia 20/03, às 15h. Para não repetir, a sua fralda é tamanho {tamanho}. Se quiser levar um mimo junto: {mimo}. Esperamos você!</textarea></label>
+<p class="dica">{nome}, {tamanho} e {mimo} são trocados sozinhos.</p>
+</div>
+</div>
+<div class="texto">
+<h2>Como a divisão é feita</h2>
+<p>A lista é lida de cima para baixo. Cada pacote vai para o tamanho que está mais atrasado em relação à proporção que você pediu. Por isso os números ficam equilibrados em qualquer ponto da lista, e quem entra no fim não mexe em quem já recebeu a mensagem.</p>
+<h2>Exemplo resolvido</h2>
+<p>Com P 3, M 4 e G 3 e dez convidados levando 1 pacote, saem 3 pacotes P, 4 M e 3 G. Com vinte convidados, 6 P, 8 M e 6 G.</p>
+<h2>Dúvidas</h2>
+<h3>Qual proporção devo usar?</h3><p>Depende do tamanho do bebê e da marca. Veja a faixa de peso impressa no pacote da marca que você vai pedir, pergunte a quem acompanha a gestação e deixe algum espaço para trocar na loja.</p>
+<h3>Alguém desistiu. E agora?</h3><p>Apagar um nome do meio muda os que vêm depois. Troque o nome por “vaga” e passe aquele tamanho para o próximo que confirmar.</p>
+<h3>Os nomes ficam guardados onde?</h3><p>Só neste navegador, para você voltar depois. Nada é enviado. Apagando o texto, some.</p>
+</div>
+</main></div>
+<footer><div class="m"><a href="/">Mais ferramentas grátis</a></div></footer>
+<script id="calc">
+var TAMS=['RN','P','M','G','XG'];
+function num(v){var s=String(v==null?'':v).trim().replace(/\s/g,'');if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');var n=Number(s);return isFinite(n)&&n>0?n:0;}
+function pacotes(v){var n=Math.floor(num(v));return n<1?1:Math.min(n,10);}
+function nomes(t){return String(t||'').split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean).slice(0,500);}
+function dividir(lista,pesos,pac){
+  var w=TAMS.map(function(t){return Math.min(num(pesos[t]),1000);}),W=w.reduce(function(a,b){return a+b;},0),tot=TAMS.map(function(){return 0;}),k=0;
+  if(!W)return {itens:[],totais:{},pacotes:0};
+  var itens=lista.map(function(nome){var meus=[];for(var p=0;p<pac;p++){k++;var best=-1,bd=-Infinity;
+      w.forEach(function(x,i){if(!x)return;var d=x/W*k-tot[i];if(d>bd+1e-9){bd=d;best=i;}});tot[best]++;meus.push(TAMS[best]);}
+    return {nome:nome,tamanhos:meus};});
+  var o={};TAMS.forEach(function(t,i){o[t]=tot[i];});return {itens:itens,totais:o,pacotes:k};
+}
+function juntar(l){var c={};l.forEach(function(x){c[x]=(c[x]||0)+1;});var a=Object.keys(c).map(function(k){return c[k]>1?c[k]+' '+k:k;});return a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a[0]||'';}
+function mensagem(mod,nome,tam,mimo){
+  var m=String(mod);if(!mimo)m=m.replace(/[^.!?\n]*\{mimo\}[^.!?\n]*[.!?]?/g,'');
+  return m.replace(/\{(nome|tamanho|mimo)\}/g,function(_,k){return {nome:nome,tamanho:tam,mimo:mimo}[k];}).replace(/ {2,}/g,' ').trim();
+}
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},CH='cha-fraldas-v1',P={RN:'0',P:'3',M:'4',G:'3',XG:'0'},ja={},D;
+var EX='Tia Rosana\nCamila e Rafa\nVovó Neide\nBruno\nJéssica\nDona Célia\nPriscila\nMarcelo\nTati\nAline';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+try{D=JSON.parse(localStorage.getItem(CH));}catch(e){}
+$('conv').value=D&&typeof D.c==='string'?D.c:EX;if(D){TAMS.forEach(function(t){if(D.p&&D.p[t]!=null)P[t]=String(D.p[t]);});['pac','mimo','msg'].forEach(function(k){if(typeof D[k]==='string')$(k).value=D[k];});ja=D.ja||{};}
+TAMS.forEach(function(t){var d=el('div','fr'),f=el('div','f'),l=el('label','','de cada 10'),i=el('input');f.append(el('b','',t),el('span'));f.lastChild.id='n-'+t;i.value=P[t];i.inputMode='decimal';i.setAttribute('aria-label','Pacotes '+t+' de cada 10');i.oninput=function(){P[t]=i.value;ver();};l.append(i);d.append(f,l);$('varal').append(d);});
+function copia(t,fim){function velho(){var a=el('textarea');a.value=t;document.body.append(a);a.select();var r=document.execCommand('copy');a.remove();fim(r);}
+  if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(t).then(function(){fim(true);},velho);else velho();}
+function ver(){
+  var pac=pacotes($('pac').value),r=dividir(nomes($('conv').value),P,pac),mi=nomes($('mimo').value),o=$('lista');o.textContent='';
+  TAMS.forEach(function(t){$('n-'+t).textContent=r.totais[t]||0;});
+  $('res').textContent=r.pacotes?r.pacotes+(r.pacotes>1?' pacotes de ':' pacote de ')+r.itens.length+(r.itens.length>1?' convidados':' convidado'):'Escreva os convidados e pelo menos um tamanho maior que zero.';
+  r.itens.forEach(function(x,i){var li=el('li'),s=el('span','',x.nome),mm=mi.length?mi[i%mi.length]:'',tam=juntar(x.tamanhos),k=x.nome+'|'+tam;
+    if(mm)s.append(el('small','','+ '+mm));li.append(el('div','tam',tam),s);
+    var b=el('button',ja[k]?'ja':'',ja[k]?'Copiada ✓':'Copiar');b.setAttribute('aria-label','Copiar mensagem de '+x.nome);b.onclick=function(){copia(mensagem($('msg').value,x.nome,tam,mm),function(ok){if(ok){ja[k]=1;b.className='ja';b.textContent='Copiada ✓';guarda();}else b.textContent='Não copiou';});};li.append(b);o.append(li);});
+  guarda();
+}
+function guarda(){try{localStorage.setItem(CH,JSON.stringify({c:$('conv').value,p:P,pac:$('pac').value,mimo:$('mimo').value,msg:$('msg').value,ja:ja}));}catch(e){}}
+['conv','pac','mimo','msg'].forEach(function(i){$(i).addEventListener('input',ver);});
+$('tudo').onclick=function(){var r=dividir(nomes($('conv').value),P,pacotes($('pac').value)),b=this;copia(r.itens.map(function(x){return x.nome+': '+juntar(x.tamanhos);}).join('\n'),function(ok){b.textContent=ok?'Lista copiada ✓':'Não copiou';setTimeout(function(){b.textContent='Copiar a lista inteira';},2500);});};
+ver();
+})();
+</script>
+</body></html>

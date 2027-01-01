@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Initiative Tent Cards Generator for Tabletop RPGs (PDF)</title>
+<meta name="description" content="Paste your party and monsters, print folding initiative tent cards for the GM screen: name facing the players, stats facing you. Free PDF, A4 or Letter.">
+<link rel="canonical" href="https://gabemanfroi.github.io/initiative-tent-cards/">
+<meta property="og:title" content="Initiative Tent Cards Generator for Tabletop RPGs (PDF)">
+<meta property="og:description" content="Paste your party and monsters, print folding initiative tent cards for the GM screen: name facing the players, stats facing you. Free PDF, A4 or Letter.">
+<meta property="og:url" content="https://gabemanfroi.github.io/initiative-tent-cards/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20fill%3D'%23123b35'%2F%3E%3Cpath%20d%3D'M16%205L4%2027h24z'%20fill%3D'%23f4f1ea'%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}body{margin:0;overflow-wrap:break-word}
+input,select,textarea,button{font:inherit;color:inherit;max-width:100%}input,select,textarea{width:100%;font-size:16px;min-width:0}textarea{resize:vertical;display:block}
+label,.lab{display:block}fieldset{border:0;padding:0;margin:0;min-width:0}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+#sheet svg{display:block;width:auto;height:auto;max-width:100%;margin:0 auto}#pager{display:flex;gap:10px;align-items:center;justify-content:center}
+#pager button{min-width:44px;min-height:40px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+body{background:#123b35;color:#f2f5f0;font:16px/1.5 "Gill Sans","Gill Sans MT",Optima,Candara,system-ui,sans-serif}
+.wrap,footer{max-width:1160px;margin:0 auto;padding:0 16px}h1{font:700 clamp(28px,5vw,50px)/1.04 Rockwell,"Roboto Slab","Bookman Old Style",serif;margin:18px 0 6px;text-wrap:balance}header p{margin:0 0 14px;max-width:60ch;color:#cfe0d9}
+.tool{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}#sheet svg{max-height:44vh}
+.controls{background:#f4f1ea;color:#1c2320;margin:0 -16px;padding:16px 16px 0}label{font-weight:600;font-size:15px}.hint{font-size:14.5px;margin:2px 0 8px;color:#3d4843}
+textarea,.controls input:not([type=checkbox]),.controls select{background:#fff;border:1px solid #6b7871;padding:9px 10px;border-radius:0}textarea{line-height:1.5;white-space:pre;overflow-x:auto}
+.two{margin:14px 0}.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;accent-color:#123b35}
+.bar{position:sticky;bottom:0;background:#f4f1ea;border-top:1px solid #6b7871;padding:10px 0 12px;display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:end}#dl{background:#123b35;color:#fff;border:0;min-height:46px;font-weight:700}
+#pager{margin-top:10px}#pager button{background:transparent;border:1px solid #9dbab0}#stats{margin:10px 0;font-weight:600}#msg{color:#9a2412;margin:6px 0}:focus-visible{outline:3px solid #e2a33b;outline-offset:2px}
+article{max-width:66ch;padding:38px 0 8px}h2{font:700 24px/1.2 Rockwell,"Roboto Slab","Bookman Old Style",serif;margin:28px 0 6px}h3{font-size:18px;margin:16px 0 2px}article p{margin:0 0 10px}footer{padding-top:16px;padding-bottom:30px;color:#cfe0d9;font-size:15px}footer a{color:#fff;margin-right:18px}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}.controls{order:-1;margin:0;padding:22px 22px 0;align-self:start}.stage{position:sticky;top:20px;align-self:start}#sheet svg{max-height:84vh}h1{margin-top:34px}}
+</style>
+</head>
+<body>
+<div class="wrap"><header><h1>Initiative tent cards</h1><p>Fold them over the GM screen. Players read the name, you read the stats. Works with any system.</p></header>
+<main><form id="f" class="tool"><div class="stage"><div id="sheet"></div><div id="pager"><button type="button" id="prev" aria-label="Previous sheet">←</button><span id="pageno"></span><button type="button" id="next" aria-label="Next sheet">→</button></div></div>
+<div class="controls"><label for="list">One card per line</label><p class="hint">Name, line for players, then your stats. "x3" makes three numbered cards. "Hooded stranger &gt; Captain Voss" shows players the first name and you the second.</p>
+<textarea id="list" rows="9" spellcheck="false" wrap="off">Brakka, Dwarf fighter, Armor 18, Perception 12, HP 44
+Ilse Vane, Elf scout, Armor 15, Perception 17, HP 31
+Tomas, Human healer, Armor 16, Perception 14, HP 33
+Pip, Halfling thief, Armor 14, Perception 15, HP 27
+Goblin x3, , Armor 13, HP 7, Morale 6
+Hooded stranger > Captain Voss, , Armor 17, HP 65</textarea>
+<div class="two"><label>Card width <select id="size"><option value="narrow">48 mm (1.9 in)</option><option value="medium">63 mm (2.5 in)</option><option value="wide">95 mm (3.7 in)</option></select></label><label>Folded height, mm <input id="height" inputmode="decimal" value="60"></label></div>
+<label class="chk"><input type="checkbox" id="hp" checked> Add a line to write HP and notes</label><p id="stats" aria-live="polite"></p><p id="msg" role="status" hidden></p><div class="bar"><label>Paper <select id="paper" name="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select></label><button type="button" id="dl">Download PDF</button></div></div></form>
+<article><h2>How the card works</h2><p>Each card is a strip twice the folded height, with a dashed fold line in the middle. The players' half is printed upside down, so it turns the right way up when it hangs over the far side of the screen. Cut on the solid lines, fold on the dashed one.</p>
+<h2>Example: one line, three goblins</h2><p>"Goblin x3, , Armor 13, HP 7" makes Goblin 1, Goblin 2 and Goblin 3. The empty space between the commas leaves the players' line blank, and only you see the armor and HP. At 48 mm wide, eight cards fit on a sheet, so a party of four, these goblins and a villain use one page.</p>
+<h2>Questions</h2><h3>What paper should I use?</h3><p>Plain paper works. Card stock holds its fold better, if your printer takes it.</p>
+<h3>Do I need to print on both sides?</h3><p>No. Everything is on one side and the fold does the rest.</p>
+<h3>Can I reuse the cards?</h3><p>Yes. Write HP in pencil, or turn off the HP line and keep score on paper. Move the cards along the screen to change the order.</p></article></main></div>
+<footer><p>Nothing you type leaves your device.</p><p><a href="/">More free tools</a> </p></footer>
+<script src="jspdf.umd.min.js"></script>
+<script>
+/*CORE-START*/
+// Pages are lists of drawing operations in millimetres. The preview and the PDF draw the same list.
+const PAPER={letter:[215.9,279.4],a4:[210,297]};
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const HB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+const MM=72/25.4;
+function textWidth(s,pt,bold){let t=0;for(const ch of String(s)){let c=ch.normalize('NFD').charCodeAt(0);const v=(bold?HB:HW)[c-32];t+=v===undefined?(c===0x2019||c===0x2018?278:c===0x2014?1000:600):v}return t*pt/1000/MM}
+// The PDF uses a built-in Western font: keep what it has, drop accents it lacks, report the rest.
+function clean(s,lost){let o='';for(const ch of String(s==null?'':s).replace(/[\t\r\n]+/g,' ')){const c=ch.charCodeAt(0);
+ if((c>31&&c<127)||(c>160&&c<256)||'–—‘’“”•€…'.includes(ch)){o+=ch;continue}
+ if(c===160){o+=' ';continue}
+ const m={'♯':'#','♭':'b','Ł':'L','ł':'l','İ':'I','ı':'i','Đ':'D','đ':'d','′':"'",'−':'-'}[ch];if(m){o+=m;continue}
+ const b=ch.normalize('NFD')[0];if(b!==ch&&b.charCodeAt(0)<127){o+=b;continue}
+ if(c<32||c===0xFE0F||c===0x200D||(c>126&&c<161))continue;
+ o+='?';if(lost)lost.add(ch)}return o.trim()}
+function wrap(s,pt,max,bold){const out=[];let line='';for(let w of String(s).split(/\s+/)){if(!w)continue;
+ const t=line?line+' '+w:w;if(textWidth(t,pt,bold)<=max){line=t;continue}
+ if(line)out.push(line);line='';
+ while(textWidth(w,pt,bold)>max&&w.length>1){let k=w.length-1;while(k>1&&textWidth(w.slice(0,k),pt,bold)>max)k--;out.push(w.slice(0,k));w=w.slice(k)}line=w}
+ if(line)out.push(line);return out.length?out:['']}
+function fitSize(s,max,pt,min,bold){const w=textWidth(s,1,bold);return Math.max(min,Math.min(pt,w?max/w:pt))}
+function clip(s,pt,max,bold){if(textWidth(s,pt,bold)<=max)return s;while(s.length>1&&textWidth(s+'…',pt,bold)>max)s=s.slice(0,-1);return s.trim()+'…'}
+function num(v,def,min,max,label,notes){const t=String(v==null?'':v).trim().replace(',','.');if(!t)return def;let n=Number(t);
+ if(!Number.isFinite(n)){if(notes)notes.push(`${label}: "${t.slice(0,20)}" is not a number, using ${def}.`);return def}
+ if(n<min||n>max){const k=n<min?min:max;if(notes)notes.push(`${label} goes from ${min} to ${max}, using ${k}.`);return k}return n}
+const line=(x1,y1,x2,y2,w=.2,c='#000',dash)=>({t:'line',x1,y1,x2,y2,w,c,dash});
+const rect=(x,y,w,h,o={})=>({t:'rect',x,y,w,h,...o});
+const text=(x,y,s,pt,o={})=>({t:'text',x,y,s:String(s),pt,...o});
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function parseDate(s){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return null;const d=new Date(Date.UTC(+m[1],m[2]-1,+m[3]));return d.getUTCDate()===+m[3]?d:null}
+const addDays=(d,n)=>new Date(d.getTime()+n*864e5);
+const dayMonth=d=>MONTHS[d.getUTCMonth()]+' '+d.getUTCDate();
+function toSVG(ops,W,H,label){const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${e(label)}" font-family="Helvetica,Arial,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>`+ops.map(o=>{
+ if(o.t==='line')return `<line x1="${o.x1}" y1="${o.y1}" x2="${o.x2}" y2="${o.y2}" stroke="${o.c}" stroke-width="${o.w}"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;
+ if(o.t==='rect')return `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.fill||'none'}"${o.stroke?` stroke="${o.stroke}" stroke-width="${o.sw||.2}"`:''}/>`;
+ return `<text x="${o.x}" y="${o.y}" font-size="${o.pt/MM}"${o.b?' font-weight="700"':''} fill="${o.c||'#000'}"${o.a?` text-anchor="${o.a==='c'?'middle':'end'}"`:''}${o.r?` transform="rotate(180 ${o.x} ${o.y})"`:''}>${e(o.s)}</text>`}).join('')+'</svg>'}
+function toPDF(JsPDF,job){const o=job.W>job.H?'landscape':'portrait',d=new JsPDF({unit:'mm',format:[job.W,job.H],orientation:o,compress:true});
+ d.setProperties({title:job.title||job.file});d.viewerPreferences({PrintScaling:'None'});
+ job.pages.forEach((ops,i)=>{if(i)d.addPage([job.W,job.H],o);for(const q of ops){
+ if(q.t==='line'){d.setDrawColor(q.c);d.setLineWidth(q.w);d.setLineDashPattern(q.dash?String(q.dash).split(' ').map(Number):[],0);d.line(q.x1,q.y1,q.x2,q.y2)}
+ else if(q.t==='rect'){if(q.fill)d.setFillColor(q.fill);if(q.stroke){d.setDrawColor(q.stroke);d.setLineWidth(q.sw||.2);d.setLineDashPattern([],0)}d.rect(q.x,q.y,q.w,q.h,q.fill&&q.stroke?'FD':q.fill?'F':'S')}
+ else{d.setFont('helvetica',q.b?'bold':'normal');d.setFontSize(q.pt);d.setTextColor(q.c||'#000000');const w=d.getTextWidth(q.s),k=q.a==='c'?w/2:q.a==='r'?w:0;d.text(q.s,q.r?q.x+k:q.x-k,q.y,q.r?{angle:180}:{})}}});return d}
+function parseTents(s,lost){const out=[];String(s||'').split(/\n/).forEach(l=>{if(!l.trim())return;const f=l.split(/[,;|]/).map(x=>clean(x,lost));let head=f[0],count=1;const m=/^(.*\S)\s+[x×*]\s*(\d+)$/i.exec(head);if(m){head=m[1];count=Math.min(30,Math.max(1,+m[2]))}
+ const [a,b]=head.split('>').map(x=>x.trim());if(!a&&!b)return;const shown=(a||b).slice(0,40),real=(b||a).slice(0,40);
+ for(let i=1;i<=count;i++)out.push({shown:shown+(count>1?' '+i:''),real:real+(count>1?' '+i:''),secret:!!(a&&b&&a!==b),note:(f[1]||'').slice(0,60),stats:f.slice(2).filter(Boolean).slice(0,6).map(x=>x.slice(0,30))})});return out}
+function nameLines(s,max,pt,min){for(let z=pt;z>min;z-=1){const w=wrap(s,z,max,true);if(w.length<=2&&w.join(' ')===s)return{z,l:w}}const l=wrap(s,min,max,true);return{z:min,l:l.length>2?[l[0],clip(l.slice(1).join(''),min,max,true)]:l}}
+function build(o){const notes=[],lost=new Set(),[W,H]=PAPER[o.paper]||PAPER.a4;let c=parseTents(o.list,lost);if(!c.length)return{error:'Add at least one character, one per line.'};
+ if(c.length>120){c=c.slice(0,120);notes.push('Only the first 120 cards are made.')}
+ const M=8,cols={narrow:4,medium:3,wide:2}[o.size]||4,cw={narrow:48,medium:63,wide:95}[o.size]||48,ph=num(o.height,60,35,64,'Panel height',notes),hp=!!o.hp,per=cols*2,pages=[];
+ const gx=(W-cols*cw)/2,gy=(H-4*ph)/2;
+ c.forEach((k,i)=>{const s=i%per;if(!s)pages.push([]);const p=pages[pages.length-1],x=gx+(s%cols)*cw,y=gy+Math.floor(s/cols)*2*ph,cx=x+cw/2,fold=y+ph,mw=cw-7;
+  p.push(rect(x,y,cw,2*ph,{stroke:'#777777',sw:.2}),line(x,fold,x+cw,fold,.2,'#777777','1.5 1.5'));
+  const N=nameLines(k.shown,mw,cols===2?34:cols===3?27:22,8),lh=N.z*.4,nl=k.note?wrap(k.note,10,mw).slice(0,2):[],bh=N.l.length*lh+(nl.length?2+nl.length*4.4:0);
+  let d=(ph-bh)/2+lh*.78;N.l.forEach(t=>{p.push(text(cx,fold-d,t,N.z,{b:1,a:'c',r:1}));d+=lh});if(nl.length){d+=-lh+lh*.25+5.4;nl.forEach(t=>{p.push(text(cx,fold-d,t,10,{a:'c',r:1,c:'#333333'}));d+=4.4})}
+  const G=nameLines(k.real,mw,14,8);let g=fold+7;G.l.forEach(t=>{p.push(text(x+3.5,g,t,G.z,{b:1}));g+=G.z*.4});
+  if(k.secret)p.push(text(x+3.5,g,clip('Players see: '+k.shown,7.5,mw),7.5,{c:'#444444'})),g+=3.4;
+  p.push(line(x+3.5,g-2.2,x+cw-3.5,g-2.2,.3));g+=3.2;const end=y+2*ph-(hp?13:3),sc=cols===2?2:1,rows=Math.ceil(k.stats.length/sc),sh=rows?Math.min(6.4,(end-g+2)/rows):0,sp=Math.min(13,sh/.42);
+  k.stats.forEach((t,j)=>{const sw=mw/sc-(sc>1?2:0),z=fitSize(t,sw,sp,Math.min(7,sp));p.push(text(x+3.5+(j%sc)*mw/sc,g+Math.floor(j/sc)*sh,clip(t,z,sw),z))});
+  if(hp)p.push(text(x+3.5,y+2*ph-8.5,'HP / notes',7,{c:'#444444'}),line(x+3.5,y+2*ph-3.5,x+cw-3.5,y+2*ph-3.5,.2,'#777777'))});
+ return{W,H,pages,notes,lost,cards:c,ph,cw,gx,gy,stats:`${c.length} tent${c.length>1?'s':''}, each ${cw} x ${+ph.toFixed(1)} mm once folded (${(cw/25.4).toFixed(1)} x ${(ph/25.4).toFixed(1)} in)`,file:'initiative-tents',title:'Initiative tents'}}
+/*CORE-END*/
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let job=null,cur=0;
+function showSheet(){cur=Math.max(0,Math.min(cur,job.pages.length-1));$('#sheet').innerHTML=toSVG(job.pages[cur],job.W,job.H,`Preview of sheet ${cur+1}`);
+ $('#pageno').textContent=`Sheet ${cur+1} of ${job.pages.length}`;$('#prev').disabled=!cur;$('#next').disabled=cur>=job.pages.length-1;$('#pager').hidden=job.pages.length<2}
+function run(){const r=build(read());const bad=!!r.error;$('#dl').disabled=bad;$('#sheet').style.opacity=bad?.3:1;
+ $('#msg').textContent=bad?r.error:[...(r.notes||[]),r.lost&&r.lost.size?`The PDF font has no ${[...r.lost].slice(0,6).join(' ')}, so it prints as "?".`:''].filter(Boolean).join(' ');
+ $('#msg').hidden=!$('#msg').textContent;if(bad){$('#stats').textContent='';return}job=r;$('#stats').textContent=r.stats;showSheet();if(typeof after==='function')after(r)}
+function boot(){const us=/^en-(US|CA)$|^es-(US|MX)$/.test(navigator.language||'');$('#paper').value=us?'letter':'a4';
+ $('#f').addEventListener('input',run);$('#f').addEventListener('submit',e=>e.preventDefault());
+ $('#prev').onclick=()=>{cur--;showSheet()};$('#next').onclick=()=>{cur++;showSheet()};
+ $('#dl').onclick=()=>{try{toPDF(window.jspdf.jsPDF,job).save(job.file+'.pdf')}catch(e){$('#msg').hidden=false;$('#msg').textContent='The PDF could not be made: '+e.message}};run()}
+function nextMonday(){const d=new Date();d.setDate(d.getDate()+(8-d.getDay())%7);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+const read=()=>({paper:$('#paper').value,list:$('#list').value,size:$('#size').value,height:$('#height').value,hp:$('#hp').checked});
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music Practice Chart Generator with Tempo Goals (PDF)</title>
+<meta name="description" content="Build a printable music practice chart from your own pieces: minutes, days and a metronome target for every session. Free PDF in A4 or US Letter.">
+<link rel="canonical" href="https://gabemanfroi.github.io/music-practice-chart/">
+<meta property="og:title" content="Music Practice Chart Generator with Tempo Goals (PDF)">
+<meta property="og:description" content="Build a printable music practice chart from your own pieces: minutes, days and a metronome target for every session. Free PDF in A4 or US Letter.">
+<meta property="og:url" content="https://gabemanfroi.github.io/music-practice-chart/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20fill%3D'%23fff'%2F%3E%3Cpath%20d%3D'M2%202h8v28H2zM12%202h8v28h-8zM22%202h8v28h-8z'%20fill%3D'%23fff'%20stroke%3D'%23111'%2F%3E%3Cpath%20d%3D'M8%202h6v17H8zM18%202h6v17h-6z'%20fill%3D'%23111'%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}body{margin:0;overflow-wrap:break-word}
+input,select,textarea,button{font:inherit;color:inherit;max-width:100%}input,select,textarea{width:100%;font-size:16px;min-width:0}textarea{resize:vertical;display:block}
+label,.lab{display:block}fieldset{border:0;padding:0;margin:0;min-width:0}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+#sheet svg{display:block;width:auto;height:auto;max-width:100%;margin:0 auto}#pager{display:flex;gap:10px;align-items:center;justify-content:center}
+#pager button{min-width:44px;min-height:40px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+body{background:#fff;color:#111;font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.wrap,footer{max-width:1180px;margin:0 auto;padding:0 16px}.keys{height:34px;background:repeating-linear-gradient(90deg,#111 0 1px,transparent 1px 28px);border-bottom:1px solid #111;position:relative;overflow:hidden}
+.keys:after{content:"";position:absolute;inset:0 0 12px 0;background:linear-gradient(90deg,transparent 19px,#111 19px 37px,transparent 37px 47px,#111 47px 65px,transparent 65px 103px,#111 103px 121px,transparent 121px 131px,#111 131px 149px,transparent 149px 159px,#111 159px 177px,transparent 177px) 0 0/196px 100%}
+h1{font:400 clamp(30px,5.4vw,58px)/1 Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;margin:18px 0 8px;text-wrap:balance}header p{margin:0 0 14px;max-width:58ch}
+.tool{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}#sheet svg{max-height:44vh;outline:1px solid #111}
+.it{border-top:1px solid #111;padding:12px 0}.it input{border:0;border-bottom:1px solid #111;padding:7px 2px;border-radius:0;background:#fff}.top{display:grid;grid-template-columns:1fr 44px;gap:8px;align-items:end}.it .x{border:0;background:none;height:44px;font-size:22px}
+.it label,.set label,.bar label{font-size:14px}.n3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid #111}.days label{position:relative;text-align:center;border-left:1px solid #111;font-size:13.5px}.days label:first-of-type{border-left:0}.days input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.days span{display:block;padding:10px 0}.days input:checked+span{background:#111;color:#fff}.days input:focus-visible+span{outline:3px solid #c2185b;outline-offset:1px}
+#add{width:100%;min-height:44px;background:#fff;border:1px dashed #111}.set{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.set input,.bar select{border:1px solid #111;border-radius:0;padding:8px 10px;min-height:44px;background:#fff}.wide{grid-column:1/-1}
+.bar{position:sticky;bottom:0;background:#fff;border-top:3px double #111;padding:10px 0;display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:end}#dl{background:#b0124f;color:#fff;border:0;min-height:46px;font-weight:700}#pager{margin-top:10px}#pager button{background:#fff;border:1px solid #111}
+#stats{font-weight:700;margin:10px 0}#msg{color:#a5103f;margin:6px 0}:focus-visible{outline:3px solid #c2185b;outline-offset:2px}
+article{max-width:66ch;padding:40px 0 8px}h2{font:400 29px/1.15 Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;margin:28px 0 6px}h3{font-size:16.5px;margin:16px 0 2px}article p{margin:0 0 10px}footer{border-top:1px solid #111;padding-top:14px;padding-bottom:30px;font-size:14.5px}footer a{color:#a5103f;margin-right:18px}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}.controls{order:-1}.stage{position:sticky;top:20px;align-self:start}#sheet svg{max-height:86vh}h1{margin-top:32px}}
+</style>
+</head>
+<body>
+<div class="keys" aria-hidden="true"></div><div class="wrap"><header><h1>Music practice chart</h1><p>Your pieces, your days, and a metronome number for every session.</p></header>
+<main><form id="f" class="tool"><div class="stage"><div id="sheet"></div><div id="pager"><button type="button" id="prev" aria-label="Previous sheet">←</button><span id="pageno"></span><button type="button" id="next" aria-label="Next sheet">→</button></div></div>
+<div class="controls"><div id="items"></div><button type="button" id="add">Add a piece or exercise</button>
+<div class="set"><label class="wide">Student <input id="who" maxlength="40" value="Nora" autocomplete="off"></label><label>Weeks <input id="weeks" inputmode="numeric" value="4"></label><label>First day <input id="start" type="date"></label></div><p id="stats" aria-live="polite"></p><p id="msg" role="status" hidden></p><div class="bar"><label>Paper <select id="paper" name="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select></label><button type="button" id="dl">Download PDF</button></div></div></form>
+<article><h2>How the tempo is planned</h2><p>The chart counts every session of a piece over all the weeks. The first session gets the starting tempo, the last gets the goal, and the rest climb in equal steps rounded to a whole beat. Planned minutes are the sum of the pieces set for that day.</p>
+<h2>Example: 60 to 92 in four weeks</h2><p>A piece practised three days a week for four weeks has 12 sessions, so 11 steps. The climb is 32 beats, or about 2.9 per session: 60, 63, 66, 69 and so on up to 92.</p>
+<h2>Questions</h2><h3>What if the piece is not clean at today's number?</h3><p>Stay there, or go back. The numbers are a straight line between two tempos you chose, and they don't know how the last session went. Print a new chart from the tempo you really reached.</p>
+<h3>Can I leave the tempo out?</h3><p>Yes. Leave both boxes empty and only the minutes are printed. Fill in one box to keep the same tempo throughout.</p>
+<h3>Can a teacher use it for several students?</h3><p>Yes. Change the name and the pieces, then download again. Each PDF has one sheet per week, with a line to sign.</p></article></main></div>
+<footer><p>Nothing you type leaves your device.</p><p><a href="/">More free tools</a> </p></footer>
+<script src="jspdf.umd.min.js"></script>
+<script>
+/*CORE-START*/
+// Pages are lists of drawing operations in millimetres. The preview and the PDF draw the same list.
+const PAPER={letter:[215.9,279.4],a4:[210,297]};
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const HB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+const MM=72/25.4;
+function textWidth(s,pt,bold){let t=0;for(const ch of String(s)){let c=ch.normalize('NFD').charCodeAt(0);const v=(bold?HB:HW)[c-32];t+=v===undefined?(c===0x2019||c===0x2018?278:c===0x2014?1000:600):v}return t*pt/1000/MM}
+// The PDF uses a built-in Western font: keep what it has, drop accents it lacks, report the rest.
+function clean(s,lost){let o='';for(const ch of String(s==null?'':s).replace(/[\t\r\n]+/g,' ')){const c=ch.charCodeAt(0);
+ if((c>31&&c<127)||(c>160&&c<256)||'–—‘’“”•€…'.includes(ch)){o+=ch;continue}
+ if(c===160){o+=' ';continue}
+ const m={'♯':'#','♭':'b','Ł':'L','ł':'l','İ':'I','ı':'i','Đ':'D','đ':'d','′':"'",'−':'-'}[ch];if(m){o+=m;continue}
+ const b=ch.normalize('NFD')[0];if(b!==ch&&b.charCodeAt(0)<127){o+=b;continue}
+ if(c<32||c===0xFE0F||c===0x200D||(c>126&&c<161))continue;
+ o+='?';if(lost)lost.add(ch)}return o.trim()}
+function wrap(s,pt,max,bold){const out=[];let line='';for(let w of String(s).split(/\s+/)){if(!w)continue;
+ const t=line?line+' '+w:w;if(textWidth(t,pt,bold)<=max){line=t;continue}
+ if(line)out.push(line);line='';
+ while(textWidth(w,pt,bold)>max&&w.length>1){let k=w.length-1;while(k>1&&textWidth(w.slice(0,k),pt,bold)>max)k--;out.push(w.slice(0,k));w=w.slice(k)}line=w}
+ if(line)out.push(line);return out.length?out:['']}
+function fitSize(s,max,pt,min,bold){const w=textWidth(s,1,bold);return Math.max(min,Math.min(pt,w?max/w:pt))}
+function clip(s,pt,max,bold){if(textWidth(s,pt,bold)<=max)return s;while(s.length>1&&textWidth(s+'…',pt,bold)>max)s=s.slice(0,-1);return s.trim()+'…'}
+function num(v,def,min,max,label,notes){const t=String(v==null?'':v).trim().replace(',','.');if(!t)return def;let n=Number(t);
+ if(!Number.isFinite(n)){if(notes)notes.push(`${label}: "${t.slice(0,20)}" is not a number, using ${def}.`);return def}
+ if(n<min||n>max){const k=n<min?min:max;if(notes)notes.push(`${label} goes from ${min} to ${max}, using ${k}.`);return k}return n}
+const line=(x1,y1,x2,y2,w=.2,c='#000',dash)=>({t:'line',x1,y1,x2,y2,w,c,dash});
+const rect=(x,y,w,h,o={})=>({t:'rect',x,y,w,h,...o});
+const text=(x,y,s,pt,o={})=>({t:'text',x,y,s:String(s),pt,...o});
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function parseDate(s){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return null;const d=new Date(Date.UTC(+m[1],m[2]-1,+m[3]));return d.getUTCDate()===+m[3]?d:null}
+const addDays=(d,n)=>new Date(d.getTime()+n*864e5);
+const dayMonth=d=>MONTHS[d.getUTCMonth()]+' '+d.getUTCDate();
+function toSVG(ops,W,H,label){const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${e(label)}" font-family="Helvetica,Arial,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>`+ops.map(o=>{
+ if(o.t==='line')return `<line x1="${o.x1}" y1="${o.y1}" x2="${o.x2}" y2="${o.y2}" stroke="${o.c}" stroke-width="${o.w}"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;
+ if(o.t==='rect')return `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.fill||'none'}"${o.stroke?` stroke="${o.stroke}" stroke-width="${o.sw||.2}"`:''}/>`;
+ return `<text x="${o.x}" y="${o.y}" font-size="${o.pt/MM}"${o.b?' font-weight="700"':''} fill="${o.c||'#000'}"${o.a?` text-anchor="${o.a==='c'?'middle':'end'}"`:''}${o.r?` transform="rotate(180 ${o.x} ${o.y})"`:''}>${e(o.s)}</text>`}).join('')+'</svg>'}
+function toPDF(JsPDF,job){const o=job.W>job.H?'landscape':'portrait',d=new JsPDF({unit:'mm',format:[job.W,job.H],orientation:o,compress:true});
+ d.setProperties({title:job.title||job.file});d.viewerPreferences({PrintScaling:'None'});
+ job.pages.forEach((ops,i)=>{if(i)d.addPage([job.W,job.H],o);for(const q of ops){
+ if(q.t==='line'){d.setDrawColor(q.c);d.setLineWidth(q.w);d.setLineDashPattern(q.dash?String(q.dash).split(' ').map(Number):[],0);d.line(q.x1,q.y1,q.x2,q.y2)}
+ else if(q.t==='rect'){if(q.fill)d.setFillColor(q.fill);if(q.stroke){d.setDrawColor(q.stroke);d.setLineWidth(q.sw||.2);d.setLineDashPattern([],0)}d.rect(q.x,q.y,q.w,q.h,q.fill&&q.stroke?'FD':q.fill?'F':'S')}
+ else{d.setFont('helvetica',q.b?'bold':'normal');d.setFontSize(q.pt);d.setTextColor(q.c||'#000000');const w=d.getTextWidth(q.s),k=q.a==='c'?w/2:q.a==='r'?w:0;d.text(q.s,q.r?q.x+k:q.x-k,q.y,q.r?{angle:180}:{})}}});return d}
+function tempoAt(a,b,k,n){if(a==null&&b==null)return null;if(a==null||b==null)return a==null?b:a;return n<2?b:Math.round(a+(b-a)*k/(n-1))}
+function build(o){const notes=[],lost=new Set(),[W,H]=PAPER[o.paper]||PAPER.a4;let it=(o.items||[]).map(r=>{const name=clean(r.name,lost).slice(0,70),bpm=(v,l)=>String(v||'').trim()?Math.round(num(v,60,20,400,l,notes)):null;return name?{name,min:Math.round(num(r.min,0,0,300,'Minutes',notes)),days:r.days||[],a:bpm(r.a,'Tempo'),b:bpm(r.b,'Tempo')}:null}).filter(Boolean);
+ if(!it.length)return{error:'Add at least one piece or exercise.'};if(!it.some(r=>r.days.some(Boolean)))return{error:'Pick at least one practice day.'};
+ if(it.length>12){it=it.slice(0,12);notes.push('Only the first 12 lines are used.')}
+ const weeks=Math.round(num(o.weeks,4,1,12,'Weeks',notes)),start=parseDate(o.start),fd=start?start.getUTCDay():1,ord=Array.from({length:7},(_,k)=>(fd+k)%7),who=clean(o.who,lost).slice(0,40),M=12,lab=Math.min(56,(W-2*M)*.3),cw=(W-2*M-lab)/7,pages=[];
+ const per=it.map(r=>ord.filter(d=>r.days[d]).length),day=ord.map(d=>it.reduce((a,r)=>a+(r.days[d]?r.min:0),0)),tempos=it.map((r,i)=>Array.from({length:per[i]*weeks},(_,k)=>tempoAt(r.a,r.b,k,per[i]*weeks)));
+ const rh=Math.max(12,Math.min(21,132/it.length)),seen=it.map(()=>0);
+ for(let w=0;w<weeks;w++){const p=[];pages.push(p);p.push(text(M,M+7,who?clip(who+(/s$/i.test(who)?'’':'’s')+' practice week',20,W-2*M-58,true):'Practice week',20,{b:1}),text(W-M,M+3.5,`Week ${w+1} of ${weeks}`,11,{a:'r',b:1}));
+  if(start)p.push(text(W-M,M+8,`${dayMonth(addDays(start,w*7))} – ${dayMonth(addDays(start,w*7+6))}`,10,{a:'r'}));
+  let y=M+14;p.push(rect(M,y,W-2*M,9,{fill:'#111111'}));ord.forEach((d,k)=>p.push(text(M+lab+cw*(k+.5),y+6,DAYS[d],11,{b:1,a:'c',c:'#ffffff'})));p.push(text(M+2.5,y+6,'Piece or exercise',10,{c:'#ffffff'}));y+=9;
+  it.forEach((r,i)=>{const z=r.name.length>40?8.5:10.5,mx=Math.max(1,Math.floor((rh-3)/(z*.42)));let L=wrap(r.name,z,lab-5,true);if(L.length>mx){L=L.slice(0,mx);L[mx-1]=clip(L[mx-1]+'…',z,lab-5,true)}
+   L.forEach((t,j)=>p.push(text(M+2.5,y+rh/2+(j-(L.length-1)/2)*z*.42+z*.12,t,z,{b:1})));
+   ord.forEach((d,k)=>{const x=M+lab+cw*k;if(!r.days[d]){p.push(rect(x,y,cw,rh,{fill:'#e6e6e6'}));return}const t=tempos[i][seen[i]++],s=[r.min?r.min+' min':'',t!=null?t+' bpm':''].filter(Boolean),bh=4.6+s.length*3.3,by=y+(rh-bh)/2;
+    p.push(rect(x+cw/2-2.1,by,4.2,4.2,{stroke:'#111111',sw:.35}));s.forEach((q,j)=>p.push(text(x+cw/2,by+7.4+j*3.3,q,8,{a:'c'})))});p.push(line(M,y+rh,W-M,y+rh,.2,'#777777'));y+=rh});
+  const ty=y;p.push(text(M+2.5,y+6,'Planned minutes',10));day.forEach((m,k)=>p.push(text(M+lab+cw*(k+.5),y+6,m||'–',11,{a:'c',b:1})));y+=9;p.push(line(M,y,W-M,y,.2,'#777777'),text(M+2.5,y+7,'Minutes I did',10));y+=11;
+  p.push(line(M,y,W-M,y,.4));for(let k=0;k<7;k++)p.push(line(M+lab+cw*k,M+23,M+lab+cw*k,y,.15,'#999999'));p.push(line(M,M+23,M,y,.15,'#999999'),line(W-M,M+23,W-M,y,.15,'#999999'));
+  y+=10;for(const q of ['Hardest bars this week','Ask my teacher','Signed']){if(y>H-M)break;p.push(text(M,y,q,10));p.push(line(M+46,y+.6,W-M,y+.6,.2,'#777777'));y+=10}}
+ const tot=day.reduce((a,b)=>a+b,0);return{W,H,pages,notes,lost,day,tot,tempos,per,stats:`${tot} minutes a week, longest day ${Math.max(...day)} minutes`,file:'practice-chart',title:'Practice chart'}}
+/*CORE-END*/
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let job=null,cur=0;
+function showSheet(){cur=Math.max(0,Math.min(cur,job.pages.length-1));$('#sheet').innerHTML=toSVG(job.pages[cur],job.W,job.H,`Preview of sheet ${cur+1}`);
+ $('#pageno').textContent=`Sheet ${cur+1} of ${job.pages.length}`;$('#prev').disabled=!cur;$('#next').disabled=cur>=job.pages.length-1;$('#pager').hidden=job.pages.length<2}
+function run(){const r=build(read());const bad=!!r.error;$('#dl').disabled=bad;$('#sheet').style.opacity=bad?.3:1;
+ $('#msg').textContent=bad?r.error:[...(r.notes||[]),r.lost&&r.lost.size?`The PDF font has no ${[...r.lost].slice(0,6).join(' ')}, so it prints as "?".`:''].filter(Boolean).join(' ');
+ $('#msg').hidden=!$('#msg').textContent;if(bad){$('#stats').textContent='';return}job=r;$('#stats').textContent=r.stats;showSheet();if(typeof after==='function')after(r)}
+function boot(){const us=/^en-(US|CA)$|^es-(US|MX)$/.test(navigator.language||'');$('#paper').value=us?'letter':'a4';
+ $('#f').addEventListener('input',run);$('#f').addEventListener('submit',e=>e.preventDefault());
+ $('#prev').onclick=()=>{cur--;showSheet()};$('#next').onclick=()=>{cur++;showSheet()};
+ $('#dl').onclick=()=>{try{toPDF(window.jspdf.jsPDF,job).save(job.file+'.pdf')}catch(e){$('#msg').hidden=false;$('#msg').textContent='The PDF could not be made: '+e.message}};run()}
+function nextMonday(){const d=new Date();d.setDate(d.getDate()+(8-d.getDay())%7);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+let items=[{name:'Scales: D major, two octaves',min:5,days:[0,1,1,1,1,1,0],a:'72',b:'96'},{name:'Minuet, bars 1 to 16',min:15,days:[0,1,0,1,0,1,0],a:'60',b:'92'},{name:'Sight reading',min:5,days:[0,0,1,0,1,0,0],a:'',b:''},{name:'Recital piece, from memory',min:10,days:[0,1,1,1,1,0,1],a:'80',b:''}];
+const ORD=[1,2,3,4,5,6,0];
+function draw(){$('#items').innerHTML=items.map((_,i)=>`<fieldset class="it" data-i="${i}"><div class="top"><label>Piece or exercise ${i+1}<input data-k="name" maxlength="70" autocomplete="off"></label><button type="button" class="x" aria-label="Remove line ${i+1}">×</button></div><div class="n3"><label>Minutes<input data-k="min" inputmode="numeric"></label><label>Start, bpm<input data-k="a" inputmode="numeric"></label><label>Goal, bpm<input data-k="b" inputmode="numeric"></label></div><div class="days">${ORD.map(d=>`<label><input type="checkbox" data-d="${d}"><span>${DAYS[d]}</span></label>`).join('')}</div></fieldset>`).join('');
+ $$('#items [data-k]').forEach(e=>e.value=items[e.closest('.it').dataset.i][e.dataset.k]);$$('#items [data-d]').forEach(e=>e.checked=!!items[e.closest('.it').dataset.i].days[e.dataset.d]);$('#add').disabled=items.length>=12}
+$('#items').addEventListener('input',e=>{const r=items[e.target.closest('.it').dataset.i];if(e.target.dataset.k)r[e.target.dataset.k]=e.target.value;else r.days[e.target.dataset.d]=e.target.checked?1:0});
+$('#items').addEventListener('click',e=>{if(e.target.classList.contains('x')){items.splice(e.target.closest('.it').dataset.i,1);draw();run();$('#add').focus()}});
+$('#add').onclick=()=>{items.push({name:'',min:10,days:[0,1,1,1,1,1,0],a:'',b:''});draw();run();$$('#items [data-k=name]').pop().focus()};draw();$('#start').value=nextMonday();
+const read=()=>({paper:$('#paper').value,items,who:$('#who').value,weeks:$('#weeks').value,start:$('#start').value});
+boot();
+</script>
+</body>
+</html>

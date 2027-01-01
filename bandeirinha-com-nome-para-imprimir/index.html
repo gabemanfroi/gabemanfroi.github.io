@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandeirinha com nome para imprimir em A4, grátis</title>
+<meta name="description" content="Digite o nome ou a frase e imprima a faixa de bandeirinhas em A4, com aba de dobra para o barbante. Mostra folhas e metros de fio. Sem cadastro.">
+<link rel="canonical" href="https://gabemanfroi.github.io/bandeirinha-com-nome-para-imprimir/">
+<meta name="theme-color" content="#8fd3f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 4h26L16 30z' fill='%23e63946'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#8fd3f4;color:#14233b;font:17px/1.5 "Trebuchet MS","Segoe UI",Roboto,sans-serif}
+main,footer{max-width:960px;margin:auto;padding:0 16px}
+h1{font-size:clamp(1.55rem,6vw,2.6rem);line-height:1.08;margin:18px 0 4px;font-weight:900;text-wrap:balance}
+.sub{margin:0 0 8px;max-width:54ch}
+#varal{display:block;width:100%;height:auto;margin:4px 0 10px}
+.painel{background:#fff;border-radius:18px;padding:16px;display:grid;gap:14px}
+@media(min-width:760px){.painel{grid-template-columns:1fr 1fr;gap:16px 28px}.largo{grid-column:1/-1}}
+label,legend{font-weight:700}
+input[type=text]{display:block;width:100%;font-family:inherit;font-size:1.35rem;font-weight:700;padding:10px 12px;border:2px solid #14233b;border-radius:10px;margin-top:4px;color:#14233b}
+select{display:block;width:100%;font:inherit;padding:11px;border:2px solid #14233b;border-radius:10px;background:#fff;color:#14233b;margin-top:4px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.cores{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.cores label{cursor:pointer;display:flex;border-radius:10px;border:3px solid #d7dee8;padding:3px;position:relative}
+.cores input{position:absolute;opacity:0}
+.cores i{width:20px;height:34px}.cores i:nth-of-type(1){border-radius:6px 0 0 6px}.cores i:last-of-type{border-radius:0 6px 6px 0}
+.cores label:has(:checked){border-color:#14233b}.cores label:has(:focus-visible){outline:3px solid #d00000}
+.ck{display:flex;gap:10px;align-items:center;font-weight:400;min-height:36px}.ck input{width:22px;height:22px;flex:none}
+.conta{font-size:1.1rem;margin:0}.conta b{font-size:1.3rem}
+button{font-family:inherit;font-size:1.1rem;font-weight:700;border:0;border-radius:12px;padding:14px 20px;background:#d00000;color:#fff;cursor:pointer;width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.dica{font-size:.9rem;margin:6px 0 0;color:#33455f}
+.folhas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:10px 0 0}
+.folha{background:#fff;box-shadow:0 1px 4px #14233b55;display:block;width:100%;height:auto}
+.texto{max-width:66ch;padding:10px 0 20px}
+h2{font-size:1.4rem;line-height:1.2;margin:28px 0 6px}h3{font-size:1.05rem;margin:14px 0 0}.texto p{margin:4px 0 8px}
+a{color:#14233b}
+footer{border-top:2px dashed #14233b;padding-top:14px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:8px 24px}
+@page{size:A4 portrait;margin:0}
+@media print{
+ body{background:#fff}
+ main>*:not(#sec-folhas),footer,#sec-folhas h2,#sec-folhas p{display:none!important}
+ main{max-width:none;padding:0;margin:0}
+ .folhas{display:block;margin:0}
+ .folha{width:210mm;height:296.5mm;box-shadow:none;break-after:page;break-inside:avoid}
+ .folha:last-child{break-after:auto}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Bandeirinha com nome para imprimir</h1>
+<p class="sub">Escreva o nome ou a frase. As folhas A4 saem prontas para recortar, dobrar e passar o barbante.</p>
+<svg id="varal" role="img" aria-label="Prévia da faixa pendurada"></svg>
+<div class="painel">
+  <label class="largo">O que vai na faixa<input type="text" id="txt" value="Parabéns Alice" maxlength="60" autocomplete="off"></label>
+  <label>Tamanho<select id="tam"><option value="1">Gigante, 1 por folha</option><option value="2" selected>Médio, 2 por folha</option><option value="4">Pequeno, 4 por folha</option></select></label>
+  <label>Formato<select id="forma"><option value="ponta">Ponta</option><option value="rabo">Duas pontas (São João)</option><option value="reta">Retângulo</option><option value="curva">Arredondada</option></select></label>
+  <fieldset><legend>Cores</legend><div class="cores" id="cores"></div></fieldset>
+  <div>
+    <label class="ck"><input type="checkbox" id="maius" checked>Tudo em maiúsculas</label>
+    <label class="ck"><input type="checkbox" id="contorno">Só contorno (gasta pouca tinta, dá para pintar)</label>
+    <label class="ck"><input type="checkbox" id="esp" checked>Estrela no lugar do espaço</label>
+  </div>
+  <p class="conta largo" id="conta" aria-live="polite"></p>
+  <div class="largo"><button id="imprimir">Imprimir ou salvar em PDF</button><p class="dica">Na janela de impressão, escolha A4, escala 100% e ligue “gráficos de plano de fundo” se as cores não aparecerem. Se abriu dentro de outro aplicativo e nada aconteceu, abra a página no navegador.</p></div>
+</div>
+<section id="sec-folhas"><h2>As suas folhas</h2><div class="folhas" id="folhas"></div></section>
+<div class="texto">
+<h2>Como a conta é feita</h2>
+<p>Cada letra é uma bandeirinha. Folhas = bandeirinhas ÷ quantas cabem por folha, arredondado para cima. Barbante = largura de todas as bandeirinhas + 2 cm entre elas + 50 cm de sobra em cada ponta para amarrar.</p>
+<h2>Exemplo resolvido</h2>
+<p>“Parabéns Alice” tem 13 letras e 1 estrela: 14 bandeirinhas. No tamanho médio são 7 folhas. Barbante: 14 × 13,8 cm + 13 × 2 cm + 100 cm = 319,2 cm, ou seja, 3,2 m.</p>
+<h2>Dúvidas</h2>
+<h3>Como prendo no barbante?</h3><p>Recorte pela borda, dobre a aba de cima na linha tracejada, passe o fio por dentro da dobra e feche com cola ou fita.</p>
+<h3>Que papel uso?</h3><p>Sulfite comum funciona e pesa pouco. Papel mais grosso fica mais firme, mas confira antes o que a sua impressora aceita.</p>
+<h3>Dá para usar papel colorido?</h3><p>Dá. Marque “só contorno” e imprima direto no papel da cor que quiser.</p>
+</div>
+</main>
+<footer><a href="/">Mais ferramentas grátis</a></footer>
+<script id="calc">
+var TAM={1:{w:190,h:270,aba:20},2:{w:138,h:190,aba:16},4:{w:94,h:138,aba:13}};
+function letras(txt,maius,estrela){
+  var s=String(txt==null?'':txt).replace(/\s+/g,' ').trim();
+  if(maius)s=s.toLocaleUpperCase('pt-BR');
+  var a=typeof Intl!=='undefined'&&Intl.Segmenter?Array.from(new Intl.Segmenter('pt-BR').segment(s),function(x){return x.segment;}):Array.from(s);
+  return a.slice(0,60).filter(function(c){return c!==' '||estrela;}).map(function(c){return c===' '?'★':c;});
+}
+function medidas(n,tam){
+  n=Math.max(0,Math.floor(Number(n)||0));var t=TAM[tam]||TAM[2];
+  return {n:n,folhas:Math.ceil(n/(TAM[tam]?Number(tam):2)),cm:n?(n*t.w+(n-1)*20+1000)/10:0};
+}
+function contorno(f,w,h){
+  if(f==='reta')return 'M0 0H'+w+'V'+h+'H0Z';
+  if(f==='rabo')return 'M0 0H'+w+'V'+h+'L'+w/2+' '+(h*0.8)+'L0 '+h+'Z';
+  if(f==='curva')return 'M0 0H'+w+'V'+(h-w/2)+'A'+w/2+' '+w/2+' 0 0 1 0 '+(h-w/2)+'Z';
+  return 'M0 0H'+w+'V'+(h*0.7)+'L'+w/2+' '+h+'L0 '+(h*0.7)+'Z';
+}
+function caixaLetra(f,w,h,aba){
+  var fim={reta:h*0.93,rabo:h*0.77,curva:h*0.86,ponta:h*0.76}[f]||h*0.76;
+  return {x:w*0.12,y:aba+h*0.045,w:w*0.76,h:fim-aba-h*0.045};
+}
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},NS='http://www.w3.org/2000/svg';
+var PAL=[['#e63946','#ffb703','#1d8a5f','#1d4ed8'],['#f78fb3','#ffe0ec','#c2377a','#fff3b0'],['#0b4f9c','#9bd4f5','#ffffff','#ffd23f'],['#2b7a3d','#f4a300','#6b3f1d','#f7e7b5'],['#151515','#d4a72c','#ffffff','#8c6d14']],pal=0;
+var F='"Arial Black","Arial Rounded MT Bold",Roboto,Arial,sans-serif',ctx=document.createElement('canvas').getContext('2d');
+function s(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e;}
+function escuro(h){var n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))<140;}
+PAL.forEach(function(p,i){var l=document.createElement('label'),r=document.createElement('input');r.type='radio';r.name='pal';r.checked=!i;r.setAttribute('aria-label',['Colorida','Rosa','Azul','Floresta','Preto e dourado'][i]);r.onchange=function(){pal=i;tudo();};l.append(r);
+  p.forEach(function(c){var x=document.createElement('i');x.style.background=c;l.append(x);});$('cores').append(l);});
+function band(pai,c,i,t,forma,cont,tr,dobra){
+  var g=s('g',{transform:tr},pai),cor=PAL[pal][i%4],tinta=cont?'#fff':(escuro(cor)?'#fff':'#14233b');
+  s('path',{d:contorno(forma,t.w,t.h),fill:cont?'#fff':cor,stroke:cont?'#333':'#14233b','stroke-width':dobra?0.5:1.2},g);
+  if(dobra)s('line',{x1:0,x2:t.w,y1:t.aba,y2:t.aba,stroke:cont?'#333':tinta,'stroke-width':0.5,'stroke-dasharray':'3 2.5'},g);
+  ctx.font='900 200px '+F;var m=ctx.measureText(c),mw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,mh=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+  if(!mw||!mh)return;
+  var b=caixaLetra(forma,t.w,t.h,t.aba),e=Math.min(b.w/mw,b.h/mh);
+  if(/^[.,\-–'’!:;]$/.test(c)){ctx.font='900 200px '+F;e=Math.min(e,b.h/200);}
+  var x=b.x+(b.w-mw*e)/2+m.actualBoundingBoxLeft*e,y=b.y+(b.h-mh*e)/2+m.actualBoundingBoxAscent*e;
+  var tx=s('text',{'font-family':F,'font-weight':900,'font-size':200,fill:tinta,transform:'translate('+x+' '+y+') scale('+e+')'},g);
+  if(cont){tx.setAttribute('stroke','#333');tx.setAttribute('stroke-width',0.9/e);}
+  tx.textContent=c;
+}
+function tudo(){
+  var tam=+$('tam').value,t=TAM[tam],forma=$('forma').value,cont=$('contorno').checked,L=letras($('txt').value,$('maius').checked,$('esp').checked),m=medidas(L.length,tam);
+  $('conta').innerHTML='';
+  if(!L.length)$('conta').textContent='Escreva um nome para ver as folhas.';
+  else{var b=document.createElement('b');b.textContent=m.folhas+(m.folhas>1?' folhas A4':' folha A4');$('conta').append(b,', '+m.n+(m.n>1?' bandeirinhas':' bandeirinha')+' de '+(t.w/10).toLocaleString('pt-BR')+' × '+(t.h/10).toLocaleString('pt-BR')+' cm e '+(m.cm/100).toLocaleString('pt-BR',{maximumFractionDigits:1})+'\u00a0m de barbante.');}
+  $('imprimir').disabled=!L.length;
+  var fs=$('folhas');fs.textContent='';
+  var pos={1:['translate(10 13.5)'],2:['translate(200 7) rotate(90)','translate(200 152) rotate(90)'],4:['translate(8 8)','translate(108 8)','translate(8 151)','translate(108 151)']}[tam];
+  for(var p=0;p<m.folhas;p++){var v=s('svg',{viewBox:'0 0 210 297',class:'folha',role:'img','aria-label':'Folha '+(p+1)},fs);
+    pos.forEach(function(tr,k){var i=p*tam+k;if(i<L.length)band(v,L[i],i,t,forma,cont,tr,true);});}
+  var va=$('varal');va.textContent='';
+  var est=innerWidth<600,por=Math.max(1,Math.min(est?7:14,L.length||1)),linhas=[];
+  for(var i=0;i<L.length;i+=por)linhas.push([i,Math.min(L.length,i+por)]);
+  if(!linhas.length)linhas=[[0,0]];
+  var passo=t.w+20,W=por*passo+60,lin=t.h+W*0.05+30;va.setAttribute('viewBox','0 0 '+W+' '+lin*linhas.length);
+  linhas.forEach(function(r,j){var y0=j*lin+8,d=W*0.05,y=function(x){var u=x/W;return y0+4*d*u*(1-u);},ini=(W-(r[1]-r[0])*passo+20)/2;
+    for(var i=r[0];i<r[1];i++){var x=ini+(i-r[0])*passo,a=Math.atan2(y(x+t.w)-y(x),t.w)*180/Math.PI;band(va,L[i],i,{w:t.w,h:t.h-t.aba,aba:0},forma,cont,'translate('+x+' '+y(x)+') rotate('+a+')',false);}
+    s('path',{d:'M0 '+y0+'Q'+W/2+' '+(y0+2*d)+' '+W+' '+y0,fill:'none',stroke:'#14233b','stroke-width':W/260},va);});
+}
+['txt','tam','forma','maius','contorno','esp'].forEach(function(i){$(i).addEventListener('input',tudo);});
+var ult=innerWidth;addEventListener('resize',function(){if(innerWidth!==ult){ult=innerWidth;tudo();}});
+$('imprimir').onclick=function(){print();};tudo();
+})();
+</script>
+</body></html>

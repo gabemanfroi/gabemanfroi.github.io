@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blank Guitar Tab Paper in Any Tuning, with Chord Boxes</title>
+<meta name="description" content="Make blank guitar tab paper with your tuning printed on every staff, chord boxes above and lyric lines below. 3 to 12 strings, A4 or Letter PDF, free.">
+<link rel="canonical" href="https://gabemanfroi.github.io/blank-guitar-tab-paper/">
+<meta property="og:title" content="Blank Guitar Tab Paper in Any Tuning, with Chord Boxes">
+<meta property="og:description" content="Make blank guitar tab paper with your tuning printed on every staff, chord boxes above and lyric lines below. 3 to 12 strings, A4 or Letter PDF, free.">
+<meta property="og:url" content="https://gabemanfroi.github.io/blank-guitar-tab-paper/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20fill%3D'%231c1a1a'%2F%3E%3Cpath%20d%3D'M3%208h26M3%2013h26M3%2018h26M3%2023h26'%20stroke%3D'%23f2a33a'%20stroke-width%3D'2'%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}body{margin:0;overflow-wrap:break-word}
+input,select,textarea,button{font:inherit;color:inherit;max-width:100%}input,select,textarea{width:100%;font-size:16px;min-width:0}textarea{resize:vertical;display:block}
+label,.lab{display:block}fieldset{border:0;padding:0;margin:0;min-width:0}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+#sheet svg{display:block;width:auto;height:auto;max-width:100%;margin:0 auto}#pager{display:flex;gap:10px;align-items:center;justify-content:center}
+#pager button{min-width:44px;min-height:40px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+body{background:#1d1b1b;color:#eee9e3;font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+header,main,footer{max-width:1120px;margin:0 auto;padding:0 16px}header{padding-top:18px}
+h1{font-size:clamp(25px,4.4vw,42px);line-height:1.08;margin:0 0 6px;letter-spacing:-.02em;text-wrap:balance}header p{margin:0 0 14px;color:#c9c1b8;max-width:60ch}
+.tool{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}#sheet svg{max-height:44vh;border-radius:2px}
+.neck{background:#3a2419;border-radius:4px;margin:14px 0;position:relative;padding:8px 0;border-left:10px solid #efe6d2}
+.str{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:0;height:46px}.str input{height:40px;text-align:center;font-weight:700;background:#efe6d2;color:#1d1b1b;border:0;border-radius:0 20px 20px 0;padding:0}
+.str i{display:block;background:#d9b47a}
+.pegs{display:flex;gap:8px;padding:0 12px 4px}.pegs button{background:none;border:1px solid #a98a72;border-radius:20px;padding:8px 14px;min-height:40px}
+.controls select,.grid input,.ttl input{background:#2b2828;border:1px solid #6c6561;border-radius:4px;padding:9px 10px}label{color:#d8d0c7;font-size:14.5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.bar{position:sticky;bottom:0;background:#1d1b1b;border-top:2px solid #f2a33a;padding:10px 0;display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:end}
+#dl{background:#f2a33a;color:#1d1b1b;border:0;border-radius:4px;min-height:46px;font-weight:700}#pager button{background:#2b2828;border:1px solid #6c6561}
+#stats{color:#f2c27d;margin:12px 0}#msg{color:#ffb4a6;margin:8px 0}:focus-visible{outline:3px solid #f2c27d;outline-offset:2px}
+article{max-width:68ch;padding:44px 0 10px}h2{font-size:22px;margin:30px 0 6px;line-height:1.2}h3{font-size:16.5px;margin:18px 0 2px;color:#f2c27d}article p{margin:0 0 10px}
+footer{padding-top:18px;padding-bottom:28px;color:#c9c1b8;font-size:14.5px}footer a{color:#f2c27d;margin-right:18px}
+@media(min-width:860px){.tool{grid-template-columns:400px minmax(0,1fr);gap:40px}.controls{order:-1}.stage{position:sticky;top:20px;align-self:start}#sheet svg{max-height:84vh}header{padding-top:36px}}
+</style>
+</head>
+<body>
+<header><h1>Blank guitar tab paper in your tuning</h1><p>Your string names on every staff, empty chord boxes on top, room for lyrics below.</p></header>
+<main><form id="f" class="tool"><div class="stage"><div id="sheet"></div><div id="pager"><button type="button" id="prev" aria-label="Previous sheet">←</button><span id="pageno"></span><button type="button" id="next" aria-label="Next sheet">→</button></div></div>
+<div class="controls"><label>Instrument and tuning <select id="preset"></select></label>
+<div class="neck" role="group" aria-label="Tuning, highest string on top"><div id="strings"></div><div class="pegs"><button type="button" id="less">Remove string</button><button type="button" id="more">Add string</button></div></div>
+<label class="ttl">Title on the sheet (optional) <input id="title" maxlength="60" autocomplete="off"></label>
+<div class="grid"><label>Chord boxes per staff <select id="boxes"><option>0<option>2<option>3<option selected>4<option>5<option>6<option>8</select></label><label>Bars per staff <select id="bars"><option value="0">No bar lines<option>2<option>3<option selected>4<option>6<option>8</select></label>
+<label>Lyric lines <select id="lyrics"><option>0<option selected>1<option>2<option>3</select></label><label>Line spacing, mm <input id="gap" inputmode="decimal" value="3"></label></div><p id="stats" aria-live="polite"></p><p id="msg" role="status" hidden></p><div class="bar"><label>Paper <select id="paper" name="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select></label><button type="button" id="dl">Download PDF</button></div></div></form>
+<article><h2>How the page is filled</h2><p>A staff is as tall as its gaps: number of strings minus one, times the line spacing. Chord boxes add 21.8 mm above it and each lyric line adds 7.5 mm below. The sheet takes as many complete staves as fit, and no staff is cut at the bottom.</p>
+<h2>Example: DADGAD on A4</h2><p>Six strings at 3 mm make a 15 mm staff. With four chord boxes and one lyric line, each system is 44.3 mm tall, so an A4 sheet holds five. Turn the chord boxes off and the same sheet holds eight.</p>
+<h2>Questions</h2><h3>Which string goes on top?</h3><p>The highest-sounding one, as in normal tab. The chord boxes run the other way, with the lowest string on the left.</p>
+<h3>Can I use it for bass, ukulele or banjo?</h3><p>Yes. Pick one from the list, or add and remove strings. Chord boxes get the same number of strings as the staff.</p>
+<h3>Why are my printed lines closer together than I asked?</h3><p>The print window probably has "Fit to page" on. Choose 100% or "Actual size" and the spacing will match.</p></article></main>
+<footer><p>Nothing you type leaves your device.</p><p><a href="/">More free tools</a> </p></footer>
+<script src="jspdf.umd.min.js"></script>
+<script>
+/*CORE-START*/
+// Pages are lists of drawing operations in millimetres. The preview and the PDF draw the same list.
+const PAPER={letter:[215.9,279.4],a4:[210,297]};
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const HB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+const MM=72/25.4;
+function textWidth(s,pt,bold){let t=0;for(const ch of String(s)){let c=ch.normalize('NFD').charCodeAt(0);const v=(bold?HB:HW)[c-32];t+=v===undefined?(c===0x2019||c===0x2018?278:c===0x2014?1000:600):v}return t*pt/1000/MM}
+// The PDF uses a built-in Western font: keep what it has, drop accents it lacks, report the rest.
+function clean(s,lost){let o='';for(const ch of String(s==null?'':s).replace(/[\t\r\n]+/g,' ')){const c=ch.charCodeAt(0);
+ if((c>31&&c<127)||(c>160&&c<256)||'–—‘’“”•€…'.includes(ch)){o+=ch;continue}
+ if(c===160){o+=' ';continue}
+ const m={'♯':'#','♭':'b','Ł':'L','ł':'l','İ':'I','ı':'i','Đ':'D','đ':'d','′':"'",'−':'-'}[ch];if(m){o+=m;continue}
+ const b=ch.normalize('NFD')[0];if(b!==ch&&b.charCodeAt(0)<127){o+=b;continue}
+ if(c<32||c===0xFE0F||c===0x200D||(c>126&&c<161))continue;
+ o+='?';if(lost)lost.add(ch)}return o.trim()}
+function wrap(s,pt,max,bold){const out=[];let line='';for(let w of String(s).split(/\s+/)){if(!w)continue;
+ const t=line?line+' '+w:w;if(textWidth(t,pt,bold)<=max){line=t;continue}
+ if(line)out.push(line);line='';
+ while(textWidth(w,pt,bold)>max&&w.length>1){let k=w.length-1;while(k>1&&textWidth(w.slice(0,k),pt,bold)>max)k--;out.push(w.slice(0,k));w=w.slice(k)}line=w}
+ if(line)out.push(line);return out.length?out:['']}
+function fitSize(s,max,pt,min,bold){const w=textWidth(s,1,bold);return Math.max(min,Math.min(pt,w?max/w:pt))}
+function clip(s,pt,max,bold){if(textWidth(s,pt,bold)<=max)return s;while(s.length>1&&textWidth(s+'…',pt,bold)>max)s=s.slice(0,-1);return s.trim()+'…'}
+function num(v,def,min,max,label,notes){const t=String(v==null?'':v).trim().replace(',','.');if(!t)return def;let n=Number(t);
+ if(!Number.isFinite(n)){if(notes)notes.push(`${label}: "${t.slice(0,20)}" is not a number, using ${def}.`);return def}
+ if(n<min||n>max){const k=n<min?min:max;if(notes)notes.push(`${label} goes from ${min} to ${max}, using ${k}.`);return k}return n}
+const line=(x1,y1,x2,y2,w=.2,c='#000',dash)=>({t:'line',x1,y1,x2,y2,w,c,dash});
+const rect=(x,y,w,h,o={})=>({t:'rect',x,y,w,h,...o});
+const text=(x,y,s,pt,o={})=>({t:'text',x,y,s:String(s),pt,...o});
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function parseDate(s){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return null;const d=new Date(Date.UTC(+m[1],m[2]-1,+m[3]));return d.getUTCDate()===+m[3]?d:null}
+const addDays=(d,n)=>new Date(d.getTime()+n*864e5);
+const dayMonth=d=>MONTHS[d.getUTCMonth()]+' '+d.getUTCDate();
+function toSVG(ops,W,H,label){const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${e(label)}" font-family="Helvetica,Arial,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>`+ops.map(o=>{
+ if(o.t==='line')return `<line x1="${o.x1}" y1="${o.y1}" x2="${o.x2}" y2="${o.y2}" stroke="${o.c}" stroke-width="${o.w}"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;
+ if(o.t==='rect')return `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.fill||'none'}"${o.stroke?` stroke="${o.stroke}" stroke-width="${o.sw||.2}"`:''}/>`;
+ return `<text x="${o.x}" y="${o.y}" font-size="${o.pt/MM}"${o.b?' font-weight="700"':''} fill="${o.c||'#000'}"${o.a?` text-anchor="${o.a==='c'?'middle':'end'}"`:''}${o.r?` transform="rotate(180 ${o.x} ${o.y})"`:''}>${e(o.s)}</text>`}).join('')+'</svg>'}
+function toPDF(JsPDF,job){const o=job.W>job.H?'landscape':'portrait',d=new JsPDF({unit:'mm',format:[job.W,job.H],orientation:o,compress:true});
+ d.setProperties({title:job.title||job.file});d.viewerPreferences({PrintScaling:'None'});
+ job.pages.forEach((ops,i)=>{if(i)d.addPage([job.W,job.H],o);for(const q of ops){
+ if(q.t==='line'){d.setDrawColor(q.c);d.setLineWidth(q.w);d.setLineDashPattern(q.dash?String(q.dash).split(' ').map(Number):[],0);d.line(q.x1,q.y1,q.x2,q.y2)}
+ else if(q.t==='rect'){if(q.fill)d.setFillColor(q.fill);if(q.stroke){d.setDrawColor(q.stroke);d.setLineWidth(q.sw||.2);d.setLineDashPattern([],0)}d.rect(q.x,q.y,q.w,q.h,q.fill&&q.stroke?'FD':q.fill?'F':'S')}
+ else{d.setFont('helvetica',q.b?'bold':'normal');d.setFontSize(q.pt);d.setTextColor(q.c||'#000000');const w=d.getTextWidth(q.s),k=q.a==='c'?w/2:q.a==='r'?w:0;d.text(q.s,q.r?q.x+k:q.x-k,q.y,q.r?{angle:180}:{})}}});return d}
+const TUNINGS={'Guitar, standard':'E A D G B E','Guitar, drop D':'D A D G B E','Guitar, DADGAD':'D A D G A D','Guitar, open G':'D G D G B D','Guitar, open D':'D A D F# A D','Guitar, half step down':'Eb Ab Db Gb Bb Eb','Guitar, drop C':'C G C F A D','7-string guitar':'B E A D G B E','8-string guitar':'F# B E A D G B E','Bass, 4 strings':'E A D G','Bass, 5 strings':'B E A D G','Bass, 6 strings':'B E A D G C','Ukulele':'G C E A','Mandolin':'G D A E','Banjo, open G':'G D G B D'};
+function parseTuning(s){const t=String(s||'').trim().replace(/♯/g,'#').replace(/♭/g,'b');if(!t)return[];
+ const spaced=/[\s,\-]/.test(t);const parts=spaced?t.split(/[\s,\-]+/).filter(Boolean):t.match(/[A-G][#b]?\d?|[a-g]#?\d?|./g);
+ return parts.map(p=>/^[A-Ga-g][#b]?\d?$/.test(p)?p[0].toUpperCase()+(/[#b]/.test(p[1]||'')?p[1]:''):null)}
+function build(o){const notes=[],lost=new Set(),[W,H]=PAPER[o.paper]||PAPER.a4,tun=parseTuning(o.tuning);
+ if(!tun.length)return{error:'Type a tuning, lowest string first, for example D A D G A D.'};
+ if(tun.includes(null))return{error:'Use note names A to G, with # or b, separated by spaces.'};
+ if(tun.length<3||tun.length>12)return{error:'The sheet works with 3 to 12 strings.'};
+ const n=tun.length,gap=num(o.gap,3,2,6,'Line spacing',notes),bars=Math.round(num(o.bars,4,0,12,'Bars',notes)),boxes=Math.round(num(o.boxes,4,0,8,'Chord boxes',notes)),lyr=Math.round(num(o.lyrics,1,0,3,'Lyric lines',notes));
+ const M=12,p=[],x0=M+7,x1=W-M,title=clean(o.title,lost);let y=M+5;
+ if(title)p.push(text(M,y,clip(title,15,W-2*M-58,true),15,{b:1}));else p.push(text(M,y,'Title',8,{c:'#555555'}),line(M+9,y+.5,W-M-60,y+.5,.2,'#777777'));
+ p.push(text(W-M-54,y,'Capo',8,{c:'#555555'}),line(W-M-46,y+.5,W-M-30,y+.5,.2,'#777777'),text(W-M-27,y,'Tempo',8,{c:'#555555'}),line(W-M-17,y+.5,W-M,y+.5,.2,'#777777'));
+ y+=6;p.push(text(M,y,'Tuning (low to high): '+tun.join(' '),8,{c:'#555555'}));y+=7;
+ const fh=3.2,cb=boxes?5+fh*4+4:0,staff=(n-1)*gap,sys=cb+staff+lyr*7.5,sp=8,avail=H-M-y,rows=Math.max(1,Math.floor((avail+sp)/(sys+sp))),extra=rows>1?Math.min(4,(avail-rows*sys-(rows-1)*sp)/(rows-1)):0;
+ const staves=[];
+ for(let r=0;r<rows;r++){if(boxes){const slot=(x1-x0)/boxes,s=Math.min(2.6,(slot-6)/(n-1)),bw=s*(n-1);
+  for(let k=0;k<boxes;k++){const bx=x0+slot*k+(slot-bw)/2,by=y+5;p.push(line(bx,by-1.5,bx+bw,by-1.5,.15,'#999999','0.4 0.8'),line(bx,by,bx+bw,by,.7));
+   for(let f=1;f<=4;f++)p.push(line(bx,by+f*fh,bx+bw,by+f*fh,.18));for(let q=0;q<n;q++)p.push(line(bx+q*s,by,bx+q*s,by+4*fh,.18))}y+=cb}
+  staves.push(y);for(let q=0;q<n;q++){const yy=y+q*gap;p.push(line(x0,yy,x1,yy,.2));p.push(text(x0-1.6,yy+Math.min(8,gap*2.3)*.125,tun[n-1-q],Math.min(8,gap*2.3),{a:'r'}))}
+  p.push(line(x0,y,x0,y+staff,.35),line(x1,y,x1,y+staff,.35));for(let b=1;b<bars;b++){const bx=x0+(x1-x0)*b/bars;p.push(line(bx,y,bx,y+staff,.2))}
+  y+=staff;for(let l=0;l<lyr;l++){y+=7.5;p.push(line(x0,y,x1,y,.15,'#999999'))}y+=sp+extra}
+ return{W,H,pages:[p],notes,lost,rows,staves,strings:n,gap,stats:`${rows} staves of ${n} strings on one sheet, lines ${+gap.toFixed(2)} mm apart`,file:'tab-paper-'+tun.join('').replace(/#/g,'s'),title:title||'Blank tab paper'}}
+/*CORE-END*/
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let job=null,cur=0;
+function showSheet(){cur=Math.max(0,Math.min(cur,job.pages.length-1));$('#sheet').innerHTML=toSVG(job.pages[cur],job.W,job.H,`Preview of sheet ${cur+1}`);
+ $('#pageno').textContent=`Sheet ${cur+1} of ${job.pages.length}`;$('#prev').disabled=!cur;$('#next').disabled=cur>=job.pages.length-1;$('#pager').hidden=job.pages.length<2}
+function run(){const r=build(read());const bad=!!r.error;$('#dl').disabled=bad;$('#sheet').style.opacity=bad?.3:1;
+ $('#msg').textContent=bad?r.error:[...(r.notes||[]),r.lost&&r.lost.size?`The PDF font has no ${[...r.lost].slice(0,6).join(' ')}, so it prints as "?".`:''].filter(Boolean).join(' ');
+ $('#msg').hidden=!$('#msg').textContent;if(bad){$('#stats').textContent='';return}job=r;$('#stats').textContent=r.stats;showSheet();if(typeof after==='function')after(r)}
+function boot(){const us=/^en-(US|CA)$|^es-(US|MX)$/.test(navigator.language||'');$('#paper').value=us?'letter':'a4';
+ $('#f').addEventListener('input',run);$('#f').addEventListener('submit',e=>e.preventDefault());
+ $('#prev').onclick=()=>{cur--;showSheet()};$('#next').onclick=()=>{cur++;showSheet()};
+ $('#dl').onclick=()=>{try{toPDF(window.jspdf.jsPDF,job).save(job.file+'.pdf')}catch(e){$('#msg').hidden=false;$('#msg').textContent='The PDF could not be made: '+e.message}};run()}
+function nextMonday(){const d=new Date();d.setDate(d.getDate()+(8-d.getDay())%7);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+let tun=TUNINGS['Guitar, DADGAD'].split(' ');
+const read=()=>({paper:$('#paper').value,tuning:tun.map(t=>t||'?').join(' '),title:$('#title').value,boxes:$('#boxes').value,bars:$('#bars').value,lyrics:$('#lyrics').value,gap:$('#gap').value});
+function strings(){$('#strings').innerHTML=tun.map((_,i)=>tun.length-1-i).map((k,row)=>`<div class="str"><input data-k="${k}" maxlength="3" autocomplete="off" autocapitalize="characters" aria-label="String ${row+1} note"><i style="height:${(1+(row/Math.max(1,tun.length-1))*3.5).toFixed(1)}px"></i></div>`).join('');$$('#strings input').forEach(i=>i.value=tun[i.dataset.k]);$('#less').disabled=tun.length<=3;$('#more').disabled=tun.length>=12}
+$('#preset').innerHTML=Object.keys(TUNINGS).map(k=>`<option${k==='Guitar, DADGAD'?' selected':''}>${k}</option>`).join('')+'<option value="">Custom</option>';
+$('#preset').onchange=e=>{const t=TUNINGS[e.target.value];if(t){tun=t.split(' ');strings();run()}};
+$('#strings').addEventListener('input',e=>{tun[e.target.dataset.k]=e.target.value.trim();$('#preset').value=''});
+$('#less').onclick=()=>{tun.shift();$('#preset').value='';strings();run()};$('#more').onclick=()=>{tun.unshift('B');$('#preset').value='';strings();run()};strings();
+boot();
+</script>
+</body>
+</html>

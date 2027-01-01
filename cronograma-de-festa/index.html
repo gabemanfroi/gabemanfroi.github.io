@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cronograma de festa que se refaz quando atrasa</title>
+<meta name="description" content="Monte o roteiro da festa com horários. Atrasou 20 minutos? Informe e veja os novos horários, o que encurtar e se o fim ainda cabe. Grátis.">
+<link rel="canonical" href="https://gabemanfroi.github.io/cronograma-de-festa/">
+<meta name="theme-color" content="#17171a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2317171a'/%3E%3Cpath d='M16 6v10l7 5' fill='none' stroke='%23ffb52e' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#17171a;color:#f4f1e8;font:17px/1.5 "Helvetica Neue",Arial,Roboto,sans-serif}
+.m{max-width:860px;margin:auto;padding:0 16px}
+h1{font-size:clamp(1.5rem,6.2vw,2.5rem);line-height:1.1;margin:18px 0 6px;text-wrap:balance}
+.sub{margin:0 0 14px;color:#cfcabb;max-width:56ch}
+.atraso{background:#ffb52e;color:#17171a;border-radius:6px;padding:12px;display:grid;gap:10px;margin-bottom:12px}
+@media(min-width:640px){.atraso{grid-template-columns:1fr 1fr;align-items:end}.atraso #diag{grid-column:1/-1}}
+label{display:block;font-weight:700;font-size:.95rem}
+input,select{font:inherit;color:#17171a;background:#fff;border:2px solid #17171a;border-radius:4px;padding:9px;width:100%;min-height:44px;margin-top:3px}
+.passo{display:grid;grid-template-columns:52px 1fr 52px 62px;gap:6px}.passo input{text-align:center;margin:0;font-weight:700}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:4px;padding:10px 14px;min-height:44px;background:#17171a;color:#fff}
+.passo button{padding:0;margin:0}
+.fora button,.bts button{background:#37373d;color:#fff}.bts button.pri{background:#ffb52e;color:#17171a}
+:focus-visible{outline:3px solid #6bb8ff;outline-offset:2px}
+#diag{margin:0;font-weight:700}
+.quadro{list-style:none;margin:0;padding:0;border-top:1px solid #4a4a50}
+.quadro li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:9px 2px;border-bottom:1px solid #4a4a50}
+.hora{font:700 1.5rem/1 ui-monospace,Menlo,Consolas,"Roboto Mono",monospace;color:#ffb52e;background:#000;padding:8px 7px;border-radius:4px;background-image:linear-gradient(transparent 49%,#3a3a3f 49% 51%,transparent 51%)}
+.nome{overflow-wrap:anywhere;line-height:1.25}.nome small{display:block;color:#cfcabb;font-size:.85rem}
+.nome small.corte{color:#ffb52e}.nome small.tarde{color:#ff9d8a;font-weight:700}
+.era{font:1rem ui-monospace,Menlo,"Roboto Mono",monospace;color:#b5b0a2;text-decoration:line-through}
+.feito{opacity:.62}
+.bts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ed{border:1px solid #4a4a50;border-radius:6px;padding:10px;margin-bottom:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ed .n,.ed .fora{grid-column:1/-1}.ed label{font-size:.84rem;font-weight:400;color:#dcd7c9;display:flex;flex-direction:column;justify-content:flex-end}
+.fora{display:flex;gap:6px}.fora button{flex:1;font-size:.9rem;min-height:40px;padding:4px}
+.topoed{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.dica{font-size:.9rem;color:#cfcabb}
+.texto{max-width:66ch}h2{font-size:1.4rem;line-height:1.2;margin:26px 0 6px}h3{font-size:1.06rem;margin:14px 0 0}.texto p{margin:4px 0 8px}
+a{color:#ffb52e}footer{padding:12px 0 28px}footer .m{display:flex;flex-wrap:wrap;gap:8px 24px}
+[hidden]{display:none!important}
+@media print{body{background:#fff;color:#000}.atraso,.bts,.texto,footer,.sub,#editor,#ok,.quadro~*{display:none!important}.hora{background:none;color:#000}.nome small,.nome small.corte,.nome small.tarde{color:#333}.quadro li{break-inside:avoid}.feito{opacity:1}}
+</style>
+</head>
+<body>
+<main class="m">
+<h1>Cronograma de festa que se refaz quando atrasa</h1>
+<p class="sub">No dia, diga o que atrasou e quantos minutos. O quadro mostra os novos horários e o que encurtar para terminar na hora.</p>
+<div class="atraso">
+<label>O que vai começar atrasado<select id="de"></select></label>
+<div><label for="min">Atraso em minutos</label><div class="passo"><button id="menos" aria-label="Menos 5 minutos">−5</button><input id="min" inputmode="numeric" value="25"><button id="mais" aria-label="Mais 5 minutos">+5</button><button id="zero">Zerar</button></div></div>
+<p id="diag" role="status"></p>
+</div>
+<ol class="quadro" id="quadro"></ol>
+<div class="bts"><button class="pri" id="copiar">Copiar horários</button><button id="editar" aria-expanded="false">Editar o roteiro</button><button id="imp">Imprimir</button></div>
+<p class="dica" id="ok" role="status"></p>
+<section id="editor" hidden>
+<div class="topoed"><label>Modelo<select id="mod"><option value="">Escolher…</option><option value="infantil">Festa infantil</option><option value="casamento">Casamento</option><option value="quinze">15 anos</option><option value="churrasco">Churrasco</option></select></label><label>Começa às<input type="time" id="ini"></label></div>
+<p class="dica">Horários e durações dos modelos são exemplos. Combine os seus com o salão e os fornecedores. “Mínimo” é até quanto a parte pode encurtar. “Hora marcada” é o que não pode mudar, como a entrega do salão.</p>
+<div id="itens"></div><div class="bts"><button class="pri" id="novo">Adicionar parte</button></div>
+</section>
+<div class="texto">
+<h2>Como o atraso é distribuído</h2>
+<p>Da parte atrasada em diante, tudo anda junto. Antes de cada hora marcada, a página usa primeiro o tempo livre. Se não basta, encurta as partes que podem encurtar, em proporção à folga de cada uma e sem passar do mínimo. Se ainda assim não couber, avisa quantos minutos vão estourar.</p>
+<h2>Exemplo resolvido</h2>
+<p>Brincadeiras de 60 min (mínimo 40) e parabéns de 20 min (mínimo 15), com entrega do salão marcada para logo depois. A folga é de 20 + 5 = 25 min. Com 10 min de atraso, as brincadeiras perdem 8 e o parabéns perde 2, e a entrega continua na hora. Com 30 min, as duas vão ao mínimo e faltam 5 min.</p>
+<h2>Dúvidas</h2>
+<h3>A festa passa da meia-noite. Funciona?</h3><p>Funciona. Uma hora marcada menor que a hora de início é lida como madrugada do dia seguinte.</p>
+<h3>Atrasou de novo. Somo os dois atrasos?</h3><p>Escolha a parte que está para começar e informe quantos minutos ela está atrasada em relação ao horário original. O quadro recalcula dali em diante.</p>
+<h3>Se eu fechar a página, perco tudo?</h3><p>Não, o roteiro fica guardado neste navegador. Para passar a outra pessoa, use “Copiar horários”.</p>
+</div></main>
+<footer><div class="m"><a href="/">Mais ferramentas grátis</a></div></footer>
+<script id="calc">
+function mins(v,max){var n=Math.round(Number(String(v==null?'':v).trim().replace(',','.')));return isFinite(n)&&n>0?Math.min(n,max||1440):0;}
+function hm(s){var m=/^(\d{1,2}):(\d{2})/.exec(String(s||''));return m&&+m[1]<24&&+m[2]<60?+m[1]*60+ +m[2]:null;}
+function rel(m){m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
+function reparte(total,folgas){
+  var S=folgas.reduce(function(a,b){return a+b;},0),alvo=Math.min(total,S);if(!alvo)return folgas.map(function(){return 0;});
+  var ex=folgas.map(function(f){return f*alvo/S;}),o=ex.map(Math.floor),r=alvo-o.reduce(function(a,b){return a+b;},0);
+  ex.map(function(e,i){return [e-o[i],i];}).sort(function(a,b){return b[0]-a[0]||a[1]-b[1];}).slice(0,r).forEach(function(x){o[x[1]]++;});return o;
+}
+function normaliza(itens,ini){
+  var ult=ini;return itens.map(function(x){var d=mins(x.dur),mi=String(x.min==null?'':x.min).trim()===''?d:Math.min(mins(x.min),d),f=hm(x.fixo);
+    if(f!==null){if(f<ini)f+=1440;while(f<ult-720)f+=1440;ult=f;}return {nome:x.nome,dur:d,min:mi,fixo:f};});
+}
+function simples(l,ini){var t=ini;return l.map(function(x){if(x.fixo!==null)t=x.fixo;var s=t;t+=x.dur;return s;});}
+function plano(itens,inicio,de,atraso){
+  var ini=hm(inicio);if(ini===null)ini=0;var l=normaliza(itens,ini),base=simples(l,ini);atraso=mins(atraso,1440);de=Math.max(0,Math.min(Math.floor(de)||0,l.length-1));
+  var out=l.map(function(x,i){return {nome:x.nome,era:base[i],hora:base[i],dur:x.dur,corte:0,tarde:0,fixo:x.fixo!==null};}),conf=[];
+  for(var q=1;q<l.length;q++)if(l[q].fixo!==null&&base[q-1]+l[q-1].dur>l[q].fixo)conf.push({nome:l[q].nome,min:base[q-1]+l[q-1].dur-l[q].fixo});
+  if(!l.length||!atraso)return {itens:out,conflitos:conf,cortes:0,estouro:0,fim:l.length?base[l.length-1]+l[l.length-1].dur:ini,fimEra:l.length?base[l.length-1]+l[l.length-1].dur:ini};
+  var t=base[de]+atraso,i=de,cortes=0,est=0;out[de].tarde=l[de].fixo!==null?atraso:0;
+  while(i<l.length){var j=i+1;while(j<l.length&&l[j].fixo===null)j++;
+    var seg=l.slice(i,j),S=seg.reduce(function(a,x){return a+x.dur;},0),c=seg.map(function(){return 0;});
+    if(j<l.length){var over=t+S-l[j].fixo;if(over>0)c=reparte(over,seg.map(function(x){return x.dur-x.min;}));}
+    seg.forEach(function(x,k){var o=out[i+k];o.hora=t;o.corte=c[k];o.dur=x.dur-c[k];cortes+=c[k];t+=o.dur;});
+    if(j<l.length){out[j].tarde=Math.max(0,t-l[j].fixo);est=Math.max(est,out[j].tarde);t=Math.max(t,l[j].fixo);}
+    i=j;}
+  return {itens:out,conflitos:conf,cortes:cortes,estouro:est,fim:t,fimEra:base[l.length-1]+l[l.length-1].dur};
+}
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},CH='cronograma-festa-v1';
+function I(n,d,m,f){return {nome:n,dur:d,min:m,fixo:f||''};}
+var MOD={infantil:['15:00',[I('Convidados chegam',30,20),I('Brincadeiras e recreação',60,40),I('Lanche',40,30),I('Parabéns e bolo',30,20),I('Docinhos e lembrancinhas',30,20),I('Últimas fotos e despedida',20,10),I('Entrega do salão',0,0,'18:30')]],
+casamento:['16:00',[I('Convidados chegam',30,30),I('Cerimônia',45,45),I('Fotos da família',40,25),I('Coquetel',50,40),I('Entrada dos noivos',15,10),I('Jantar',80,65),I('Brinde e bolo',25,15),I('Dança dos noivos e pista',160,90),I('Saída do último ônibus',0,0,'23:30')]],
+quinze:['20:00',[I('Recepção',60,45),I('Entrada da aniversariante',15,10),I('Cerimônia das velas',30,20),I('Jantar',70,60),I('Valsa',20,15),I('Parabéns',20,15),I('Pista',145,90),I('Banda para de tocar',0,0,'02:00')]],
+churrasco:['11:00',[I('Acender o fogo e gelar a bebida',60,45),I('Convidados chegam',45,30),I('Entradas na grelha',45,30),I('Almoço',90,70),I('Parabéns e sobremesa',30,20),I('Música e conversa',90,40),I('Som desligado',0,0,'17:00')]]};
+function modelo(k){return {ini:MOD[k][0],it:JSON.parse(JSON.stringify(MOD[k][1])),de:1,at:0};}
+var D=null;try{D=JSON.parse(localStorage.getItem(CH));}catch(e){}
+if(!D||!Array.isArray(D.it)||!D.it.length){D=modelo('infantil');D.at=25;}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function salva(){try{localStorage.setItem(CH,JSON.stringify(D));}catch(e){}}
+function calc(){return plano(D.it,D.ini,D.de,D.at);}
+function ver(){
+  if(D.de>=D.it.length)D.de=Math.max(0,D.it.length-1);
+  var s=$('de');s.textContent='';D.it.forEach(function(x,i){s.add(new Option(x.nome||'Parte '+(i+1),i,false,i===D.de));});
+  var r=calc(),u=$('quadro'),at=mins(D.at);u.textContent='';
+  r.itens.forEach(function(x,i){var li=el('li',at&&i<D.de?'feito':'');li.append(el('time','hora',rel(x.hora)));var n=el('div','nome',x.nome||'Parte '+(i+1));
+    if(x.dur)n.append(el('small','',x.dur+' min'));if(x.corte)n.append(el('small','corte','encurtar '+x.corte+' min'));
+    if(x.fixo)n.append(el('small',x.tarde?'tarde':'',x.tarde?'hora marcada estoura '+x.tarde+' min':'hora marcada'));li.append(n);
+    li.append(el('span','era',x.hora!==x.era?rel(x.era):''));u.append(li);});
+  var c=r.conflitos[0],t='';
+  if(c)t='O roteiro já não cabe sem atraso: passa '+c.min+' min da hora marcada de “'+c.nome+'”. Ajuste as durações.';
+  else if(!at)t='Sem atraso. Termina às '+rel(r.fim)+'.';
+  else if(r.estouro)t='Não cabe: mesmo encurtando '+r.cortes+' min, estoura '+r.estouro+' min da hora marcada.';
+  else if(r.fim>r.fimEra)t='Termina '+(r.fim-r.fimEra)+' min depois, às '+rel(r.fim)+'.';
+  else t=r.cortes?'Dá para terminar às '+rel(r.fim)+', como combinado, encurtando '+r.cortes+' min.':'Dá para terminar às '+rel(r.fim)+'. O tempo livre cobre o atraso.';
+  $('diag').textContent=t;salva();
+}
+function editor(){var b=$('itens');b.textContent='';$('ini').value=D.ini;
+  D.it.forEach(function(x,i){var d=el('div','ed');
+    [['nome','Parte '+(i+1),'text','n'],['dur','Duração (min)','num'],['min','Mínimo (min)','num'],['fixo','Hora marcada','time']].forEach(function(c){var l=el('label',c[3]||'',c[1]),e=el('input');if(c[2]==='num')e.inputMode='numeric';else e.type=c[2];if(c[0]==='nome')e.maxLength=80;e.value=x[c[0]];e.oninput=function(){x[c[0]]=e.value;ver();};l.append(e);d.append(l);});
+    var f=el('div','fora');[['Subir',function(){if(i){D.it.splice(i-1,0,D.it.splice(i,1)[0]);}}],['Descer',function(){if(i<D.it.length-1)D.it.splice(i+1,0,D.it.splice(i,1)[0]);}],['Remover',function(){D.it.splice(i,1);}]].forEach(function(a){var q=el('button','',a[0]);q.setAttribute('aria-label',a[0]+' '+(x.nome||'parte '+(i+1)));q.onclick=function(){a[1]();editor();ver();};f.append(q);});d.append(f);b.append(d);});}
+$('de').onchange=function(){D.de=+this.value;ver();};
+$('min').oninput=function(){D.at=mins(this.value);ver();};
+function soma(n){D.at=Math.max(0,Math.min(1440,mins(D.at)+n));$('min').value=D.at;ver();}
+$('mais').onclick=function(){soma(5);};$('menos').onclick=function(){soma(-5);};$('zero').onclick=function(){D.at=0;$('min').value=0;ver();};
+$('editar').onclick=function(){var h=!$('editor').hidden;$('editor').hidden=h;this.setAttribute('aria-expanded',!h);this.textContent=h?'Editar o roteiro':'Fechar edição';if(!h)editor();};
+$('ini').oninput=function(){if(hm(this.value)!==null){D.ini=this.value;ver();}};
+$('mod').onchange=function(){var k=this.value;this.value='';if(!k||!confirm('Trocar o roteiro atual por este modelo?'))return;D=modelo(k);$('min').value=0;editor();ver();};
+$('novo').onclick=function(){D.it.push(I('Nova parte',30,20));editor();ver();};
+$('imp').onclick=function(){print();};
+$('copiar').onclick=function(){var r=calc(),at=mins(D.at),l=[at?'Horários atualizados:':'Horários da festa:'];r.itens.forEach(function(x,i){if(at&&i<D.de)return;l.push(rel(x.hora)+' '+x.nome+(x.corte?' (em '+x.dur+' min)':''));});var t=l.join('\n');
+  function fim(ok){$('ok').textContent=ok?'Horários copiados.':'Não deu para copiar neste navegador.';}function velho(){var a=el('textarea');a.value=t;document.body.append(a);a.select();var o=document.execCommand('copy');a.remove();fim(o);}
+  if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(t).then(function(){fim(true);},velho);else velho();};
+$('min').value=mins(D.at);ver();
+})();
+</script>
+</body></html>

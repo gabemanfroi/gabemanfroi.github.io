@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roll Table Maker: Paste a List, Get Dice Ranges and Odds</title>
+<meta name="description" content="Paste a list, pick a die and get a printable random table with the ranges worked out. Weights, d4 to d100, d66, 2d6 and 3d6. Free PDF, A4 or Letter.">
+<link rel="canonical" href="https://gabemanfroi.github.io/roll-table-maker/">
+<meta property="og:title" content="Roll Table Maker: Paste a List, Get Dice Ranges and Odds">
+<meta property="og:description" content="Paste a list, pick a die and get a printable random table with the ranges worked out. Weights, d4 to d100, d66, 2d6 and 3d6. Free PDF, A4 or Letter.">
+<meta property="og:url" content="https://gabemanfroi.github.io/roll-table-maker/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Cpath%20d%3D'M16%201l14%208v14l-14%208-14-8V9z'%20fill%3D'%234a2fbd'%2F%3E%3Cpath%20d%3D'M16%208l8%2014H8z'%20fill%3D'%23fff'%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}body{margin:0;overflow-wrap:break-word}
+input,select,textarea,button{font:inherit;color:inherit;max-width:100%}input,select,textarea{width:100%;font-size:16px;min-width:0}textarea{resize:vertical;display:block}
+label,.lab{display:block}fieldset{border:0;padding:0;margin:0;min-width:0}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+#sheet svg{display:block;width:auto;height:auto;max-width:100%;margin:0 auto}#pager{display:flex;gap:10px;align-items:center;justify-content:center}
+#pager button{min-width:44px;min-height:40px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+body{background:#e9e6f3;color:#1b1730;font:16px/1.5 Seravek,"Gill Sans Nova",Ubuntu,Calibri,"Source Sans Pro",system-ui,sans-serif}
+.wrap,footer{max-width:1200px;margin:0 auto;padding:0 16px}h1{font-size:clamp(29px,5vw,52px);line-height:1.02;margin:18px 0 6px;font-weight:800;letter-spacing:-.025em;text-wrap:balance}header p{margin:0 0 14px;max-width:58ch}
+.tool{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}#sheet svg{max-height:42vh}
+.dice{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0 14px}.dice label{position:relative}.dice input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.dice span{display:block;text-align:center;font-weight:700;padding:10px 0;background:#fff;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)}.dice input:checked+span{background:#4a2fbd;color:#fff}.dice input:focus-visible+span{background:#1b1730;color:#fff}
+.lab,.controls label{font-size:15px;font-weight:600}.hint{font-size:14.5px;margin:0 0 6px}.controls textarea,.controls input:not([type=checkbox]):not([type=radio]),.controls select{background:#fff;border:1px solid #6d6590;border-radius:3px;padding:9px 10px}.two{margin:12px 0}.chk{display:flex;gap:10px;align-items:center;min-height:44px}.chk input{width:22px;height:22px;accent-color:#4a2fbd}
+.bar{position:sticky;bottom:0;background:#e9e6f3;padding:10px 0;display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:end}#dl,#roll{border:0;min-height:46px;font-weight:700;border-radius:3px;padding:0 14px}#dl{background:#4a2fbd;color:#fff}#roll{background:#1b1730;color:#fff}
+#pager{margin-top:10px}#pager button{background:#fff;border:1px solid #6d6590}#stats{font-weight:700;margin:8px 0}#msg{color:#a11633;margin:6px 0}#res{grid-column:1/-1;background:#1b1730;color:#fff;padding:10px 14px;margin:0}:focus-visible{outline:3px solid #b0480e;outline-offset:2px}
+article{max-width:66ch;padding:40px 0 8px}h2{font-size:25px;line-height:1.2;margin:28px 0 6px}h3{font-size:17px;margin:16px 0 2px}article p{margin:0 0 10px}footer{padding-top:16px;padding-bottom:30px;font-size:15px}footer a{color:#3b239f;margin-right:18px}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:44px}.controls{order:-1}.stage{position:sticky;top:20px;align-self:start}#sheet svg{max-height:84vh}.dice{grid-template-columns:repeat(10,1fr)}h1{margin-top:34px}}
+</style>
+</head>
+<body>
+<div class="wrap"><header><h1>Roll table maker</h1><p>Paste your results, pick a die. The ranges and the real odds are worked out for you.</p></header>
+<main><form id="f" class="tool"><div class="stage"><div id="sheet"></div><div id="pager"><button type="button" id="prev" aria-label="Previous sheet">←</button><span id="pageno"></span><button type="button" id="next" aria-label="Next sheet">→</button></div></div>
+<div class="controls"><fieldset><legend class="lab">Die</legend><div class="dice" id="dice"></div></fieldset>
+<label for="list">Results, one per line</label><p class="hint">Add "x3" at the end to make a result three times as likely.</p><textarea id="list" rows="10">Nothing but wind and wet leaves x6
+Fresh tracks crossing the road x4
+A merchant with a broken axle x3
+Two wolves, more hungry than brave x3
+A toll gate that was not here yesterday x2
+An old shrine with warm candles x1
+The same merchant again, heading the other way x1</textarea>
+<div class="two"><label>Title <input id="title" maxlength="70" value="On the forest road"></label><label>Text size, pt <input id="pt" inputmode="decimal" value="12"></label><label>Columns <select id="cols"><option>1<option>2</select></label><label class="chk"><input type="checkbox" id="odds" checked> Print the odds</label></div><p id="stats" aria-live="polite"></p><p id="msg" role="status" hidden></p><div class="bar"><label>Paper <select id="paper" name="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select></label><button type="button" id="dl">Download PDF</button></div></div></form>
+<article><h2>How the ranges are worked out</h2><p>Each weight is divided by the total and multiplied by the sides of the die. Whole sides are handed out first, every result gets at least one, and the leftovers go to the results furthest below their share. Your order is kept.</p>
+<h2>Example: weights 5, 3 and 2 on a d6</h2><p>The exact shares are 3, 1.8 and 1.2 sides. Whole sides give 3, 1 and 1. The one left goes to the second result, which is missing the most. The table reads 1–3, 4–5 and 6: 50%, 33% and 17%, against the 50%, 30% and 20% you asked for. On a d10 it would be exact.</p>
+<h2>Questions</h2><h3>How do 2d6 and 3d6 work?</h3><p>Middle totals come up more often: 7 on 2d6 has a 6 in 36 chance, 2 has 1 in 36. The tool counts that and cuts the totals into ranges as close to your weights as it can. For a natural curve, put common results in the middle.</p>
+<h3>What is a d66?</h3><p>Two six-sided dice read as tens and units, from 11 to 66. It gives 36 equal results.</p>
+<h3>Which die should I pick?</h3><p>If your weights add up to the number of sides, the odds are exact. The line under the list tells you how far off the current die is.</p></article></main></div>
+<footer><p>Nothing you type leaves your device.</p><p><a href="/">More free tools</a> </p></footer>
+<script src="jspdf.umd.min.js"></script>
+<script>
+/*CORE-START*/
+// Pages are lists of drawing operations in millimetres. The preview and the PDF draw the same list.
+const PAPER={letter:[215.9,279.4],a4:[210,297]};
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const HB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+const MM=72/25.4;
+function textWidth(s,pt,bold){let t=0;for(const ch of String(s)){let c=ch.normalize('NFD').charCodeAt(0);const v=(bold?HB:HW)[c-32];t+=v===undefined?(c===0x2019||c===0x2018?278:c===0x2014?1000:600):v}return t*pt/1000/MM}
+// The PDF uses a built-in Western font: keep what it has, drop accents it lacks, report the rest.
+function clean(s,lost){let o='';for(const ch of String(s==null?'':s).replace(/[\t\r\n]+/g,' ')){const c=ch.charCodeAt(0);
+ if((c>31&&c<127)||(c>160&&c<256)||'–—‘’“”•€…'.includes(ch)){o+=ch;continue}
+ if(c===160){o+=' ';continue}
+ const m={'♯':'#','♭':'b','Ł':'L','ł':'l','İ':'I','ı':'i','Đ':'D','đ':'d','′':"'",'−':'-'}[ch];if(m){o+=m;continue}
+ const b=ch.normalize('NFD')[0];if(b!==ch&&b.charCodeAt(0)<127){o+=b;continue}
+ if(c<32||c===0xFE0F||c===0x200D||(c>126&&c<161))continue;
+ o+='?';if(lost)lost.add(ch)}return o.trim()}
+function wrap(s,pt,max,bold){const out=[];let line='';for(let w of String(s).split(/\s+/)){if(!w)continue;
+ const t=line?line+' '+w:w;if(textWidth(t,pt,bold)<=max){line=t;continue}
+ if(line)out.push(line);line='';
+ while(textWidth(w,pt,bold)>max&&w.length>1){let k=w.length-1;while(k>1&&textWidth(w.slice(0,k),pt,bold)>max)k--;out.push(w.slice(0,k));w=w.slice(k)}line=w}
+ if(line)out.push(line);return out.length?out:['']}
+function fitSize(s,max,pt,min,bold){const w=textWidth(s,1,bold);return Math.max(min,Math.min(pt,w?max/w:pt))}
+function clip(s,pt,max,bold){if(textWidth(s,pt,bold)<=max)return s;while(s.length>1&&textWidth(s+'…',pt,bold)>max)s=s.slice(0,-1);return s.trim()+'…'}
+function num(v,def,min,max,label,notes){const t=String(v==null?'':v).trim().replace(',','.');if(!t)return def;let n=Number(t);
+ if(!Number.isFinite(n)){if(notes)notes.push(`${label}: "${t.slice(0,20)}" is not a number, using ${def}.`);return def}
+ if(n<min||n>max){const k=n<min?min:max;if(notes)notes.push(`${label} goes from ${min} to ${max}, using ${k}.`);return k}return n}
+const line=(x1,y1,x2,y2,w=.2,c='#000',dash)=>({t:'line',x1,y1,x2,y2,w,c,dash});
+const rect=(x,y,w,h,o={})=>({t:'rect',x,y,w,h,...o});
+const text=(x,y,s,pt,o={})=>({t:'text',x,y,s:String(s),pt,...o});
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function parseDate(s){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return null;const d=new Date(Date.UTC(+m[1],m[2]-1,+m[3]));return d.getUTCDate()===+m[3]?d:null}
+const addDays=(d,n)=>new Date(d.getTime()+n*864e5);
+const dayMonth=d=>MONTHS[d.getUTCMonth()]+' '+d.getUTCDate();
+function toSVG(ops,W,H,label){const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${e(label)}" font-family="Helvetica,Arial,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>`+ops.map(o=>{
+ if(o.t==='line')return `<line x1="${o.x1}" y1="${o.y1}" x2="${o.x2}" y2="${o.y2}" stroke="${o.c}" stroke-width="${o.w}"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;
+ if(o.t==='rect')return `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.fill||'none'}"${o.stroke?` stroke="${o.stroke}" stroke-width="${o.sw||.2}"`:''}/>`;
+ return `<text x="${o.x}" y="${o.y}" font-size="${o.pt/MM}"${o.b?' font-weight="700"':''} fill="${o.c||'#000'}"${o.a?` text-anchor="${o.a==='c'?'middle':'end'}"`:''}${o.r?` transform="rotate(180 ${o.x} ${o.y})"`:''}>${e(o.s)}</text>`}).join('')+'</svg>'}
+function toPDF(JsPDF,job){const o=job.W>job.H?'landscape':'portrait',d=new JsPDF({unit:'mm',format:[job.W,job.H],orientation:o,compress:true});
+ d.setProperties({title:job.title||job.file});d.viewerPreferences({PrintScaling:'None'});
+ job.pages.forEach((ops,i)=>{if(i)d.addPage([job.W,job.H],o);for(const q of ops){
+ if(q.t==='line'){d.setDrawColor(q.c);d.setLineWidth(q.w);d.setLineDashPattern(q.dash?String(q.dash).split(' ').map(Number):[],0);d.line(q.x1,q.y1,q.x2,q.y2)}
+ else if(q.t==='rect'){if(q.fill)d.setFillColor(q.fill);if(q.stroke){d.setDrawColor(q.stroke);d.setLineWidth(q.sw||.2);d.setLineDashPattern([],0)}d.rect(q.x,q.y,q.w,q.h,q.fill&&q.stroke?'FD':q.fill?'F':'S')}
+ else{d.setFont('helvetica',q.b?'bold':'normal');d.setFontSize(q.pt);d.setTextColor(q.c||'#000000');const w=d.getTextWidth(q.s),k=q.a==='c'?w/2:q.a==='r'?w:0;d.text(q.s,q.r?q.x+k:q.x-k,q.y,q.r?{angle:180}:{})}}});return d}
+const DICE={d4:4,d6:6,d8:8,d10:10,d12:12,d20:20,d66:36,d100:100};
+function faces(die){if(die==='2d6'||die==='3d6'){const k=+die[0];let m={0:1};for(let i=0;i<k;i++){const z={};for(const t in m)for(let f=1;f<7;f++)z[+t+f]=(z[+t+f]||0)+m[t];m=z}return Object.keys(m).map(Number).sort((a,b)=>a-b).map(t=>({l:String(t),p:m[t]/6**k}))}
+ const n=DICE[die];return Array.from({length:n},(_,i)=>({l:die==='d66'?`${Math.floor(i/6)+1}${i%6+1}`:die==='d100'?(i===99?'00':String(i+1).padStart(2,'0')):String(i+1),p:1/n}))}
+function parseRoll(s,lost,notes){return String(s||'').split(/\n/).map(l=>{l=l.trim().replace(/^(\d+(\s*[-–]\s*\d+)?[.):]|[-*•])\s+/,'');if(!l)return null;const m=/^(.*\S)\s+[x×]\s*(\d+(?:[.,]\d+)?)$/i.exec(l),w=m?Math.min(1e6,Number(m[2].replace(',','.'))):1,t=clean(m?m[1]:l,lost).slice(0,400);if(t&&!w){notes.push(`"${t.slice(0,24)}" has weight 0 and is left out.`);return null}return t?{t,w}:null}).filter(Boolean)}
+// How many faces each result gets, keeping the order of the list and at least one face each.
+function share(w,F){const n=w.length,sum=w.reduce((a,b)=>a+b,0),T=F.length;if(F.every(f=>f.p===F[0].p)){const t=w.map(x=>T*x/sum),a=t.map(x=>Math.max(1,Math.floor(x+1e-9)));let d=T-a.reduce((x,y)=>x+y,0);
+  while(d){let k=-1;for(let i=0;i<n;i++){if(d<0&&a[i]<2)continue;if(k<0||(d>0?t[i]-a[i]>t[k]-a[k]+1e-9:a[i]-t[i]>a[k]-t[k]+1e-9))k=i}a[k]+=Math.sign(d);d-=Math.sign(d)}return a}
+ const c=[0];F.forEach(f=>c.push(c[c.length-1]+f.p));const B=Array.from({length:n+1},()=>Array(T+1).fill(1e9)),P=B.map(r=>r.map(()=>0));B[0][0]=0;for(let i=1;i<=n;i++)for(let j=i;j<=T;j++)for(let k=i-1;k<j;k++){const e=B[i-1][k]+Math.abs(c[j]-c[k]-w[i-1]/sum);if(e<B[i][j]-1e-12){B[i][j]=e;P[i][j]=k}}
+ const a=[];for(let i=n,j=T;i;i--){a.unshift(j-P[i][j]);j=P[i][j]}return a}
+function build(o){const notes=[],lost=new Set(),[W,H]=PAPER[o.paper]||PAPER.a4,E=parseRoll(o.list,lost,notes);if(!E.length)return{error:'Paste at least one result, one per line.'};
+ const die=DICE[o.die]||o.die==='2d6'||o.die==='3d6'?o.die:'d20',F=faces(die);if(E.length>F.length)return{error:`${E.length} results do not fit on ${die}, which has ${F.length} outcomes. ${E.length<=100?'Pick '+Object.keys(DICE).find(d=>DICE[d]>=E.length)+' or bigger':'d100 is the limit'}.`};
+ const a=share(E.map(e=>e.w),F),sum=E.reduce((x,e)=>x+e.w,0);let at=0;const rows=E.map((e,i)=>{const g=F.slice(at,at+a[i]);at+=a[i];const p=g.reduce((x,f)=>x+f.p,0);return{t:e.t,n:a[i],p,want:e.w/sum,from:at-a[i],to:at-1,r:g.length>1?g[0].l+'–'+g[g.length-1].l:g[0].l}});
+ const pt=num(o.pt,11,8,18,'Text size',notes),cols=String(o.cols)==='2'?2:1,M=14,G=8,cw=(W-2*M-G*(cols-1))/cols,rw=Math.max(...rows.map(r=>textWidth(r.r,pt,true)),textWidth(die,pt,true))+5,ow=o.odds?textWidth('Odds',pt*.8,true)+Math.max(5,pt*.35):0,tw=cw-rw-ow-3,lh=pt*.43,title=clean(o.title,lost)||'Random table',pages=[];let p,c=cols,y,top;
+ const head=()=>{if(c>=cols-1){c=0;p=[];pages.push(p);const z=pages.length>1?12:fitSize(title,W-2*M,24,13,true);p.push(text(M,M+7,clip(title,z,W-2*M,true),z,{b:1}));top=M+13}else c++;y=top;const x=M+c*(cw+G);p.push(rect(x,y,cw,lh+3.4,{fill:'#1d1d1d'}),text(x+2,y+lh*.8+1.7,die,pt,{b:1,c:'#ffffff'}),text(x+rw,y+lh*.8+1.7,'Result',pt,{b:1,c:'#ffffff'}));if(o.odds)p.push(text(x+cw-2,y+lh*.8+1.7,'Odds',pt*.8,{b:1,a:'r',c:'#ffffff'}));y+=lh+3.4};c=cols;head();
+ rows.forEach((r,i)=>{const L=wrap(r.t,pt,tw),h=L.length*lh+2.6;if(y+h>H-M)head();const x=M+c*(cw+G);if(i%2)p.push(rect(x,y,cw,h,{fill:'#eeeeee'}));p.push(text(x+2,y+1.3+lh*.78,r.r,pt,{b:1}));L.forEach((t,j)=>p.push(text(x+rw,y+1.3+lh*(j+.78),t,pt)));if(o.odds)p.push(text(x+cw-2,y+1.3+lh*.78,+(r.p*100).toFixed(1)+'%',pt*.8,{a:'r',c:'#333333'}));y+=h;p.push(line(x,y,x+cw,y,.12,'#999999'))});
+ const off=Math.max(...rows.map(r=>Math.abs(r.p-r.want)))*100;return{W,H,pages,notes,lost,rows,die,F,stats:off<.05?`${rows.length} results on ${die}. The odds match your weights exactly.`:`${rows.length} results on ${die}. Closest fit: no result is more than ${off.toFixed(1)} points away from the odds you asked for.`,file:'roll-table',title}}
+/*CORE-END*/
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let job=null,cur=0;
+function showSheet(){cur=Math.max(0,Math.min(cur,job.pages.length-1));$('#sheet').innerHTML=toSVG(job.pages[cur],job.W,job.H,`Preview of sheet ${cur+1}`);
+ $('#pageno').textContent=`Sheet ${cur+1} of ${job.pages.length}`;$('#prev').disabled=!cur;$('#next').disabled=cur>=job.pages.length-1;$('#pager').hidden=job.pages.length<2}
+function run(){const r=build(read());const bad=!!r.error;$('#dl').disabled=bad;$('#sheet').style.opacity=bad?.3:1;
+ $('#msg').textContent=bad?r.error:[...(r.notes||[]),r.lost&&r.lost.size?`The PDF font has no ${[...r.lost].slice(0,6).join(' ')}, so it prints as "?".`:''].filter(Boolean).join(' ');
+ $('#msg').hidden=!$('#msg').textContent;if(bad){$('#stats').textContent='';return}job=r;$('#stats').textContent=r.stats;showSheet();if(typeof after==='function')after(r)}
+function boot(){const us=/^en-(US|CA)$|^es-(US|MX)$/.test(navigator.language||'');$('#paper').value=us?'letter':'a4';
+ $('#f').addEventListener('input',run);$('#f').addEventListener('submit',e=>e.preventDefault());
+ $('#prev').onclick=()=>{cur--;showSheet()};$('#next').onclick=()=>{cur++;showSheet()};
+ $('#dl').onclick=()=>{try{toPDF(window.jspdf.jsPDF,job).save(job.file+'.pdf')}catch(e){$('#msg').hidden=false;$('#msg').textContent='The PDF could not be made: '+e.message}};run()}
+function nextMonday(){const d=new Date();d.setDate(d.getDate()+(8-d.getDay())%7);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+$('#dice').innerHTML=['d4','d6','d8','d10','d12','d20','d66','d100','2d6','3d6'].map(d=>`<label><input type="radio" name="die" value="${d}"${d==='d20'?' checked':''}><span>${d}</span></label>`).join('');
+$('#dl').insertAdjacentHTML('afterend','<button type="button" id="roll">Roll</button>');$('.bar').insertAdjacentHTML('afterbegin','<p id="res" aria-live="polite" hidden></p>');
+const read=()=>({paper:$('#paper').value,die:$('[name=die]:checked').value,list:$('#list').value,title:$('#title').value,pt:$('#pt').value,cols:$('#cols').value,odds:$('#odds').checked});
+function after(){$('#res').hidden=true}
+$('#roll').onclick=()=>{if($('#dl').disabled)return;let u=Math.random(),i=0;while(i<job.F.length-1&&(u-=job.F[i].p)>=0)i++;const r=job.rows.find(r=>i>=r.from&&i<=r.to);$('#res').hidden=false;$('#res').textContent=`${job.F[i].l}: ${r.t}`};
+boot();
+</script>
+</body>
+</html>

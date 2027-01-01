@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantas mesas cabem no salão? Planta com as suas medidas</title>
+<meta name="description" content="Digite o tamanho do salão e da mesa, reserve a pista e o buffet e veja a planta em escala com quantas mesas e lugares cabem. Grátis, sem cadastro.">
+<link rel="canonical" href="https://gabemanfroi.github.io/quantas-mesas-cabem-no-salao/">
+<meta name="theme-color" content="#123a6b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23123a6b'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eaf0f6;color:#0e2440;font:16px/1.5 "Gill Sans","Gill Sans Nova",Candara,Roboto,sans-serif}
+.planta{background-color:#123a6b;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:18px 18px;color:#fff;padding:16px 0 18px}
+.m{max-width:1000px;margin:auto;padding:0 16px}
+h1{font-size:clamp(1.6rem,6.5vw,2.7rem);line-height:1.08;margin:0 0 10px;font-weight:600;text-wrap:balance}
+.res{display:flex;flex-wrap:wrap;gap:2px 26px;align-items:baseline;margin-bottom:8px}
+.res b{font-size:clamp(2rem,10vw,3.2rem);line-height:1;font-variant-numeric:tabular-nums}
+.res p{margin:0}#veredito{flex-basis:100%;color:#ffe08a;font-size:1.08rem}
+svg{display:block;width:100%;max-height:62vh}
+form{padding:16px 0}
+fieldset{border:0;border-top:3px solid #123a6b;padding:8px 0 14px;margin:0;min-width:0}
+legend{font-weight:700;font-size:1.1rem;padding-right:10px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:760px){form{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}}
+label{display:flex;flex-direction:column;justify-content:flex-end;font-size:.95rem;min-width:0}
+input,select{font:inherit;font-size:1.05rem;width:100%;padding:10px;border:1.5px solid #5b7695;border-radius:4px;background:#fff;color:#0e2440;margin-top:3px;min-height:44px}
+input.erro{border-color:#b3261e;background:#fdecea}
+:focus-visible{outline:3px solid #e8871e;outline-offset:2px}
+.dica{font-size:.9rem;color:#3b5573;margin:8px 0 0}
+button{font:inherit;font-weight:700;border:0;border-radius:4px;background:#123a6b;color:#fff;padding:12px 18px;min-height:44px;cursor:pointer}
+.aviso{background:#fff3d6;border-left:6px solid #e8871e;padding:10px 14px;margin:0 0 8px}
+.texto{max-width:66ch}h2{font-size:1.45rem;line-height:1.2;margin:26px 0 6px}h3{font-size:1.08rem;margin:14px 0 0}.texto p{margin:4px 0 8px}
+a{color:#123a6b}footer{padding:16px 0 28px}footer .m{display:flex;flex-wrap:wrap;gap:8px 24px;border-top:1px solid #9db2c8;padding-top:14px}
+@media print{form,.texto,.aviso,footer,button{display:none!important}.planta{background:#fff;color:#000}#veredito{color:#000}svg{max-height:none}svg .tr{stroke:#000!important}svg .ch{fill:#777!important}svg .piso{fill:#fff!important}body{background:#fff}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="planta"><div class="m">
+<h1>Quantas mesas cabem no salão?</h1>
+<div class="res" aria-live="polite"><p><b id="r-m">0</b> mesas</p><p><b id="r-l">0</b> lugares</p><p id="veredito"></p></div>
+<svg id="svg" role="img" aria-label="Planta do salão em escala"></svg>
+</div></div>
+<main class="m">
+<form id="f" novalidate>
+<fieldset><legend>O salão</legend><div class="g">
+<label>Comprimento (m)<input id="sc" value="18" inputmode="decimal"></label><label>Largura (m)<input id="sl" value="10" inputmode="decimal"></label>
+<label>Afastamento da parede (m)<input id="par" value="0,5" inputmode="decimal"></label><label>Convidados<input id="conv" value="80" inputmode="numeric"></label></div></fieldset>
+<fieldset><legend>A mesa</legend><div class="g">
+<label>Formato<select id="fm"><option value="r">Redonda</option><option value="q">Retangular</option></select></label><label>Lugares por mesa<input id="lug" value="8" inputmode="numeric"></label>
+<label><span id="lb-a">Diâmetro (m)</span><input id="ma" value="1,5" inputmode="decimal"></label><label id="lw">Largura (m)<input id="mb" value="0,8" inputmode="decimal"></label>
+<label>Cadeira ocupada (m)<input id="cad" value="0,5" inputmode="decimal"></label><label>Corredor entre cadeiras (m)<input id="cor" value="0,6" inputmode="decimal"></label></div>
+<p class="dica">São medidas de exemplo. Meça uma cadeira com alguém sentado, da borda da mesa até as costas.</p></fieldset>
+<fieldset><legend>Pista ou palco</legend><div class="g">
+<label>Comprimento (m)<input id="ac" value="4" inputmode="decimal"></label><label>Largura (m)<input id="al" value="4" inputmode="decimal"></label>
+<label style="grid-column:1/-1">Onde fica<select id="ap"></select></label></div></fieldset>
+<fieldset><legend>Buffet ou mesa do bolo</legend><div class="g">
+<label>Comprimento (m)<input id="bc" value="4" inputmode="decimal"></label><label>Largura (m)<input id="bl" value="1" inputmode="decimal"></label>
+<label style="grid-column:1/-1">Onde fica<select id="bp"></select></label></div><p class="dica">Não tem? Coloque 0. O comprimento acompanha o comprimento do salão.</p></fieldset>
+<p><button type="button" id="imp">Imprimir a planta</button></p>
+</form>
+<p class="aviso"><b>Lotação é outra conta.</b> O máximo de pessoas e as saídas livres são definidos pela licença do local. Se ela permite menos gente que esta planta, vale a licença.</p>
+<div class="texto">
+<h2>Como a conta é feita</h2>
+<p>Cada mesa ocupa o tampo mais as cadeiras em volta. Na mesa retangular, as cadeiras ficam nos dois lados compridos. Entre uma mesa pronta e outra, e entre a mesa e a pista ou o buffet, entra o corredor. O programa testa fileiras retas e alternadas, desvia da pista e do buffet e mostra o arranjo com mais mesas que encontrou.</p>
+<h2>Exemplo resolvido</h2>
+<p>Mesa redonda de 1,5 m com cadeiras de 0,5 m ocupa um círculo de 2,5 m. Com corredor de 0,6 m, a próxima começa a cada 3,1 m. Num salão vazio de 10 × 10 m, com 0,5 m livre na parede, sobram 9 m: cabem 3 por fileira (2,5 + 3,1 + 3,1 = 8,7 m) em 3 fileiras. São 9 mesas e, com 8 lugares, 72 pessoas.</p>
+<h2>Dúvidas</h2>
+<h3>O salão tem coluna ou formato em L. Serve?</h3><p>Em parte. Use um dos dois espaços reservados para marcar a coluna ou o canto que falta. Para plantas mais recortadas, calcule cada retângulo separado.</p>
+<h3>Posso diminuir o corredor para caber mais?</h3><p>Pode testar, mas garçom, carrinho de bebê e cadeira de rodas precisam passar. Simule no local com duas mesas antes de decidir.</p>
+<h3>É o máximo possível?</h3><p>É o melhor arranjo em fileiras que a página achou. Mudando mesas à mão, às vezes cabe mais uma.</p>
+</div></main>
+<footer><div class="m"><a href="/">Mais ferramentas grátis</a></div></footer>
+<script id="calc">
+function num(v){var s=String(v==null?'':v).trim().replace(/\s/g,'');if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');var n=Number(s);return s!==''&&isFinite(n)&&n>=0?n:0;}
+function posiciona(p,c,l,C,L){if(!(c>0&&l>0))return null;c=Math.min(c,C);l=Math.min(l,L);
+  return {x:p[1]==='e'?0:p[1]==='d'?C-c:(C-c)/2,y:p[0]==='t'?0:p[0]==='b'?L-l:(L-l)/2,w:c,h:l};}
+function distRet(px,py,r){var dx=Math.max(r.x-px,0,px-r.x-r.w),dy=Math.max(r.y-py,0,py-r.y-r.h);return Math.sqrt(dx*dx+dy*dy);}
+var E=1e-7;
+function fileiras(C,L,m,w,h,gap,bl,offs){
+  var best=[],py=h+gap,sobra=L-2*m-h;if(sobra<-E||C-2*m-w<-E)return best;
+  for(var k=0;k<offs;k++){var out=[],y0=m+Math.min(py,Math.max(0,sobra))*k/offs;
+    for(var y=y0;y<=L-m-h+E;y+=py){var x=m,g=0;
+      while(x<=C-m-w+E&&g++<2000){var b=null;for(var i=0;i<bl.length;i++){var r=bl[i];if(x+w+gap>r.x+E&&x<r.x+r.w+gap-E&&y+h+gap>r.y+E&&y<r.y+r.h+gap-E){b=r;break;}}
+        if(b)x=b.x+b.w+gap;else{out.push({x:x,y:y});x+=w+gap;}}}
+    if(out.length>best.length)best=out;}
+  return best;
+}
+function redondas(C,L,m,D,gap,bl,alt,offs){
+  var p=D+gap,R=D/2,best=[],py=alt?p*Math.sqrt(3)/2:p;if(C-2*m-D<-E||L-2*m-D<-E)return best;
+  var fx=C-2*m-D,fy=L-2*m-D;
+  for(var a=0;a<offs;a++)for(var b=0;b<offs;b++){var out=[],j=0;
+    for(var y=m+R+Math.min(py,fy)*a/offs;y<=L-m-R+E;y+=py,j++){var ini=m+R+Math.min(p,fx)*b/offs+(alt&&j%2?p/2:0);while(ini-p>=m+R-E)ini-=p;
+      for(var x=ini;x<=C-m-R+E;x+=p){var ok=true;for(var i=0;i<bl.length;i++)if(distRet(x,y,bl[i])<R+gap-E){ok=false;break;}if(ok)out.push({x:x,y:y});}}
+    if(out.length>best.length)best=out;}
+  return best;
+}
+function vira(l){return l.map(function(p){return {x:p.y,y:p.x};});}
+function viraB(b){return b.map(function(r){return {x:r.y,y:r.x,w:r.h,h:r.w};});}
+function calcular(o){
+  var C=o.C,L=o.L,vazio={mesas:[],n:0,lugares:0,erro:null,tipo:o.fm};
+  if(!(C>0&&L>0)){vazio.erro='Digite o comprimento e a largura do salão.';return vazio;}
+  if(C>100||L>100){vazio.erro='Esta planta vai até 100 m de lado. Divida o espaço em partes.';return vazio;}
+  if(!(o.a>=0.4)||(o.fm==='q'&&!(o.b>=0.4))){vazio.erro='A mesa precisa ter pelo menos 0,4 m.';return vazio;}
+  var bl=o.blocos.filter(Boolean),best=[],giro=false,ops,w=0,h=0;
+  var offs=C*L>1200?6:16;
+  if(o.fm==='r'){var D=o.a+2*o.cad;
+    ops=[fileiras(C,L,o.par,D,D,o.cor,bl,offs).map(function(p){return {x:p.x+D/2,y:p.y+D/2};}),redondas(C,L,o.par,D,o.cor,bl,false,offs),redondas(C,L,o.par,D,o.cor,bl,true,offs),vira(redondas(L,C,o.par,D,o.cor,viraB(bl),true,offs)),
+      vira(fileiras(L,C,o.par,D,D,o.cor,viraB(bl),offs).map(function(p){return {x:p.x+D/2,y:p.y+D/2};}))];
+    ops.forEach(function(x){if(x.length>best.length)best=x;});
+  }else{w=o.a;h=o.b+2*o.cad;
+    ops=[[fileiras(C,L,o.par,w,h,o.cor,bl,offs),false],[vira(fileiras(L,C,o.par,h,w,o.cor,viraB(bl),offs)),false],[fileiras(C,L,o.par,h,w,o.cor,bl,offs),true],[vira(fileiras(L,C,o.par,w,h,o.cor,viraB(bl),offs)),true]];
+    ops.forEach(function(x){if(x[0].length>best.length){best=x[0];giro=x[1];}});
+  }
+  var lug=Math.min(Math.floor(o.lug),60);
+  return {mesas:best,n:best.length,lugares:best.length*lug,erro:null,tipo:o.fm,giro:giro,w:giro?h:w,h:giro?w:h};
+}
+function veredito(r,conv,lug){
+  conv=Math.floor(conv);if(r.erro)return r.erro;if(!conv)return '';if(!(lug>=1))return 'Digite quantos lugares tem cada mesa.';
+  var prec=Math.ceil(conv/Math.floor(lug));
+  if(r.n>=prec)return 'Seus '+conv.toLocaleString('pt-BR')+' convidados cabem em '+prec+(prec>1?' mesas':' mesa')+(r.n>prec?', e sobra espaço para mais '+(r.n-prec)+'.':'.');
+  return 'Faltam '+(conv-r.lugares).toLocaleString('pt-BR')+' lugares para '+conv.toLocaleString('pt-BR')+' convidados.';
+}
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},NS='http://www.w3.org/2000/svg';
+var POS=[['cm','Centro do salão'],['ce','Lado esquerdo, no meio'],['cd','Lado direito, no meio'],['tm','Parede de cima, no meio'],['bm','Parede de baixo, no meio'],['te','Canto de cima, esquerda'],['td','Canto de cima, direita'],['be','Canto de baixo, esquerda'],['bd','Canto de baixo, direita']];
+var GIRO={cm:'cm',ce:'tm',cd:'bm',tm:'cd',bm:'ce',te:'td',td:'bd',be:'te',bd:'be'},nomePos={};POS.forEach(function(p){nomePos[p[0]]=p[1];});
+['ap','bp'].forEach(function(i){POS.forEach(function(p){$(i).add(new Option(p[1],p[0]));});});$('ap').value='cd';$('bp').value='tm';
+function s(t,a,p,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;p.append(e);return e;}
+var v=function(i){return num($(i).value);},fmt=function(n){return n.toLocaleString('pt-BR',{maximumFractionDigits:2});};
+function ver(){
+  var red=$('fm').value==='r';$('lw').style.visibility=red?'hidden':'';$('lb-a').textContent=red?'Diâmetro (m)':'Comprimento (m)';
+  ['sc','sl','ma','lug'].concat(red?[]:['mb']).forEach(function(i){$(i).classList.toggle('erro',!v(i));});
+  var C=v('sc'),L=v('sl'),A=posiciona($('ap').value,v('ac'),v('al'),C,L),B=posiciona($('bp').value,v('bc'),v('bl'),C,L);
+  var o={C:C,L:L,par:v('par'),fm:$('fm').value,a:v('ma'),b:v('mb'),cad:v('cad'),cor:v('cor'),lug:v('lug'),blocos:[A,B]},r=calcular(o);
+  $('r-m').textContent=r.n;$('r-l').textContent=r.lugares.toLocaleString('pt-BR');$('veredito').textContent=veredito(r,v('conv'),v('lug'));
+  var g=$('svg');g.textContent='';if(r.erro){g.setAttribute('viewBox','0 0 10 1');return;}
+  var em=innerWidth<700&&C>L*1.25,W=em?L:C,H=em?C:L,u=Math.max(W,H)/100,M=5*u;
+  g.setAttribute('viewBox',[-M,-M,W+2*M,H+2*M].join(' '));
+  ['ap','bp'].forEach(function(i){[].forEach.call($(i).options,function(o){o.text=nomePos[em?GIRO[o.value]:o.value];});});
+  var T=function(x,y){return em?[L-y,x]:[x,y];};
+  s('rect',{x:0,y:0,width:W,height:H,fill:'#0d2e57',stroke:'#fff','stroke-width':.7*u,class:'tr piso'},g);
+  var ft={fill:'currentColor','font-size':3.4*u,'text-anchor':'middle','font-family':'inherit'};
+  s('text',Object.assign({x:W/2,y:-1.6*u},ft),g,fmt(W)+' m');s('text',Object.assign({transform:'translate('+(-1.8*u)+' '+H/2+') rotate(-90)'},ft),g,fmt(H)+' m');
+  [[A,'Pista'],[B,'Buffet']].forEach(function(p){if(!p[0])return;var a=T(p[0].x,p[0].y),b=T(p[0].x+p[0].w,p[0].y+p[0].h),x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]),w=Math.abs(a[0]-b[0]),h=Math.abs(a[1]-b[1]);
+    s('rect',{x:x,y:y,width:w,height:h,fill:'#e8871e',stroke:'#ffd9a6','stroke-width':.3*u},g);
+    var vert=h>w*1.5,fs=Math.min(3.6*u,Math.max(w,h)/4,Math.min(w,h)*.8);s('text',{transform:'translate('+(x+w/2)+' '+(y+h/2)+')'+(vert?' rotate(-90)':''),fill:'#1c1204','font-size':fs,'text-anchor':'middle',dy:'.35em','font-weight':700},g,p[1]);});
+  var lug=Math.min(Math.floor(v('lug')),60),cadR=Math.max(.05,Math.min(o.cad*.38,.22));
+  r.mesas.forEach(function(m,i){var cx,cy,k;
+    if(red){var c=T(m.x,m.y);cx=c[0];cy=c[1];for(k=0;k<lug;k++){var an=2*Math.PI*k/lug-Math.PI/2,d=o.a/2+o.cad/2;s('circle',{cx:cx+d*Math.cos(an),cy:cy+d*Math.sin(an),r:Math.min(cadR,Math.PI*d/lug*.85),fill:'#8fb8e8',class:'ch'},g);}
+      s('circle',{cx:cx,cy:cy,r:o.a/2,fill:'#fff',stroke:'#0e2440','stroke-width':.02},g);}
+    else{var c2=T(m.x+r.w/2,m.y+r.h/2);cx=c2[0];cy=c2[1];var gira=r.giro!==em,q=s('g',{transform:'translate('+cx+' '+cy+')'+(gira?' rotate(90)':'')},g),n1=Math.ceil(lug/2);
+      for(k=0;k<lug;k++){var lado=k<n1?-1:1,n=k<n1?n1:lug-n1,j=k<n1?k:k-n1;s('circle',{cx:-o.a/2+o.a*(j+.5)/n,cy:lado*(o.b/2+o.cad/2),r:Math.min(cadR,o.a/n*.42),fill:'#8fb8e8',class:'ch'},q);}
+      s('rect',{x:-o.a/2,y:-o.b/2,width:o.a,height:o.b,fill:'#fff',stroke:'#0e2440','stroke-width':.02},q);}
+    s('text',{x:cx,y:cy,fill:'#123a6b','font-size':Math.min(o.a,red?9:o.b)*.5,'text-anchor':'middle',dy:'.35em','font-weight':700},g,i+1);});
+}
+$('f').addEventListener('input',ver);$('f').addEventListener('submit',function(e){e.preventDefault();});$('imp').onclick=function(){print();};
+var ult=innerWidth;addEventListener('resize',function(){if(innerWidth!==ult){ult=innerWidth;ver();}});ver();
+})();
+</script>
+</body></html>

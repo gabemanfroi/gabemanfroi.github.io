@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rotating Chore Chart Generator: Fair Turns, Printable</title>
+<meta name="description" content="Type names and chores, and get a printable rotating chore chart where everyone does every job the same number of times. A4 or Letter PDF, no account.">
+<link rel="canonical" href="https://gabemanfroi.github.io/rotating-chore-chart/">
+<meta property="og:title" content="Rotating Chore Chart Generator: Fair Turns, Printable">
+<meta property="og:description" content="Type names and chores, and get a printable rotating chore chart where everyone does every job the same number of times. A4 or Letter PDF, no account.">
+<meta property="og:url" content="https://gabemanfroi.github.io/rotating-chore-chart/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'16'%20fill%3D'%23d6402b'%2F%3E%3Cpath%20d%3D'M9%2016l5%205%209-10'%20fill%3D'none'%20stroke%3D'%23fff'%20stroke-width%3D'4'%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}body{margin:0;overflow-wrap:break-word}
+input,select,textarea,button{font:inherit;color:inherit;max-width:100%}input,select,textarea{width:100%;font-size:16px;min-width:0}textarea{resize:vertical;display:block}
+label,.lab{display:block}fieldset{border:0;padding:0;margin:0;min-width:0}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+#sheet svg{display:block;width:auto;height:auto;max-width:100%;margin:0 auto}#pager{display:flex;gap:10px;align-items:center;justify-content:center}
+#pager button{min-width:44px;min-height:40px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+body{background:#e3ecf0;color:#16242c;font:16px/1.5 ui-rounded,"SF Pro Rounded","Nunito","Trebuchet MS",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}h1{font-size:clamp(27px,4.6vw,46px);line-height:1.05;margin:18px 0 6px;font-weight:800;text-wrap:balance}header p{margin:0 0 14px;max-width:58ch}
+.tool{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}.stage{position:relative}#sheet svg{max-height:44vh;box-shadow:0 2px 3px #16242c40}
+.stage:before{content:"";position:absolute;z-index:1;left:50%;top:-7px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#d6402b;box-shadow:0 2px 2px #16242c66}
+.note{padding:14px;box-shadow:0 1px 2px #16242c40}.ppl{background:#fff3b0}.job{background:#fff}.note label{font-weight:700}.note small{font-weight:400;display:block;margin-bottom:6px}
+.note textarea{border:0;border-bottom:2px solid #16242c;background:transparent;padding:4px 0;line-height:1.55}.notes{display:grid;gap:14px;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.set{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0}.set label,.bar label{font-size:14.5px;font-weight:600}.set input,.set select,.bar select{background:#fff;border:1.5px solid #5b7280;border-radius:8px;padding:8px 10px;min-height:44px}.wide{grid-column:1/-1}
+.bar{position:sticky;bottom:0;background:#e3ecf0;padding:10px 0;display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:end}#dl{background:#b93220;color:#fff;border:0;border-radius:10px;min-height:46px;font-weight:800}
+#pager button{background:#fff;border:1.5px solid #5b7280;border-radius:8px}#pager{margin-top:10px}#stats{font-weight:700;margin:14px 0 4px}#msg{color:#9a1f10;margin:4px 0}:focus-visible{outline:3px solid #0b63a5;outline-offset:2px}
+article{max-width:66ch;padding:40px 0 8px}h2{font-size:24px;line-height:1.2;margin:28px 0 6px}h3{font-size:17px;margin:16px 0 2px}article p{margin:0 0 10px}footer{max-width:1180px;margin:0 auto;padding:16px 16px 30px;font-size:14.5px}footer a{color:#8f2415;margin-right:18px}
+@media(min-width:900px){.tool{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px}.controls{order:-1}.stage{position:sticky;top:26px;align-self:start}#sheet svg{max-height:80vh}h1{margin-top:34px}}
+</style>
+</head>
+<body>
+<div class="wrap"><header><h1>Rotating chore chart</h1><p>Everyone takes a turn at every job. Print it once, stick it on the fridge, stop arguing.</p></header>
+<main><form id="f" class="tool"><div class="stage"><div id="sheet"></div><div id="pager"><button type="button" id="prev" aria-label="Previous sheet">←</button><span id="pageno"></span><button type="button" id="next" aria-label="Next sheet">→</button></div></div>
+<div class="controls"><div class="notes"><div class="note ppl"><label for="people">Who <small>One name per line</small></label><textarea id="people" rows="8" spellcheck="false">Nora
+Theo
+Mom
+Dad</textarea></div>
+<div class="note job"><label for="chores">Chores, effort <small>"Dishes, 3" counts triple</small></label><textarea id="chores" rows="8">Cook dinner twice, 4
+Dishes after dinner, 3
+Vacuum the living room, 3
+Clean the bathroom, 4
+Take out trash and recycling, 1
+Laundry, 3
+Feed the cat, 1
+Water the plants, 1</textarea></div></div>
+<div class="set"><label>Weeks <input id="weeks" inputmode="numeric" value="4"></label><label>First day <input id="start" type="date"></label>
+<label class="wide">Layout <select id="layout"><option value="all">All weeks on one chart</option><option value="week">One sheet per week, with a box for each day</option></select></label>
+<label class="wide">Title <input id="title" maxlength="50" value="Our chore chart"></label></div><p id="stats" aria-live="polite"></p><p id="msg" role="status" hidden></p><div class="bar"><label>Paper <select id="paper" name="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select></label><button type="button" id="dl">Download PDF</button></div></div></form>
+<article><h2>How the turns are shared</h2><p>Chores are grouped into one bundle per person. The heaviest chore goes first, always into the lightest bundle so far. Each week every bundle moves to the next person on the list. With four people, four weeks make a full round.</p>
+<h2>Example: two people, three chores</h2><p>Dishes (3), trash (1) and laundry (2) become two bundles: dishes alone, and laundry with trash. Each is worth 3 points. Ana starts with dishes and Ben with the other two. In week 2 they swap. After two weeks each has done 6 points.</p>
+<h2>Questions</h2><h3>What should the effort number be?</h3><p>Whatever your household agrees on. Minutes work, and so does a 1 to 5 scale. Leave it out and every chore counts as 1.</p>
+<h3>Can it be fair if the bundles are not equal?</h3><p>Yes, over a full round. One week may be heavier than another, but each person gets the same heavy week once. Choose a number of weeks that is a multiple of the number of people.</p>
+<h3>What about a chore a small child cannot do?</h3><p>Leave it off the rotation and make a second chart for the people who can do it.</p></article></main></div>
+<footer><p>Nothing you type leaves your device.</p><p><a href="/">More free tools</a> </p></footer>
+<script src="jspdf.umd.min.js"></script>
+<script>
+/*CORE-START*/
+// Pages are lists of drawing operations in millimetres. The preview and the PDF draw the same list.
+const PAPER={letter:[215.9,279.4],a4:[210,297]};
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const HB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
+const MM=72/25.4;
+function textWidth(s,pt,bold){let t=0;for(const ch of String(s)){let c=ch.normalize('NFD').charCodeAt(0);const v=(bold?HB:HW)[c-32];t+=v===undefined?(c===0x2019||c===0x2018?278:c===0x2014?1000:600):v}return t*pt/1000/MM}
+// The PDF uses a built-in Western font: keep what it has, drop accents it lacks, report the rest.
+function clean(s,lost){let o='';for(const ch of String(s==null?'':s).replace(/[\t\r\n]+/g,' ')){const c=ch.charCodeAt(0);
+ if((c>31&&c<127)||(c>160&&c<256)||'–—‘’“”•€…'.includes(ch)){o+=ch;continue}
+ if(c===160){o+=' ';continue}
+ const m={'♯':'#','♭':'b','Ł':'L','ł':'l','İ':'I','ı':'i','Đ':'D','đ':'d','′':"'",'−':'-'}[ch];if(m){o+=m;continue}
+ const b=ch.normalize('NFD')[0];if(b!==ch&&b.charCodeAt(0)<127){o+=b;continue}
+ if(c<32||c===0xFE0F||c===0x200D||(c>126&&c<161))continue;
+ o+='?';if(lost)lost.add(ch)}return o.trim()}
+function wrap(s,pt,max,bold){const out=[];let line='';for(let w of String(s).split(/\s+/)){if(!w)continue;
+ const t=line?line+' '+w:w;if(textWidth(t,pt,bold)<=max){line=t;continue}
+ if(line)out.push(line);line='';
+ while(textWidth(w,pt,bold)>max&&w.length>1){let k=w.length-1;while(k>1&&textWidth(w.slice(0,k),pt,bold)>max)k--;out.push(w.slice(0,k));w=w.slice(k)}line=w}
+ if(line)out.push(line);return out.length?out:['']}
+function fitSize(s,max,pt,min,bold){const w=textWidth(s,1,bold);return Math.max(min,Math.min(pt,w?max/w:pt))}
+function clip(s,pt,max,bold){if(textWidth(s,pt,bold)<=max)return s;while(s.length>1&&textWidth(s+'…',pt,bold)>max)s=s.slice(0,-1);return s.trim()+'…'}
+function num(v,def,min,max,label,notes){const t=String(v==null?'':v).trim().replace(',','.');if(!t)return def;let n=Number(t);
+ if(!Number.isFinite(n)){if(notes)notes.push(`${label}: "${t.slice(0,20)}" is not a number, using ${def}.`);return def}
+ if(n<min||n>max){const k=n<min?min:max;if(notes)notes.push(`${label} goes from ${min} to ${max}, using ${k}.`);return k}return n}
+const line=(x1,y1,x2,y2,w=.2,c='#000',dash)=>({t:'line',x1,y1,x2,y2,w,c,dash});
+const rect=(x,y,w,h,o={})=>({t:'rect',x,y,w,h,...o});
+const text=(x,y,s,pt,o={})=>({t:'text',x,y,s:String(s),pt,...o});
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function parseDate(s){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return null;const d=new Date(Date.UTC(+m[1],m[2]-1,+m[3]));return d.getUTCDate()===+m[3]?d:null}
+const addDays=(d,n)=>new Date(d.getTime()+n*864e5);
+const dayMonth=d=>MONTHS[d.getUTCMonth()]+' '+d.getUTCDate();
+function toSVG(ops,W,H,label){const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${e(label)}" font-family="Helvetica,Arial,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>`+ops.map(o=>{
+ if(o.t==='line')return `<line x1="${o.x1}" y1="${o.y1}" x2="${o.x2}" y2="${o.y2}" stroke="${o.c}" stroke-width="${o.w}"${o.dash?` stroke-dasharray="${o.dash}"`:''}/>`;
+ if(o.t==='rect')return `<rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="${o.fill||'none'}"${o.stroke?` stroke="${o.stroke}" stroke-width="${o.sw||.2}"`:''}/>`;
+ return `<text x="${o.x}" y="${o.y}" font-size="${o.pt/MM}"${o.b?' font-weight="700"':''} fill="${o.c||'#000'}"${o.a?` text-anchor="${o.a==='c'?'middle':'end'}"`:''}${o.r?` transform="rotate(180 ${o.x} ${o.y})"`:''}>${e(o.s)}</text>`}).join('')+'</svg>'}
+function toPDF(JsPDF,job){const o=job.W>job.H?'landscape':'portrait',d=new JsPDF({unit:'mm',format:[job.W,job.H],orientation:o,compress:true});
+ d.setProperties({title:job.title||job.file});d.viewerPreferences({PrintScaling:'None'});
+ job.pages.forEach((ops,i)=>{if(i)d.addPage([job.W,job.H],o);for(const q of ops){
+ if(q.t==='line'){d.setDrawColor(q.c);d.setLineWidth(q.w);d.setLineDashPattern(q.dash?String(q.dash).split(' ').map(Number):[],0);d.line(q.x1,q.y1,q.x2,q.y2)}
+ else if(q.t==='rect'){if(q.fill)d.setFillColor(q.fill);if(q.stroke){d.setDrawColor(q.stroke);d.setLineWidth(q.sw||.2);d.setLineDashPattern([],0)}d.rect(q.x,q.y,q.w,q.h,q.fill&&q.stroke?'FD':q.fill?'F':'S')}
+ else{d.setFont('helvetica',q.b?'bold':'normal');d.setFontSize(q.pt);d.setTextColor(q.c||'#000000');const w=d.getTextWidth(q.s),k=q.a==='c'?w/2:q.a==='r'?w:0;d.text(q.s,q.r?q.x+k:q.x-k,q.y,q.r?{angle:180}:{})}}});return d}
+const TINT=['#dcebfb','#fde3d3','#dff2dc','#f7dfec','#fff2bf','#e4e0f7','#d6f1ef','#f0e3d2','#e9eef2','#ecf3c9'];
+function parseChores(s,lost){return String(s||'').split(/\n/).map(l=>{l=l.trim();if(!l)return null;const m=/^(.*?)\s*[,;|]\s*(\d+(?:[.,]\d+)?)$/.exec(l);const name=clean(m?m[1]:l,lost).slice(0,48).trim();return name?{name,pts:m?Math.min(100,Number(m[2].replace(',','.'))):1}:null}).filter(Boolean)}
+function bundles(chores,n){const b=Array.from({length:n},()=>({list:[],pts:0}));chores.map((c,i)=>({...c,i})).sort((a,z)=>z.pts-a.pts||a.i-z.i).forEach(c=>{const t=b.reduce((m,x)=>x.pts<m.pts||(x.pts===m.pts&&x.list.length<m.list.length)?x:m);t.list.push(c);t.pts+=c.pts});return b}
+const turn=(person,week,n)=>(person+week)%n;
+function build(o){const notes=[],lost=new Set(),pap=PAPER[o.paper]||PAPER.a4;let people=String(o.people||'').split(/\n/).map(x=>clean(x,lost).slice(0,24)).filter(Boolean),chores=parseChores(o.chores,lost);
+ if(!people.length)return{error:'Add at least one person, one name per line.'};if(!chores.length)return{error:'Add at least one chore, one per line.'};
+ if(people.length>10){people=people.slice(0,10);notes.push('Only the first 10 people are used.')}if(chores.length>40){chores=chores.slice(0,40);notes.push('Only the first 40 chores are used.')}
+ const n=people.length,weeks=Math.round(num(o.weeks,n,1,26,'Weeks',notes)),start=parseDate(o.start),B=bundles(chores,n),M=10,title=clean(o.title,lost)||'Chore chart';
+ const plan=Array.from({length:weeks},(_,w)=>people.map((_,i)=>B[turn(i,w,n)])),totals=people.map((_,i)=>Math.round(plan.reduce((a,w)=>a+w[i].pts,0)*100)/100);
+ const wk=w=>start?`${dayMonth(addDays(start,w*7))} – ${dayMonth(addDays(start,w*7+6))}`:'';
+ let W,H;const pages=[];
+ if(o.layout==='week'){[W,H]=pap;const dn=Array.from({length:7},(_,k)=>DAYS[((start?start.getUTCDay():1)+k)%7]),cw=11,nx=W-M-7*cw;
+  for(let w=0;w<weeks;w++){let p,y;const open=()=>{p=[];pages.push(p);p.push(text(M,M+6,clip(title,18,W-2*M-50,true),18,{b:1}),text(W-M,M+6,`Week ${w+1}${wk(w)?'  ·  '+wk(w):''}`,10,{a:'r'}));y=M+12};open();
+   const total=plan[w].reduce((a,b)=>a+Math.max(1,b.list.length)*8+12,0),rh=total>H-M-y?8:Math.min(11,8+(H-M-y-total)/Math.max(1,chores.length+n));
+   people.forEach((nm,i)=>{const b=plan[w][i];if(y+9+rh>H-M)open();const head=()=>{p.push(rect(M,y,W-2*M,8,{fill:TINT[i]}),text(M+2,y+5.6,nm,12,{b:1}));dn.forEach((d,k)=>p.push(text(nx+cw*(k+.5),y+5.4,d,8,{a:'c'})));y+=8};head();
+    if(!b.list.length){p.push(text(M+2,y+rh/2+1.4,'Week off',10,{c:'#555555'}));y+=rh}
+    b.list.forEach(c=>{if(y+rh>H-M){open();head()}const s=fitSize(c.name,nx-M-4,11,7);p.push(text(M+2,y+rh/2+1.4,clip(c.name,s,nx-M-4),s));for(let k=0;k<7;k++)p.push(rect(nx+cw*(k+.5)-2.6,y+rh/2-2.6,5.2,5.2,{stroke:'#333333',sw:.3}));p.push(line(M,y+rh,W-M,y+rh,.12,'#bbbbbb'));y+=rh});y+=4})}}
+ else{[H,W]=pap;const lw=32,cw=(W-2*M-lw)/n,top=M+21,room=H-M-top;let pt,hs;
+  const size=s=>plan.map(wkp=>Math.max(13,...wkp.map(b=>b.list.reduce((a,c)=>a+wrap(c.name,s,cw-8.5).length*s*.43+.9,0)+5)));
+  for(pt=12;pt>=8;pt-=.5){hs=size(pt);if(hs.reduce((a,b)=>a+b,0)<=room)break}if(pt<8){pt=9;hs=size(9);while(Math.max(...hs)>room&&pt>4)hs=size(pt-=.5)}
+  const sum=hs.reduce((a,b)=>a+b,0);if(sum<room){const add=Math.min(18,(room-sum)/weeks);hs=hs.map(h=>h+add)}
+  let p,y;const open=()=>{p=[];pages.push(p);p.push(text(M,M+7,clip(title,20,W-2*M-70,true),20,{b:1}),text(W-M,M+7,`Swap on ${start?DAYS[start.getUTCDay()]:'the same day each week'}. Tick when done.`,9,{a:'r',c:'#444444'}));
+   people.forEach((nm,i)=>{const s=fitSize(nm,cw-4,13,6,true);p.push(rect(M+lw+cw*i,M+12,cw,9,{fill:TINT[i],stroke:'#333333'}),text(M+lw+cw*(i+.5),M+18.2,clip(nm,s,cw-3,true),s,{b:1,a:'c'}))});y=top};open();
+  plan.forEach((wkp,w)=>{if(y+hs[w]>H-M+.01)open();p.push(rect(M,y,lw,hs[w],{stroke:'#333333'}),text(M+2,y+6,`Week ${w+1}`,12,{b:1}));if(start)p.push(text(M+2,y+10.5,wk(w),8));
+   wkp.forEach((b,i)=>{const x=M+lw+cw*i;p.push(rect(x,y,cw,hs[w],{stroke:'#333333'}));let yy=y+2.5;if(!b.list.length)p.push(text(x+2.5,y+6.5,'Week off',pt,{c:'#555555'}));
+    b.list.forEach(c=>{const lh=pt*.43;p.push(rect(x+2.2,yy+lh*.15,2.9,2.9,{stroke:'#333333',sw:.25}));wrap(c.name,pt,cw-8.5).forEach(l=>{p.push(text(x+6.5,yy+lh*.78,l,pt));yy+=lh});yy+=.9})});y+=hs[w]})}
+ const lo=Math.min(...totals),hi=Math.max(...totals),even=weeks%n===0;
+ return{W,H,pages,notes,lost,plan,people,totals,even,stats:even?`Even: after ${weeks} weeks everyone has done every job ${weeks/n===1?'once':weeks/n+' times'} (${lo} effort points each).`:`After ${weeks} week${weeks>1?'s':''}, totals run from ${lo} to ${hi} points. It evens out every ${n} weeks.`,file:'chore-chart',title}}
+/*CORE-END*/
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let job=null,cur=0;
+function showSheet(){cur=Math.max(0,Math.min(cur,job.pages.length-1));$('#sheet').innerHTML=toSVG(job.pages[cur],job.W,job.H,`Preview of sheet ${cur+1}`);
+ $('#pageno').textContent=`Sheet ${cur+1} of ${job.pages.length}`;$('#prev').disabled=!cur;$('#next').disabled=cur>=job.pages.length-1;$('#pager').hidden=job.pages.length<2}
+function run(){const r=build(read());const bad=!!r.error;$('#dl').disabled=bad;$('#sheet').style.opacity=bad?.3:1;
+ $('#msg').textContent=bad?r.error:[...(r.notes||[]),r.lost&&r.lost.size?`The PDF font has no ${[...r.lost].slice(0,6).join(' ')}, so it prints as "?".`:''].filter(Boolean).join(' ');
+ $('#msg').hidden=!$('#msg').textContent;if(bad){$('#stats').textContent='';return}job=r;$('#stats').textContent=r.stats;showSheet();if(typeof after==='function')after(r)}
+function boot(){const us=/^en-(US|CA)$|^es-(US|MX)$/.test(navigator.language||'');$('#paper').value=us?'letter':'a4';
+ $('#f').addEventListener('input',run);$('#f').addEventListener('submit',e=>e.preventDefault());
+ $('#prev').onclick=()=>{cur--;showSheet()};$('#next').onclick=()=>{cur++;showSheet()};
+ $('#dl').onclick=()=>{try{toPDF(window.jspdf.jsPDF,job).save(job.file+'.pdf')}catch(e){$('#msg').hidden=false;$('#msg').textContent='The PDF could not be made: '+e.message}};run()}
+function nextMonday(){const d=new Date();d.setDate(d.getDate()+(8-d.getDay())%7);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+const read=()=>({paper:$('#paper').value,people:$('#people').value,chores:$('#chores').value,weeks:$('#weeks').value,start:$('#start').value,layout:$('#layout').value,title:$('#title').value});$('#start').value=nextMonday();
+boot();
+</script>
+</body>
+</html>

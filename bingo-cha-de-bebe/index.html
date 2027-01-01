@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo de chá de bebê: cartelas para imprimir e sorteio no celular</title>
+<meta name="description" content="Faça cartelas numeradas com as suas palavras, sorteie no celular e confira quem ganhou digitando só o número da cartela. Grátis, sem cadastro.">
+<link rel="canonical" href="https://gabemanfroi.github.io/bingo-cha-de-bebe/">
+<meta name="theme-color" content="#c81d4e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23c81d4e'/%3E%3Ccircle cx='16' cy='16' r='8' fill='white'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#2b1020;font:17px/1.5 Futura,"Century Gothic","Trebuchet MS",Roboto,sans-serif}
+.m{max-width:980px;margin:auto;padding:0 16px}
+header{background:#c81d4e;color:#fff;padding:16px 0 0}
+h1{font-size:clamp(1.6rem,6.5vw,2.7rem);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+header p{margin:0 0 14px;max-width:54ch}
+.abas{display:flex;gap:6px}
+.abas button{flex:1;max-width:240px;background:#8f1036;color:#fff;border-radius:14px 14px 0 0;padding:13px 8px}
+.abas button[aria-selected=true]{background:#fff;color:#8f1036}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;background:#c81d4e;color:#fff;padding:12px 20px;min-height:44px;cursor:pointer}
+button.leve{background:#fbe3ea;color:#8f1036}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #1667c7;outline-offset:2px}
+.painel{padding:18px 0}
+.g{display:grid;gap:20px}@media(min-width:780px){.g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+label{display:block;font-weight:700;margin-bottom:12px}
+input,select,textarea{display:block;width:100%;font:inherit;font-weight:400;color:#2b1020;background:#fff;border:2px solid #b98a9b;border-radius:10px;padding:10px;margin-top:4px;min-height:46px}
+.tres{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dica{font-size:.9rem;color:#6b3c50;margin:-4px 0 12px}
+.erro{color:#a30021;font-weight:700}
+.bts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.cartela{border:3px solid #c81d4e;border-radius:14px;overflow:hidden;background:#fff;break-inside:avoid}
+.cartela .t{background:#c81d4e;color:#fff;display:flex;justify-content:space-between;gap:8px;padding:7px 12px;font-weight:700}
+.cartela .t span:first-child{overflow-wrap:anywhere}.cartela .t span:last-child{white-space:nowrap}
+.cartela .q{display:grid;gap:0}
+.cartela .q div{border:1px solid #e3aebf;display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:1;padding:3px;line-height:1.08;hyphens:auto;overflow-wrap:anywhere;font-size:var(--fs,.9rem);min-width:0}
+.cartela .q .livre{background:#fbe3ea;font-weight:700;color:#8f1036}
+.cartela .q .sim{background:#ffd84d;font-weight:700}
+.cartela .p{font-size:.75rem;padding:4px 12px;color:#6b3c50}
+#impressao{display:none}
+.bola{width:min(82vw,340px);aspect-ratio:1;border-radius:50%;background:#c81d4e;margin:6px auto 14px;display:grid;place-items:center}
+.bola div{width:74%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-weight:700;font-size:clamp(1.3rem,6.4vw,1.9rem);line-height:1.1;padding:12px;overflow-wrap:anywhere}
+.centro{text-align:center}
+.saiu{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:8px 0;list-style:none}
+.saiu li{background:#fbe3ea;border-radius:999px;padding:4px 12px;font-size:.95rem}
+.linha{display:flex;gap:8px;align-items:flex-end}.linha label{flex:1;margin:0}
+#veredito{font-size:1.2rem;font-weight:700;margin:12px 0}
+.texto{max-width:66ch}h2{font-size:1.4rem;line-height:1.2;margin:26px 0 6px}h3{font-size:1.06rem;margin:14px 0 0}.texto p{margin:4px 0 8px}
+a{color:#8f1036}footer{padding:12px 0 28px}footer .m{display:flex;flex-wrap:wrap;gap:8px 24px}
+[hidden]{display:none!important}
+@page{size:A4 portrait;margin:9mm}
+@media print{
+ body>*:not(#impressao){display:none!important}
+ #impressao{display:block}
+ .pg{display:grid;gap:7mm;break-after:page;height:277mm;align-content:start}.pg:last-child{break-after:auto}
+ .pg.c4{grid-template-columns:1fr 1fr}.pg.c2{justify-content:center;grid-template-columns:118mm}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header><div class="m"><h1>Bingo de chá de bebê</h1><p>Imprima cartelas com as suas palavras e sorteie pelo celular. Alguém gritou bingo? Digite o número da cartela e veja se ganhou.</p>
+<div class="abas" role="tablist"><button role="tab" id="a1" aria-controls="p1" aria-selected="true">1. Cartelas</button><button role="tab" id="a2" aria-controls="p2" aria-selected="false">2. Sortear</button></div></div></header>
+<main class="m">
+<section class="painel" id="p1" role="tabpanel" aria-labelledby="a1"><div class="g">
+<div><div id="previa"></div><p class="erro" id="erro" role="status"></p>
+<div class="bts"><button id="imprimir">Imprimir cartelas</button><button class="leve" id="outras">Embaralhar de novo</button></div>
+<p class="dica" id="folhas" style="margin-top:0"></p></div>
+<div>
+<label>Título<input id="tit" maxlength="40" value="Chá da Helena"></label>
+<div class="tres"><label>Cartelas<input id="n" inputmode="numeric" value="20"></label><label>Casas<select id="lado"><option value="3">3 × 3, rápido</option><option value="4" selected>4 × 4</option><option value="5">5 × 5, longo</option></select></label>
+<label>Ganha quem fechar<select id="modo"><option value="linha">Uma linha</option><option value="cheia">A cartela toda</option></select></label><label>Por folha A4<select id="por"><option value="4">4 cartelas</option><option value="2">2 cartelas</option></select></label></div>
+<label>Palavras, uma por linha<textarea id="pal" rows="9" spellcheck="false"></textarea></label>
+<p class="dica">Troque pelas suas: presentes da lista, apelidos, lugares do casal.</p>
+<label style="display:flex;gap:10px;align-items:center;font-weight:400"><input type="checkbox" id="branco" style="width:24px;min-height:24px;margin:0;flex:none">Imprimir em branco, para cada convidado escrever os presentes que acha que vão chegar</label>
+</div></div></section>
+
+<section class="painel" id="p2" role="tabpanel" aria-labelledby="a2" hidden><div class="g">
+<div class="centro"><p style="margin:0">Jogo <b id="cod"></b>. O mesmo código está impresso nas cartelas.</p>
+<div class="bola"><div id="bola" aria-live="assertive">Pronto?</div></div>
+<button id="sortear" style="font-size:1.2rem;padding:16px 30px">Sortear palavra</button>
+<p id="cont" style="margin:10px 0"></p></div>
+<div>
+<div class="linha"><label>Conferir a cartela nº<input id="num" inputmode="numeric" placeholder="ex.: 7"></label><button id="conf">Conferir</button></div>
+<p id="veredito" role="status"></p><div id="vista"></div>
+<h2 style="margin-top:14px">Já saíram</h2><ul class="saiu" id="saiu"></ul>
+<div class="bts"><button class="leve" id="quem">Alguma cartela já ganhou?</button><button class="leve" id="desf">Desfazer a última</button><button class="leve" id="zera">Nova rodada</button><button class="leve" id="link">Copiar link deste jogo</button></div>
+<p id="msg" role="status"></p></div>
+</div></section>
+
+<div class="texto">
+<h2>Como funciona a conferência</h2>
+<p>As cartelas são montadas a partir de um código. O sorteio usa o mesmo código, então a página sabe o que está escrito em cada número. Ao conferir, ela marca o que já saiu e procura uma linha, coluna ou diagonal completa, ou a cartela toda.</p>
+<h2>Exemplo resolvido</h2>
+<p>Com 20 cartelas de 4 × 4 e 4 por folha, são 20 ÷ 4 = 5 folhas A4. Cada cartela usa 16 das 30 palavras da lista. Com 16 casas, a lista precisa de pelo menos 16 palavras; com mais palavras, as cartelas ficam mais diferentes entre si e a rodada dura mais.</p>
+<h2>Dúvidas</h2>
+<h3>Imprimi no computador. Como sorteio no celular?</h3><p>Na aba “Sortear”, toque em “Copiar link deste jogo” e mande para o seu celular. Confira se o código é igual ao das cartelas.</p>
+<h3>Mudei uma palavra depois de imprimir. Tem problema?</h3><p>Tem. Mudar palavras, quantidade de casas ou embaralhar cria outro jogo, com outro código. Imprima de novo ou abra o link que você copiou antes.</p>
+<h3>Duas pessoas podem ganhar juntas?</h3><p>Podem. O botão “Alguma cartela já ganhou?” mostra todos os números que fecharam, para ninguém ficar sem prêmio.</p>
+</div></main>
+<footer><div class="m"><a href="/">Mais ferramentas grátis</a></div></footer>
+<div id="impressao"></div>
+<script id="calc">
+function palavras(t){var v={};return String(t||'').split(/\r?\n/).map(function(x){return x.replace(/\s+/g,' ').trim().slice(0,40);}).filter(function(x){var k=x.toLocaleLowerCase('pt-BR');if(!x||v[k])return false;v[k]=1;return true;}).slice(0,200);}
+function quantas(v){var n=Math.floor(Number(String(v==null?'':v).trim().replace(',','.')));return isFinite(n)&&n>0?Math.min(n,200):0;}
+function gerador(s){s=s>>>0;return function(){s=s+0x6D2B79F5>>>0;var t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;};}
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0;}
+function codigo(g){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',h=hash([g.s,g.l,g.p.join('\n')].join('|')),o='';for(var i=0;i<5;i++){o+=a[h%32];h=Math.floor(h/32);}return o;}
+function cartelas(p,lado,n,semente){
+  var casas=lado*lado,out=[],vistos={};if(p.length<casas)return out;
+  for(var c=0;c<n;c++){var r=gerador((semente>>>0)+Math.imul(c+1,2654435761)),carta,k,tent=0;
+    do{var a=p.map(function(_,i){return i;});for(var i=0;i<casas;i++){var j=i+Math.floor(r()*(a.length-i)),x=a[i];a[i]=a[j];a[j]=x;}carta=a.slice(0,casas);
+      k=p.length>casas?carta.slice().sort(function(x,y){return x-y;}).join():carta.join();}while(vistos[k]&&++tent<60);
+    vistos[k]=1;out.push(carta);}
+  return out;
+}
+function linhas(l){var o=[],d1=[],d2=[];for(var i=0;i<l;i++){var a=[],b=[];for(var j=0;j<l;j++){a.push(i*l+j);b.push(j*l+i);}o.push(a,b);d1.push(i*l+i);d2.push(i*l+l-1-i);}o.push(d1,d2);return o;}
+function confere(carta,saiu,lado,modo){
+  var s={};saiu.forEach(function(i){s[i]=1;});var m=carta.map(function(i){return !!s[i];});
+  if(modo==='cheia'){var f=m.filter(function(x){return !x;}).length;return {ganhou:!f,falta:f,marcadas:m};}
+  var menor=lado;linhas(lado).forEach(function(l){var q=l.filter(function(i){return !m[i];}).length;if(q<menor)menor=q;});return {ganhou:!menor,falta:menor,marcadas:m};
+}
+function vencedoras(cs,saiu,lado,modo){var o=[];cs.forEach(function(c,i){if(confere(c,saiu,lado,modo).ganhou)o.push(i+1);});return o;}
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},CH='bingo-cha-v1';
+var EX='Fralda\nMamadeira\nChupeta\nBody\nBerço\nCarrinho\nBanheira\nNaninha\nMeia\nTouca\nBabador\nManta\nMóbile\nMordedor\nTrocador\nChocalho\nSapatinho\nToalha\nUrsinho\nCueiro\nMacacão\nAlmofada\nMosquiteiro\nFotografia\nCegonha\nCanção de ninar\nPrimeiro banho\nMadrugada\nColo de vó\nPasseio';
+var G={t:$('tit').value,p:palavras(EX),n:20,l:4,m:'linha',q:4,s:20270,b:false,d:[]},C=[];
+function dec(h){try{var b=atob(h.replace(/-/g,'+').replace(/_/g,'/'));return JSON.parse(decodeURIComponent(escape(b)));}catch(e){return null;}}
+function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function valida(o){if(!o||!Array.isArray(o.p))return null;var l=[3,4,5].indexOf(+o.l)>=0?+o.l:4,p=palavras(o.p.join('\n'));return {t:String(o.t||'').slice(0,40),p:p,n:quantas(o.n)||20,l:l,m:o.m==='cheia'?'cheia':'linha',q:+o.q===2?2:4,s:(+o.s||1)>>>0,b:!!o.b,d:Array.isArray(o.d)?o.d.filter(function(i){return Number.isInteger(i)&&i>=0&&i<p.length;}):[]};}
+function salvo(){try{return valida(JSON.parse(localStorage.getItem(CH)));}catch(e){return null;}}
+function salva(){try{localStorage.setItem(CH,JSON.stringify(G));}catch(e){}}
+var abriu=false;
+(function(){var h=location.hash.match(/^#j=(.+)/),a=h&&valida(dec(h[1])),b=salvo();if(a){abriu=true;if(b&&codigo(a)===codigo(b))a.d=b.d;G=a;history.replaceState(null,'',location.pathname+location.search);}else if(b)G=b;})();
+function campos(){$('tit').value=G.t;$('n').value=G.n;$('lado').value=G.l;$('modo').value=G.m;$('por').value=G.q;$('pal').value=G.p.join('\n');$('branco').checked=G.b;}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function carta(i,marc,branco){
+  var d=el('div','cartela'),t=el('div','t');t.append(el('span','',G.t||'Bingo'),el('span','',branco?'Bingo dos presentes':'nº '+(i+1)));d.append(t);
+  var q=el('div','q');q.style.gridTemplateColumns='repeat('+G.l+',minmax(0,1fr))';
+  for(var k=0;k<G.l*G.l;k++){var w=branco?'':G.p[C[i][k]],c=el('div',marc&&marc[k]?'sim':'',w),maior=w.split(' ').reduce(function(a,b){return Math.max(a,b.length);},0);
+    c.style.setProperty('--fs',Math.min(1,({3:12,4:8.6,5:6.8}[G.l])/Math.max(maior,7)).toFixed(2)+'rem');q.append(c);}
+  d.append(q);d.append(el('div','p',branco?'Nome:':'Jogo '+codigo(G)+' · ganha com '+(G.m==='linha'?'linha, coluna ou diagonal':'a cartela toda')));return d;}
+function monta(){
+  C=cartelas(G.p,G.l,G.n,G.s);var ok=G.b||C.length>0,pv=$('previa');pv.textContent='';
+  $('erro').textContent=!G.n?'Digite quantas cartelas você quer.':ok?'':'A lista tem '+G.p.length+' palavras. Para '+G.l+' × '+G.l+' são pelo menos '+G.l*G.l+'.';
+  if(G.n&&ok)pv.append(carta(0,null,G.b));
+  var fo=Math.ceil(G.n/G.q);$('folhas').textContent=ok&&G.n?G.n+(G.n>1?' cartelas':' cartela')+' em '+fo+(fo>1?' folhas A4':' folha A4')+'. Até 200 por jogo.':'';
+  $('imprimir').disabled=!(G.n&&ok);$('outras').disabled=G.b;$('cod').textContent=codigo(G);joga();salva();}
+function joga(){
+  var d=G.d,f=G.p.length-d.length;$('bola').textContent=d.length?G.p[d[d.length-1]]:'Pronto?';$('cont').textContent=d.length+' de '+G.p.length+' palavras já saíram';
+  $('sortear').disabled=!f||!C.length;$('sortear').textContent=!C.length?'Faltam palavras nas cartelas':f?'Sortear palavra':'Acabaram as palavras';$('desf').disabled=!d.length;
+  var u=$('saiu');u.textContent='';d.slice().reverse().forEach(function(i){u.append(el('li','',G.p[i]));});$('veredito').textContent='';$('vista').textContent='';$('msg').textContent='';}
+function muda(reset){if(reset)G.d=[];monta();}
+$('tit').oninput=function(){G.t=this.value;muda();};
+$('n').oninput=function(){G.n=quantas(this.value);muda();};
+$('modo').onchange=function(){G.m=this.value;muda();};$('por').onchange=function(){G.q=+this.value;muda();};$('branco').onchange=function(){G.b=this.checked;muda();};
+$('lado').onchange=function(){G.l=+this.value;muda(true);};
+$('pal').oninput=function(){G.p=palavras(this.value);muda(true);};
+$('outras').onclick=function(){if(G.d.length&&!confirm('Isso cria outro jogo e apaga o sorteio em andamento. Continuar?'))return;G.s=Math.floor(Math.random()*4294967295);muda(true);};
+function imprime(){var p=$('impressao');p.textContent='';for(var i=0;i<G.n;i+=G.q){var g=el('div','pg c'+G.q);for(var k=i;k<Math.min(G.n,i+G.q);k++)g.append(carta(k,null,G.b));p.append(g);}}
+addEventListener('beforeprint',imprime);$('imprimir').onclick=function(){imprime();print();};
+$('sortear').onclick=function(){var r=[];G.p.forEach(function(_,i){if(G.d.indexOf(i)<0)r.push(i);});if(!r.length)return;G.d.push(r[Math.floor(Math.random()*r.length)]);joga();salva();};
+$('desf').onclick=function(){G.d.pop();joga();salva();};
+$('zera').onclick=function(){if(G.d.length&&!confirm('Apagar as palavras sorteadas e começar outra rodada com as mesmas cartelas?'))return;G.d=[];joga();salva();};
+function conf(){var n=Number($('num').value.trim()),v=$('veredito');$('vista').textContent='';
+  if(!Number.isInteger(n)||n<1||n>C.length){v.textContent=C.length?'Digite um número de 1 a '+C.length+'.':'Este jogo ainda não tem cartelas.';return;}
+  var r=confere(C[n-1],G.d,G.l,G.m);v.textContent=r.ganhou?'Bingo! A cartela '+n+' ganhou.':'Ainda não. Falta'+(r.falta>1?'m '+r.falta+' palavras':' 1 palavra')+' para a cartela '+n+'.';$('vista').append(carta(n-1,r.marcadas));}
+$('conf').onclick=conf;$('num').onkeydown=function(e){if(e.key==='Enter')conf();};
+$('quem').onclick=function(){var w=vencedoras(C,G.d,G.l,G.m);$('msg').textContent=w.length?'Já fecharam: nº '+w.join(', ')+'.':'Nenhuma cartela fechou ainda.';};
+$('link').onclick=function(){var o=Object.assign({},G,{d:[]}),t=location.href.split('#')[0]+'#j='+enc(o);function velho(){var a=el('textarea');a.value=t;document.body.append(a);a.select();var r=document.execCommand('copy');a.remove();$('msg').textContent=r?'Link copiado.':'Não deu para copiar neste navegador.';}
+  if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(t).then(function(){$('msg').textContent='Link copiado. Ele leva as palavras e as cartelas, não o que já saiu.';},velho);else velho();};
+function aba(i){[1,2].forEach(function(k){$('a'+k).setAttribute('aria-selected',k===i);$('p'+k).hidden=k!==i;});}
+$('a1').onclick=function(){aba(1);};$('a2').onclick=function(){aba(2);};
+addEventListener('hashchange',function(){if(/^#j=/.test(location.hash))location.reload();});
+campos();monta();if(abriu||G.d.length)aba(2);
+})();
+</script>
+</body></html>
