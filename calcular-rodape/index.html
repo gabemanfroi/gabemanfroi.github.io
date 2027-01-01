@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular rodapé: quantas barras e o corte de cada uma</title>
+<meta name="description" content="Digite as paredes e as portas. Veja quantas barras de rodapé ou moldura de gesso comprar e qual pedaço sai de cada barra. Grátis.">
+<link rel="canonical" href="https://gabemanfroi.github.io/calcular-rodape/">
+<meta property="og:title" content="Calcular rodapé: quantas barras e o corte de cada uma">
+<meta property="og:description" content="Digite as paredes e as portas. Veja quantas barras de rodapé ou moldura de gesso comprar e qual pedaço sai de cada barra. Grátis.">
+<meta name="theme-color" content="#ffd21f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23ffd21f%22%20d%3D%22M0%200h32v32H0z%22%2F%3E%3Cpath%20stroke%3D%22%23111%22%20stroke-width%3D%223%22%20d%3D%22M4%2032V16M12%2032V22M20%2032V16M28%2032V22%22%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;line-height:1.5;font-size:16px}
+main,.topo>div,footer{max-width:1040px;margin:auto;padding-left:16px;padding-right:16px}
+h1{line-height:1.08;margin:0;text-wrap:balance}h2{line-height:1.2;text-wrap:balance}p{margin:.5em 0}
+form{display:block}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-items:end}.g .t{grid-column:1/-1}
+label{display:block;font-size:14px;line-height:1.25}input,select{display:block;width:100%;min-width:0;height:44px;margin-top:4px;padding:0 10px;font:inherit;font-size:17px;border:1px solid;border-radius:0}
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}legend{padding:0;font-weight:700;margin-bottom:6px}
+.nota{font-size:14px}.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:1px solid;cursor:pointer}
+svg{display:block;width:100%;height:auto}[hidden]{display:none!important}:focus-visible{outline:3px solid;outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid;vertical-align:top}
+.duas{display:grid;gap:22px}.texto{max-width:680px;padding-top:12px}.texto h3{margin:1.2em 0 .2em;font-size:17px}#erro{padding:12px;font-weight:700}footer{padding-top:24px;padding-bottom:40px;font-size:15px}
+.grande{font-size:30px;line-height:1.1;font-weight:800;margin:0}footer a{display:inline-block;padding:10px 12px 10px 0}
+#barra{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:13px 16px calc(13px + env(safe-area-inset-bottom));background:#111;color:#fff;font-weight:700;text-decoration:none;display:flex;justify-content:space-between;gap:12px}#barra span{white-space:nowrap;text-decoration:underline}#res{scroll-margin-top:12px}@media(max-width:799px){body{padding-bottom:50px}}
+@media(min-width:800px){#barra{display:none!important}.duas{grid-template-columns:350px minmax(0,1fr);gap:40px;align-items:start}}
+@media print{#barra,form,.acoes,.texto,footer,.sub{display:none!important}.duas{display:block}body,.topo{background:#fff!important;color:#000!important}h1{color:#000!important;background:none!important;font-size:22px!important;padding:0!important}svg{max-height:11cm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+body{background:#fff;color:#111;font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif}.topo{background:#ffd21f;padding:20px 0 34px;margin-bottom:20px;position:relative}.topo:after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 60px),repeating-linear-gradient(90deg,#111 0 1px,transparent 1px 12px) 0 10px/auto 12px no-repeat}h1{font-size:clamp(32px,6vw,54px);font-weight:800;letter-spacing:-.01em}input,select{background:#fff;border:2px solid #111}button{background:#111;color:#ffd21f;border-color:#111}#imprimir,#mais{background:#fff;color:#111;border:2px solid #111}#erro{background:#111;color:#fff}.par{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 8px;padding:8px 0;border-top:2px solid #111;align-items:end}.par b{grid-column:1/-1}.par label{font-size:13px}td,th{border-color:#bbb}.barra{margin:0 0 14px}.barra p{margin:0 0 3px;font-size:15px}.tira{display:flex;height:38px;border:2px solid #111;background:repeating-linear-gradient(135deg,#fff 0 5px,#ddd 5px 7px)}.tira i{font-style:normal;font-weight:700;font-size:13px;background:#ffd21f;border-right:2px solid #111;overflow:hidden;display:flex;align-items:center;justify-content:center;white-space:nowrap}a{color:#111}
+</style>
+</head>
+<body>
+<header class="topo"><div><h1>Calcular rodapé barra por barra</h1><p class="sub">Diz quantas barras comprar e de qual barra sai o pedaço de cada parede. Serve também para moldura de teto.</p></div></header>
+<main>
+<div class="duas">
+<form id="f" novalidate autocomplete="off"><fieldset><legend>O que vai instalar</legend><div class="g"><label class="t">Peça<select name="tipo"><option value="rodape">Rodapé (para nas portas)</option><option value="moldura">Moldura de teto (passa por cima das portas)</option></select></label><label>Barra vendida (m)<input name="barra" value="2,40" inputmode="decimal"></label><label>Perda por corte (mm)<input name="perda" value="20" inputmode="decimal"></label></div><p class="nota">São exemplos. A perda inclui o disco e o pedaço que some no corte de 45°.</p></fieldset>
+<fieldset><legend>As paredes</legend><div class="par" data-i="1"><b>Parede 1</b><label>Comprimento (m)<input name="p1" value="3,50" inputmode="decimal"></label><label class="porta">Porta: largura (m)<input name="w1" value="" inputmode="decimal"></label><label class="porta">Do canto à porta (m)<input name="d1" value="" inputmode="decimal"></label></div><div class="par" data-i="2"><b>Parede 2</b><label>Comprimento (m)<input name="p2" value="2,80" inputmode="decimal"></label><label class="porta">Porta: largura (m)<input name="w2" value="" inputmode="decimal"></label><label class="porta">Do canto à porta (m)<input name="d2" value="" inputmode="decimal"></label></div><div class="par" data-i="3"><b>Parede 3</b><label>Comprimento (m)<input name="p3" value="3,50" inputmode="decimal"></label><label class="porta">Porta: largura (m)<input name="w3" value="" inputmode="decimal"></label><label class="porta">Do canto à porta (m)<input name="d3" value="" inputmode="decimal"></label></div><div class="par" data-i="4"><b>Parede 4</b><label>Comprimento (m)<input name="p4" value="2,80" inputmode="decimal"></label><label class="porta">Porta: largura (m)<input name="w4" value="0,80" inputmode="decimal"></label><label class="porta">Do canto à porta (m)<input name="d4" value="0,30" inputmode="decimal"></label></div><div class="par" data-i="5"><b>Parede 5</b><label>Comprimento (m)<input name="p5" value="" inputmode="decimal"></label><label class="porta">Porta: largura (m)<input name="w5" value="" inputmode="decimal"></label><label class="porta">Do canto à porta (m)<input name="d5" value="" inputmode="decimal"></label></div><div class="par" data-i="6"><b>Parede 6</b><label>Comprimento (m)<input name="p6" value="" inputmode="decimal"></label><label class="porta">Porta: largura (m)<input name="w6" value="" inputmode="decimal"></label><label class="porta">Do canto à porta (m)<input name="d6" value="" inputmode="decimal"></label></div><div class="par" data-i="7"><b>Parede 7</b><label>Comprimento (m)<input name="p7" value="" inputmode="decimal"></label><label class="porta">Porta: largura (m)<input name="w7" value="" inputmode="decimal"></label><label class="porta">Do canto à porta (m)<input name="d7" value="" inputmode="decimal"></label></div><div class="par" data-i="8"><b>Parede 8</b><label>Comprimento (m)<input name="p8" value="" inputmode="decimal"></label><label class="porta">Porta: largura (m)<input name="w8" value="" inputmode="decimal"></label><label class="porta">Do canto à porta (m)<input name="d8" value="" inputmode="decimal"></label></div><div class="par" data-i="9"><b>Parede 9</b><label>Comprimento (m)<input name="p9" value="" inputmode="decimal"></label><label class="porta">Porta: largura (m)<input name="w9" value="" inputmode="decimal"></label><label class="porta">Do canto à porta (m)<input name="d9" value="" inputmode="decimal"></label></div><div class="par" data-i="10"><b>Parede 10</b><label>Comprimento (m)<input name="p10" value="" inputmode="decimal"></label><label class="porta">Porta: largura (m)<input name="w10" value="" inputmode="decimal"></label><label class="porta">Do canto à porta (m)<input name="d10" value="" inputmode="decimal"></label></div><button type="button" id="mais">Mais uma parede</button><p class="nota">Na porta, meça por fora da guarnição.</p></fieldset></form>
+<section aria-label="Resultado">
+<p id="erro" role="alert" hidden></p>
+<div id="res"><p class="grande" id="total"></p><p id="frase"></p><div id="barras"></div>
+<div class="acoes"><button type="button" id="copiar">Copiar resumo</button><button type="button" id="imprimir">Imprimir ou salvar PDF</button></div>
+<p class="nota" id="copiado" role="status"></p></div>
+</section>
+</div>
+<section class="texto"><h2>Como a conta é feita</h2><p>Cada parede vira um pedaço. A porta divide a parede em dois. Se o pedaço é maior que a barra, entra uma emenda, e a página evita pontas com menos de 30 cm. Depois ela encaixa os pedaços nas barras, contando a perda de cada corte, e procura usar menos barras.</p>
+<h2>Exemplo resolvido</h2><p>Um quarto de 3,50 × 2,80 m com porta de 0,80 m tem 11,80 m de rodapé. Em barras de 2,40 m, 11,80 ÷ 2,40 dá 4,9, e parece que 5 barras bastam. Com os pedaços reais e 2 cm por corte, são 6. A divisão por metro ignora que a sobra precisa caber em alguma parede.</p>
+<h2>Dúvidas</h2><h3>A medida é da ponta longa ou da curta do 45°?</h3><p>Em canto interno, a medida da parede é a ponta longa, a que encosta na parede. Em canto externo, a peça passa da parede pela espessura do rodapé: some essa espessura ao comprimento.</p><h3>Onde deixar a emenda?</h3><p>Onde vai ficar móvel ou atrás da porta. A ordem dos pedaços de uma mesma parede (1a, 1b) pode ser trocada.</p><h3>Compro uma barra a mais?</h3><p>A conta não inclui quebra nem erro de corte. Se a loja não aceita devolução ou o lote pode acabar, decida a reserva antes de fechar a compra.</p></section>
+</main>
+<footer><a href="/">Mais ferramentas grátis</a> <br>O que você digita fica no seu aparelho.</footer>
+<a id="barra" href="#res"><b id="bt"></b><span id="bv">ver resultado</span></a>
+<script id="calc">
+// Números em pt-BR: vírgula ou ponto como decimal
+function num(s){s=String(s==null?'':s).trim().replace(/\s/g,'');if(s==='')return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s)?parseFloat(s):NaN}
+function campo(v,nome,rotulo,min,max,padrao){const n=num(v[nome]);if(n===null){if(padrao!==undefined)return padrao;throw new Aviso('Preencha: '+rotulo+'.')}if(!(n>=min&&n<=max))throw new Aviso(rotulo+': use um número de '+fmt(min,3)+' a '+fmt(max,3)+'.');return n}
+function Aviso(m){this.message=m}
+function fmt(n,c){return n.toLocaleString('pt-BR',{maximumFractionDigits:c===undefined?1:c})}
+function cm(mm){return fmt(mm/10,1)+' cm'}
+function plural(n,um,varios){return fmt(n,0)+' '+(n===1?um:varios)}
+function calcular(v){try{return conta(v)}catch(e){if(e instanceof Aviso)return{erro:e.message};throw e}}
+// Medidas internas em mm
+const MIN=300;
+function dividir(L,B){if(L<=B+.01)return[L];let n=Math.floor(L/B+1e-9),r=L-n*B;const a=Array(n).fill(B);if(r<.5)return a;if(r<MIN&&B>2*MIN){a[n-1]=B-(MIN-r);r=MIN}a.push(r);return a}
+function encaixar(ps,B,k){const cab=B+k+.01,o=ps.map((p,i)=>i).sort((a,b)=>ps[b].mm-ps[a].mm);
+ let melhor=[];for(const i of o){const t=ps[i].mm+k;let alvo=null;for(const b of melhor)if(b.uso+t<=cab&&(!alvo||b.uso>alvo.uso))alvo=b;if(!alvo)melhor.push(alvo={uso:0,ids:[]});alvo.uso+=t;alvo.ids.push(i)}
+ const piso=Math.ceil(ps.reduce((s,p)=>s+p.mm+k,0)/cab-1e-9);let nos=0;
+ if(melhor.length>piso&&ps.length<=24){const bs=[];(function vai(q){if(melhor.length===piso||nos++>150000||bs.length>=melhor.length)return;if(q===o.length){melhor=bs.map(b=>({uso:b.uso,ids:b.ids.slice()}));return}
+  const t=ps[o[q]].mm+k,visto=new Set();for(const b of bs){const u=Math.round(b.uso);if(b.uso+t>cab||visto.has(u))continue;visto.add(u);b.uso+=t;b.ids.push(o[q]);vai(q+1);b.uso-=t;b.ids.pop()}
+  if(bs.length+1<melhor.length){bs.push({uso:t,ids:[o[q]]});vai(q+1);bs.pop()}})(0)}
+ return melhor.map(b=>{const pecas=b.ids.map(i=>ps[i]),soma=pecas.reduce((s,p)=>s+p.mm,0);return{pecas,sobra:Math.max(0,B-soma-k*(pecas.length-1))}})}
+function conta(v){const B=campo(v,'barra','Barra vendida',.3,12)*1000,k=campo(v,'perda','Perda por corte',0,200,0),ps=[];let emendas=0,total=0;
+ for(let i=1;i<=10;i++){if(num(v['p'+i])===null){if(num(v['w'+i])!==null)throw new Aviso('Parede '+i+': falta o comprimento.');continue}
+  const L=campo(v,'p'+i,'Parede '+i,.02,100)*1000;let trechos=[L];
+  if(v.tipo!=='moldura'&&num(v['w'+i])){const w=campo(v,'w'+i,'Porta da parede '+i,0,20)*1000,d=campo(v,'d'+i,'Parede '+i+', do canto à porta',0,100)*1000;if(d+w>L+.5)throw new Aviso('Parede '+i+': a porta passa do fim da parede. Confira as medidas.');trechos=[d,L-d-w]}
+  trechos=trechos.filter(t=>t>=1);let letra=0;const todos=trechos.map(t=>dividir(t,B)),varios=todos.flat().length>1;
+  trechos.forEach((t,q)=>{total+=t;emendas+=todos[q].length-1;for(const mm of todos[q])ps.push({mm,parede:i,nome:i+(varios?String.fromCharCode(97+letra++%26):'')})})}
+ if(!ps.length)throw new Aviso('Preencha pelo menos uma parede.');if(ps.length>400)throw new Aviso('São pedaços demais. Divida em cômodos.');
+ const barras=encaixar(ps,B,k);return{B,barras,pecas:ps,emendas,total,simples:Math.ceil(total/B-1e-9)}}
+</script>
+<script>
+let abertas=4;
+function ajusta(v){for(let i=1;i<=10;i++)if(v['p'+i])abertas=Math.max(abertas,i);document.querySelectorAll('.par').forEach(e=>e.hidden=+e.dataset.i>abertas);document.querySelectorAll('.porta').forEach(e=>e.hidden=v.tipo==='moldura');document.getElementById('mais').hidden=abertas>=10}
+document.getElementById('mais').onclick=()=>{abertas=Math.min(10,abertas+1);pinta();document.getElementById('f').elements['p'+abertas].focus()};
+function mostra(r,v){const m=x=>fmt(x/1000,3)+' m';$('total').textContent='Comprar '+plural(r.barras.length,'barra','barras');
+$('frase').textContent='São '+fmt(r.total/1000,2)+' m instalados em '+plural(r.pecas.length,'pedaço','pedaços')+(r.emendas?', com '+plural(r.emendas,'emenda','emendas')+' no meio de parede':', sem emenda no meio de parede')+'.'+(r.barras.length>r.simples?' Dividir só os metros daria '+r.simples+', mas as sobras não encaixam nas paredes com essas emendas.':'');
+$('barras').innerHTML=r.barras.map((b,i)=>'<div class="barra"><p><b>Barra '+(i+1)+':</b> '+b.pecas.map(p=>'parede '+p.nome+' com '+m(p.mm)).join(' + ')+(b.sobra>=1?'. Sobra '+m(b.sobra):'')+'</p><div class="tira" aria-hidden="true">'+b.pecas.map(p=>'<i style="width:'+(p.mm/r.B*100).toFixed(2)+'%">'+p.nome+'</i>').join('')+'</div></div>').join('');
+return 'Comprar '+plural(r.barras.length,'barra','barras')+' de '+v.barra+' m.\n'+r.barras.map((b,i)=>'Barra '+(i+1)+': '+b.pecas.map(p=>'parede '+p.nome+': '+m(p.mm)).join(' + ')).join('\n')}
+const F=document.getElementById('f'),$=id=>document.getElementById(id);
+const ler=()=>{const o={};for(const e of F.elements)if(e.name)o[e.name]=e.value;return o};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let ultimo='';
+function pinta(){const v=ler(),r=calcular(v);if(window.ajusta)ajusta(v);$('erro').hidden=!r.erro;$('erro').textContent=r.erro||'';$('res').hidden=!!r.erro;ultimo='';if(!r.erro)ultimo=mostra(r,v);$('bt').textContent=r.erro||$('total').textContent;$('bv').hidden=!!r.erro}
+try{new URLSearchParams(location.hash.slice(1)).forEach((x,k)=>{const e=F.elements[k];if(e&&e.name)e.value=x.slice(0,40)})}catch(e){}
+F.addEventListener('input',pinta);F.addEventListener('submit',e=>e.preventDefault());
+$('copiar').onclick=async()=>{const t=ultimo+'\n'+location.href.split('#')[0]+'#'+new URLSearchParams(ler());let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('copiado').textContent=ok?'Copiado. Cole na conversa com o cliente ou a loja.':'O navegador não deixou copiar.'};
+$('barra').onclick=e=>{e.preventDefault();if(!$('res').hidden)$('res').scrollIntoView()};
+if(window.IntersectionObserver)new IntersectionObserver(e=>{$('barra').hidden=e[0].isIntersecting||e[0].boundingClientRect.top<0}).observe($('total'));
+$('imprimir').onclick=()=>print();
+pinta();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcular grama em terreno irregular: m², placas e pedrisco</title>
+<meta name="description" content="Terreno torto? Meça os quatro lados e uma diagonal com a trena. Veja a área real, quantas placas de grama e quantos sacos de pedrisco. Grátis.">
+<link rel="canonical" href="https://gabemanfroi.github.io/calcular-grama-terreno-irregular/">
+<meta property="og:title" content="Calcular grama em terreno irregular: m², placas e pedrisco">
+<meta property="og:description" content="Terreno torto? Meça os quatro lados e uma diagonal com a trena. Veja a área real, quantas placas de grama e quantos sacos de pedrisco. Grátis.">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%2314532d%22%20d%3D%22M0%200h32v32H0z%22%2F%3E%3Cpath%20fill%3D%22%23a3d65c%22%20d%3D%22M4%2027%208%206l21%204-4%2018z%22%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;line-height:1.5;font-size:16px}
+main,.topo>div,footer{max-width:1040px;margin:auto;padding-left:16px;padding-right:16px}
+h1{line-height:1.08;margin:0;text-wrap:balance}h2{line-height:1.2;text-wrap:balance}p{margin:.5em 0}
+form{display:block}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-items:end}.g .t{grid-column:1/-1}
+label{display:block;font-size:14px;line-height:1.25}input,select{display:block;width:100%;min-width:0;height:44px;margin-top:4px;padding:0 10px;font:inherit;font-size:17px;border:1px solid;border-radius:0}
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}legend{padding:0;font-weight:700;margin-bottom:6px}
+.nota{font-size:14px}.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:1px solid;cursor:pointer}
+svg{display:block;width:100%;height:auto}[hidden]{display:none!important}:focus-visible{outline:3px solid;outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid;vertical-align:top}
+.duas{display:grid;gap:22px}.texto{max-width:680px;padding-top:12px}.texto h3{margin:1.2em 0 .2em;font-size:17px}#erro{padding:12px;font-weight:700}footer{padding-top:24px;padding-bottom:40px;font-size:15px}
+.grande{font-size:30px;line-height:1.1;font-weight:800;margin:0}footer a{display:inline-block;padding:10px 12px 10px 0}
+#barra{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:13px 16px calc(13px + env(safe-area-inset-bottom));background:#111;color:#fff;font-weight:700;text-decoration:none;display:flex;justify-content:space-between;gap:12px}#barra span{white-space:nowrap;text-decoration:underline}#res{scroll-margin-top:12px}@media(max-width:799px){body{padding-bottom:50px}}
+@media(min-width:800px){#barra{display:none!important}.duas{grid-template-columns:350px minmax(0,1fr);gap:40px;align-items:start}}
+@media print{#barra,form,.acoes,.texto,footer,.sub{display:none!important}.duas{display:block}body,.topo{background:#fff!important;color:#000!important}h1{color:#000!important;background:none!important;font-size:22px!important;padding:0!important}svg{max-height:11cm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+body{background:#eef5dc;color:#12301d;font-family:"Trebuchet MS","Noto Sans",Roboto,sans-serif}.topo{background:#14532d;color:#f3ffd9;padding:24px 0 40px;margin-bottom:8px;clip-path:polygon(0 0,100% 0,100% 78%,62% 100%,0 86%)}h1{font-size:clamp(29px,5.4vw,48px)}input,select{background:#fff;border-color:#587a4f;border-radius:8px;color:inherit}button{background:#14532d;color:#fff;border-color:#14532d;border-radius:22px}#imprimir{background:transparent;color:#14532d}#erro{background:#fff0c2;color:#6b3200;border-radius:8px}td,th{border-color:#b9cf9d}.cant{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:end;border-left:4px solid #8a7a5c;padding-left:10px;margin-bottom:14px}.cant .t{grid-column:1/-1}.grande{color:#14532d}a{color:#14532d}
+</style>
+</head>
+<body>
+<header class="topo"><div><h1>Calcular grama em terreno irregular</h1><p class="sub">Meça os quatro lados e uma diagonal. Sai a área real, sem chute de “largura vezes comprimento”.</p></div></header>
+<main>
+<div class="duas">
+<form id="f" novalidate autocomplete="off"><fieldset><legend>O terreno, na ordem em que você anda em volta</legend><div class="g"><label>Lado 1, frente (m)<input name="l1" value="12" inputmode="decimal"></label><label>Lado 2, direita (m)<input name="l2" value="9,5" inputmode="decimal"></label><label>Lado 3, fundo (m)<input name="l3" value="10" inputmode="decimal"></label><label>Lado 4, esquerda (m)<input name="l4" value="8" inputmode="decimal"></label><label class="t">Diagonal: da frente esquerda ao fundo direito (m)<input name="dg" value="14,6" inputmode="decimal"></label></div><p class="nota">Terreno de três lados: deixe o lado 4 e a diagonal vazios.</p></fieldset>
+<fieldset><legend>Tirar da grama</legend><div class="cant"><label class="t">Área 1 sem grama<select name="t1"><option value="">Nenhuma</option><option value="ret" selected>Retângulo</option><option value="cir">Círculo</option></select></label><label>Largura/diâm. (m)<input name="a1" value="3" inputmode="decimal"></label><label>Comprimento (m)<input name="b1" value="2" inputmode="decimal"></label><label class="t">O que vai nela<select name="c1"><option value="nada">Piso, casa ou canteiro</option><option value="pedra">Pedrisco</option></select></label></div><div class="cant"><label class="t">Área 2 sem grama<select name="t2"><option value="">Nenhuma</option><option value="ret">Retângulo</option><option value="cir" selected>Círculo</option></select></label><label>Largura/diâm. (m)<input name="a2" value="2" inputmode="decimal"></label><label>Comprimento (m)<input name="b2" value="" inputmode="decimal"></label><label class="t">O que vai nela<select name="c2"><option value="nada">Piso, casa ou canteiro</option><option value="pedra" selected>Pedrisco</option></select></label></div><div class="cant"><label class="t">Área 3 sem grama<select name="t3"><option value="">Nenhuma</option><option value="ret">Retângulo</option><option value="cir">Círculo</option></select></label><label>Largura/diâm. (m)<input name="a3" value="" inputmode="decimal"></label><label>Comprimento (m)<input name="b3" value="" inputmode="decimal"></label><label class="t">O que vai nela<select name="c3"><option value="nada">Piso, casa ou canteiro</option><option value="pedra">Pedrisco</option></select></label></div></fieldset>
+<fieldset><legend>A compra</legend><div class="g"><label>Placa: largura (cm)<input name="pl" value="40" inputmode="decimal"></label><label>Placa: compr. (cm)<input name="pc" value="62,5" inputmode="decimal"></label><label>Folga de recorte (%)<input name="folga" value="5" inputmode="decimal"></label><label>Pedrisco: camada (cm)<input name="esp" value="3" inputmode="decimal"></label><label>Pedrisco: kg por m³<input name="dens" value="1500" inputmode="decimal"></label><label>Saco de pedrisco (kg)<input name="saco" value="20" inputmode="decimal"></label></div><p class="nota">Valores de exemplo. Confirme a placa com o gramado e o peso com a loja de pedra.</p></fieldset></form>
+<section aria-label="Resultado">
+<p id="erro" role="alert" hidden></p>
+<div id="res"><div id="des"></div><p class="grande" id="total"></p><p id="frase"></p><table id="tab"></table>
+<div class="acoes"><button type="button" id="copiar">Copiar resumo</button><button type="button" id="imprimir">Imprimir ou salvar PDF</button></div>
+<p class="nota" id="copiado" role="status"></p></div>
+</section>
+</div>
+<section class="texto"><h2>Como a conta é feita</h2><p>A diagonal corta o terreno em dois triângulos. Com três lados, a área de um triângulo fica definida, sem precisar medir ângulo. A página soma os dois, tira o que não leva grama, põe a folga e divide pela área da placa. No pedrisco, multiplica área, camada e peso por m³.</p>
+<h2>Exemplo resolvido</h2><p>Frente 12 m, direita 9,5 m, fundo 10 m, esquerda 8 m e diagonal 14,6 m. O primeiro triângulo (12; 9,5; 14,6) tem 56,76 m² e o segundo (10; 8; 14,6) tem 38,07 m². O terreno soma 94,82 m². Multiplicar a média dos lados daria 96,25 m².</p>
+<h2>Dúvidas</h2><h3>Qual diagonal eu meço?</h3><p>A que vai do canto esquerdo da frente ao canto direito do fundo. Ela precisa passar por dentro do terreno. Se um canto entra para dentro e a linha sai do terreno, comece a contar os lados pelo canto vizinho.</p><h3>Qual o tamanho da placa de grama?</h3><p>O exemplo usa 40 × 62,5 cm, quatro por m². É comum, mas há tapete de 40 × 125 cm e rolos maiores. Pergunte antes de contar placas.</p><h3>Como descubro o peso do pedrisco por m³?</h3><p>Pergunte na loja ou pese um balde de 10 litros cheio, descontando o balde. Os quilos vezes 100 dão o peso por m³. O 1.500 do formulário é só exemplo.</p><p class="nota">Não serve para escritura, divisa ou venda de terreno. Terreno inclinado tem mais superfície: meça com a trena encostada no chão.</p></section>
+</main>
+<footer><a href="/">Mais ferramentas grátis</a> <br>O que você digita fica no seu aparelho.</footer>
+<a id="barra" href="#res"><b id="bt"></b><span id="bv">ver resultado</span></a>
+<script id="calc">
+// Números em pt-BR: vírgula ou ponto como decimal
+function num(s){s=String(s==null?'':s).trim().replace(/\s/g,'');if(s==='')return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s)?parseFloat(s):NaN}
+function campo(v,nome,rotulo,min,max,padrao){const n=num(v[nome]);if(n===null){if(padrao!==undefined)return padrao;throw new Aviso('Preencha: '+rotulo+'.')}if(!(n>=min&&n<=max))throw new Aviso(rotulo+': use um número de '+fmt(min,3)+' a '+fmt(max,3)+'.');return n}
+function Aviso(m){this.message=m}
+function fmt(n,c){return n.toLocaleString('pt-BR',{maximumFractionDigits:c===undefined?1:c})}
+function cm(mm){return fmt(mm/10,1)+' cm'}
+function plural(n,um,varios){return fmt(n,0)+' '+(n===1?um:varios)}
+function calcular(v){try{return conta(v)}catch(e){if(e instanceof Aviso)return{erro:e.message};throw e}}
+// Medidas em m
+function tri(a,b,c){const s=(a+b+c)/2,q=s*(s-a)*(s-b)*(s-c);return q>1e-9?Math.sqrt(q):0}
+function conta(v){const l=[1,2,3].map(i=>campo(v,'l'+i,'Lado '+i,.1,2000)),v4=num(v.l4),vd=num(v.dg);let bruta,pts;
+ if(v4===null&&vd===null){bruta=tri(l[0],l[1],l[2]);if(!bruta)throw new Aviso('Esses três lados não fecham um triângulo. Meça de novo.');
+  const x=(l[0]*l[0]+l[2]*l[2]-l[1]*l[1])/(2*l[0]),y=2*bruta/l[0];pts=[[0,0],[l[0],0],[x,y]]}
+ else{l.push(campo(v,'l4','Lado 4',.1,2000));const lo=Math.max(Math.abs(l[0]-l[1]),Math.abs(l[2]-l[3])),hi=Math.min(l[0]+l[1],l[2]+l[3]);
+  if(lo>=hi)throw new Aviso('Esses quatro lados não fecham. Meça de novo.');
+  if(vd===null)throw new Aviso('Falta a diagonal. Com esses lados ela fica entre '+fmt(lo,2)+' e '+fmt(hi,2)+' m.');
+  const d=campo(v,'dg','Diagonal',.1,4000),a=tri(l[0],l[1],d),b=tri(l[2],l[3],d);if(!a||!b)throw new Aviso('Com esses lados, a diagonal precisa ficar entre '+fmt(lo,2)+' e '+fmt(hi,2)+' m. Meça de novo.');
+  bruta=a+b;const ac=(l[0]*l[0]+d*d-l[1]*l[1])/(2*l[0]*d),t=Math.acos(Math.max(-1,Math.min(1,ac))),u=Math.acos(Math.max(-1,Math.min(1,(l[3]*l[3]+d*d-l[2]*l[2])/(2*l[3]*d))));
+  pts=[[0,0],[l[0],0],[d*Math.cos(t),d*Math.sin(t)],[l[3]*Math.cos(t+u),l[3]*Math.sin(t+u)]]}
+ let fora=0,pedra=0;for(const i of[1,2,3]){const t=v['t'+i];if(!t)continue;const a=campo(v,'a'+i,'Área '+i+', largura ou diâmetro',0,2000),m=t==='cir'?Math.PI*a*a/4:a*campo(v,'b'+i,'Área '+i+', comprimento',0,2000);fora+=m;if(v['c'+i]==='pedra')pedra+=m}
+ if(fora>bruta+1e-9)throw new Aviso('As áreas sem grama somam mais que o terreno. Confira as medidas.');
+ const pa=campo(v,'pl','Largura da placa',5,500)*campo(v,'pc','Comprimento da placa',5,5000)/1e4,f=campo(v,'folga','Folga de recorte',0,100,0),grama=bruta-fora;
+ let kg=0,sacos=0;if(pedra){kg=pedra*campo(v,'esp','Camada de pedrisco',.1,100)/100*campo(v,'dens','Pedrisco, kg por m³',100,4000);sacos=Math.ceil(kg/campo(v,'saco','Saco de pedrisco',.5,2000)-1e-9)}
+ return{bruta,fora,grama,comprar:grama*(1+f/100),placas:Math.ceil(grama*(1+f/100)/pa-1e-6),pedra,kg,sacos,pts,lados:l,chute:l.length===4?(l[0]+l[2])/2*(l[1]+l[3])/2:null}}
+</script>
+<script>
+function ajusta(v){for(const i of[1,2,3]){const t=v['t'+i],f=document.getElementById('f').elements;f['a'+i].parentNode.hidden=f['c'+i].parentNode.hidden=!t;f['b'+i].parentNode.hidden=t!=='ret'}}
+function mostra(r,v){const xs=r.pts.map(p=>p[0]),ys=r.pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),lw=Math.max(...xs)-x0,lh=Math.max(...ys)-y0,e=Math.min(250/lw,250/lh),W=340,H=lh*e+60,P=r.pts.map(p=>[(W-lw*e)/2+(p[0]-x0)*e,H-30-(p[1]-y0)*e]),n=P.length,cx=P.reduce((s,p)=>s+p[0],0)/n,cy=P.reduce((s,p)=>s+p[1],0)/n;
+let t='';P.forEach((p,i)=>{const q=P[(i+1)%n],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,k=Math.hypot(mx-cx,my-cy)||1;t+='<text x="'+(mx+(mx-cx)/k*19).toFixed(1)+'" y="'+(my+(my-cy)/k*16+4).toFixed(1)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#12301d">'+fmt(r.lados[i],2)+'</text><circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4" fill="#8a4b14"/>'});
+$('des').innerHTML='<svg viewBox="0 0 '+W+' '+H.toFixed(0)+'" role="img" aria-label="Formato do terreno em escala"><path d="M'+P.map(p=>p.map(x=>x.toFixed(1)).join(' ')).join('L')+'z" fill="#8fc64a" stroke="#12301d" stroke-width="2"/>'+(n===4?'<path d="M'+P[0].join(' ')+'L'+P[2].join(' ')+'" stroke="#12301d" stroke-dasharray="6 5" stroke-width="1.5"/><text x="'+((P[0][0]+P[2][0])/2)+'" y="'+((P[0][1]+P[2][1])/2-7)+'" font-size="14" text-anchor="middle" font-weight="700" fill="#12301d" stroke="#8fc64a" stroke-width="5" paint-order="stroke">'+esc(v.dg)+'</text>':'')+t+'</svg>';
+$('total').textContent=plural(r.placas,'placa','placas')+' de grama';
+$('frase').textContent='Peça '+fmt(r.comprar,1)+' m² ao fornecedor, já com a folga.'+(r.sacos?' E '+plural(r.sacos,'saco','sacos')+' de pedrisco.':'');
+const l=(a,b)=>'<tr><th>'+a+'</th><td>'+b+'</td></tr>';$('tab').innerHTML=l('Terreno',fmt(r.bruta,2)+' m²')+l('Sem grama',fmt(r.fora,2)+' m²')+l('Grama plantada',fmt(r.grama,2)+' m²')+(r.pedra?l('Pedrisco',fmt(r.pedra,2)+' m², '+fmt(r.kg,0)+' kg'):'')+(r.chute?l('Pela média dos lados',fmt(r.chute,2)+' m² ('+fmt(Math.abs(r.chute-r.bruta),2)+' m² '+(r.chute>=r.bruta?'a mais':'a menos')+')'):'');
+return 'Terreno de '+fmt(r.bruta,2)+' m². Grama: '+fmt(r.grama,2)+' m² plantados, comprar '+fmt(r.comprar,1)+' m² ou '+r.placas+' placas de '+v.pl+' x '+v.pc+' cm.'+(r.sacos?' Pedrisco: '+fmt(r.pedra,2)+' m², '+r.sacos+' sacos de '+v.saco+' kg.':'')}
+const F=document.getElementById('f'),$=id=>document.getElementById(id);
+const ler=()=>{const o={};for(const e of F.elements)if(e.name)o[e.name]=e.value;return o};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let ultimo='';
+function pinta(){const v=ler(),r=calcular(v);if(window.ajusta)ajusta(v);$('erro').hidden=!r.erro;$('erro').textContent=r.erro||'';$('res').hidden=!!r.erro;ultimo='';if(!r.erro)ultimo=mostra(r,v);$('bt').textContent=r.erro||$('total').textContent;$('bv').hidden=!!r.erro}
+try{new URLSearchParams(location.hash.slice(1)).forEach((x,k)=>{const e=F.elements[k];if(e&&e.name)e.value=x.slice(0,40)})}catch(e){}
+F.addEventListener('input',pinta);F.addEventListener('submit',e=>e.preventDefault());
+$('copiar').onclick=async()=>{const t=ultimo+'\n'+location.href.split('#')[0]+'#'+new URLSearchParams(ler());let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('copiado').textContent=ok?'Copiado. Cole na conversa com o cliente ou a loja.':'O navegador não deixou copiar.'};
+$('barra').onclick=e=>{e.preventDefault();if(!$('res').hidden)$('res').scrollIntoView()};
+if(window.IntersectionObserver)new IntersectionObserver(e=>{$('barra').hidden=e[0].isIntersecting||e[0].boundingClientRect.top<0}).observe($('total'));
+$('imprimir').onclick=()=>print();
+pinta();
+</script>
+</body>
+</html>

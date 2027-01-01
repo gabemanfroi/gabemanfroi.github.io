@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paginação de piso: desenho, recortes e quantas peças comprar</title>
+<meta name="description" content="Digite o cômodo e a peça. Veja o desenho do piso, a medida do recorte em cada parede, por onde começar e quantas peças comprar. Grátis.">
+<link rel="canonical" href="https://gabemanfroi.github.io/paginacao-de-piso/">
+<meta property="og:title" content="Paginação de piso: desenho, recortes e quantas peças comprar">
+<meta property="og:description" content="Digite o cômodo e a peça. Veja o desenho do piso, a medida do recorte em cada parede, por onde começar e quantas peças comprar. Grátis.">
+<meta name="theme-color" content="#1f4d46">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%231f4d46%22%20d%3D%22M0%200h32v32H0z%22%2F%3E%3Cpath%20fill%3D%22%23e9b44c%22%20d%3D%22M4%204h11v11H4zM17%2017h11v11H17z%22%2F%3E%3Cpath%20fill%3D%22%23f4efe4%22%20d%3D%22M17%204h11v11H17zM4%2017h11v11H4z%22%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;line-height:1.5;font-size:16px}
+main,.topo>div,footer{max-width:1040px;margin:auto;padding-left:16px;padding-right:16px}
+h1{line-height:1.08;margin:0;text-wrap:balance}h2{line-height:1.2;text-wrap:balance}p{margin:.5em 0}
+form{display:block}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-items:end}.g .t{grid-column:1/-1}
+label{display:block;font-size:14px;line-height:1.25}input,select{display:block;width:100%;min-width:0;height:44px;margin-top:4px;padding:0 10px;font:inherit;font-size:17px;border:1px solid;border-radius:0}
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}legend{padding:0;font-weight:700;margin-bottom:6px}
+.nota{font-size:14px}.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:1px solid;cursor:pointer}
+svg{display:block;width:100%;height:auto}[hidden]{display:none!important}:focus-visible{outline:3px solid;outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid;vertical-align:top}
+.duas{display:grid;gap:22px}.texto{max-width:680px;padding-top:12px}.texto h3{margin:1.2em 0 .2em;font-size:17px}#erro{padding:12px;font-weight:700}footer{padding-top:24px;padding-bottom:40px;font-size:15px}
+.grande{font-size:30px;line-height:1.1;font-weight:800;margin:0}footer a{display:inline-block;padding:10px 12px 10px 0}
+#barra{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:13px 16px calc(13px + env(safe-area-inset-bottom));background:#111;color:#fff;font-weight:700;text-decoration:none;display:flex;justify-content:space-between;gap:12px}#barra span{white-space:nowrap;text-decoration:underline}#res{scroll-margin-top:12px}@media(max-width:799px){body{padding-bottom:50px}}
+@media(min-width:800px){#barra{display:none!important}.duas{grid-template-columns:350px minmax(0,1fr);gap:40px;align-items:start}}
+@media print{#barra,form,.acoes,.texto,footer,.sub{display:none!important}.duas{display:block}body,.topo{background:#fff!important;color:#000!important}h1{color:#000!important;background:none!important;font-size:22px!important;padding:0!important}svg{max-height:11cm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+body{background:#f4efe4;color:#1c2b28;font-family:"Avenir Next","Segoe UI",Roboto,sans-serif}.topo{background:#1f4d46;color:#f4efe4;padding:22px 0 18px;margin-bottom:20px;border-bottom:10px solid #e9b44c}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.02em}input,select{background:#fff;border-color:#6d7f7a;color:inherit}button{background:#1f4d46;color:#fff;border-color:#1f4d46}#imprimir{background:transparent;color:#1f4d46}#erro{background:#ffe1d6;color:#7c2107}td,th{border-color:#c9c2b1}.grande{color:#1f4d46}a{color:#1f4d46}.texto h2{margin-top:1.4em}
+</style>
+</head>
+<body>
+<header class="topo"><div><h1>Paginação de piso com a medida dos recortes</h1><p class="sub">Descubra antes de abrir a caixa se vai sobrar uma tirinha na parede, e por onde começar para isso não acontecer.</p></div></header>
+<main>
+<div class="duas">
+<form id="f" novalidate autocomplete="off"><fieldset><legend>O cômodo</legend><div class="g"><label>Largura (m)<input name="larg" value="3,20" inputmode="decimal"></label><label>Comprimento (m)<input name="comp" value="2,60" inputmode="decimal"></label></div></fieldset>
+<fieldset><legend>A peça</legend><div class="g"><label>Largura (cm)<input name="pl" value="60" inputmode="decimal"></label><label>Comprimento (cm)<input name="pc" value="60" inputmode="decimal"></label><label>Junta (mm)<input name="junta" value="2" inputmode="decimal"></label><label>Folga na parede (mm)<input name="folga" value="5" inputmode="decimal"></label></div></fieldset>
+<fieldset><legend>O assentamento</legend><div class="g"><label class="t">Juntas<select name="amarra"><option value="1">Alinhadas</option><option value="2">Amarração de 1/2 peça</option><option value="3">Amarração de 1/3 de peça</option></select></label><label class="t">Por onde começar<select name="inicio"><option value="auto">Melhor recorte (automático)</option><option value="canto">Peça inteira no canto</option><option value="peca">Peça no centro do cômodo</option><option value="junta">Junta no centro do cômodo</option></select></label><label>Reserva de quebra (%)<input name="reserva" value="5" inputmode="decimal"></label><label>Peças por caixa<input name="caixa" value="4" inputmode="decimal"></label></div><p class="nota">Reserva e peças por caixa são exemplos. Troque pelo que você usa e pelo que está na embalagem.</p></fieldset></form>
+<section aria-label="Resultado">
+<p id="erro" role="alert" hidden></p>
+<div id="res"><div id="des"></div><p class="grande" id="total"></p><p id="frase"></p><table id="tab"></table>
+<div class="acoes"><button type="button" id="copiar">Copiar resumo</button><button type="button" id="imprimir">Imprimir ou salvar PDF</button></div>
+<p class="nota" id="copiado" role="status"></p></div>
+</section>
+</div>
+<section class="texto"><h2>Como a conta é feita</h2><p>O desenho desconta a folga das paredes e repete peça mais junta até fechar o cômodo. No automático, ele começa com peça inteira no canto quando o recorte do outro lado tem perto de meia peça ou mais. Se ficar menor, compara com a peça no centro e com a junta no centro e usa o começo que deixa o recorte mais largo.</p><p>Na compra, um recorte só aproveita a sobra de outro quando os dois cabem na mesma peça com 3 mm para o disco. Os cantos cortados dos dois lados contam uma peça cada.</p>
+<h2>Exemplo resolvido</h2><p>Cômodo de 3,20 × 2,60 m, peça de 60 × 60 cm, junta de 2 mm e folga de 5 mm. Sobram 3,19 m de largura útil. Começando com peça inteira no canto, cabem 5 peças e o recorte fica com 18 cm. Com a junta no centro, são 4 inteiras e 39 cm de cada lado.</p>
+<h2>Dúvidas</h2><h3>O recorte pequeno é erro?</h3><p>Não, mas aparece. O <a href="https://sienge.com.br/blog/paginacao-de-piso/">guia de paginação do Sienge</a> também orienta evitar fechos pequenos que fiquem à vista.</p><h3>E se a parede estiver torta?</h3><p>Meça a largura nas duas pontas e no meio. Use a menor medida para achar o começo e a maior para comprar. O recorte vai variar ao longo da parede.</p><h3>Serve para cômodo em L?</h3><p>Divida em dois retângulos para contar as peças. O alinhamento entre os dois precisa ser conferido no local. Assentamento em 45° e espinha de peixe não entram aqui.</p></section>
+</main>
+<footer><a href="/">Mais ferramentas grátis</a> <br>O que você digita fica no seu aparelho.</footer>
+<a id="barra" href="#res"><b id="bt"></b><span id="bv">ver resultado</span></a>
+<script id="calc">
+// Números em pt-BR: vírgula ou ponto como decimal
+function num(s){s=String(s==null?'':s).trim().replace(/\s/g,'');if(s==='')return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s)?parseFloat(s):NaN}
+function campo(v,nome,rotulo,min,max,padrao){const n=num(v[nome]);if(n===null){if(padrao!==undefined)return padrao;throw new Aviso('Preencha: '+rotulo+'.')}if(!(n>=min&&n<=max))throw new Aviso(rotulo+': use um número de '+fmt(min,3)+' a '+fmt(max,3)+'.');return n}
+function Aviso(m){this.message=m}
+function fmt(n,c){return n.toLocaleString('pt-BR',{maximumFractionDigits:c===undefined?1:c})}
+function cm(mm){return fmt(mm/10,1)+' cm'}
+function plural(n,um,varios){return fmt(n,0)+' '+(n===1?um:varios)}
+function calcular(v){try{return conta(v)}catch(e){if(e instanceof Aviso)return{erro:e.message};throw e}}
+// Medidas internas em mm
+function desloc(x,p){x=x%p;if(x>1e-6)x-=p;return Math.abs(x+p)<1e-6?0:x}
+function faixas(U,t,j,off){const s=[];for(let a=off;a<U-0.5;a+=t+j){const i=Math.max(0,a),f=Math.min(U,a+t);if(f-i>=0.5)s.push([i,f-i])}return s}
+const corte=(w,t)=>w<t-0.5;
+function eixo(U,t,j,inicio,n){const p=t+j,ops={canto:0,peca:desloc(U/2-t/2,p),junta:desloc(U/2+j/2,p)},menor={};
+ for(const k in ops){let m=t;for(let i=0;i<n;i++)for(const s of faixas(U,t,j,desloc(ops[k]-i*p/n,p)))if(corte(s[1],t))m=Math.min(m,s[1]);menor[k]=m}
+ let e=inicio;if(!(e in ops)){e='canto';if(menor.canto<t/2-j)for(const k of['peca','junta'])if(menor[k]>menor[e]+0.5)e=k}
+ return{escolha:e,off:ops[e],menor}}
+// Uma peça cortada rende no máximo dois recortes, cada um com uma borda de fábrica. 3 mm para o disco.
+function pares(c,t){c=c.slice().sort((a,b)=>a-b);let i=0,f=c.length-1,n=0;while(i<=f){if(i<f&&c[i]+c[f]+3<=t)i++;f--;n++}return n}
+function conta(v){
+ const L=campo(v,'larg','Largura do cômodo',.3,60)*1000,C=campo(v,'comp','Comprimento do cômodo',.3,60)*1000,t=campo(v,'pl','Largura da peça',2,320)*10,h=campo(v,'pc','Comprimento da peça',2,320)*10,j=campo(v,'junta','Junta',0,30),g=campo(v,'folga','Folga na parede',0,50),res=campo(v,'reserva','Reserva de quebra',0,100,0),cx=campo(v,'caixa','Peças por caixa',1,1000,0);
+ if(cx&&cx%1)throw new Aviso('Peças por caixa: use um número inteiro.');
+ const n=[1,2,3].includes(+v.amarra)?+v.amarra:1,U=L-2*g,V=C-2*g;
+ if(U*V/((t+j)*(h+j))>8000)throw new Aviso('São peças demais para um desenho só. Divida o piso em partes.');
+ const x=eixo(U,t,j,v.inicio,n),y=eixo(V,h,j,v.inicio,1),pecas=[],cx1=[],cy=[];let inteiras=0,cantos=0;
+ const linhas=faixas(V,h,j,y.off);
+ linhas.forEach((l,i)=>{for(const s of faixas(U,t,j,desloc(x.off-(i%n)*(t+j)/n,t+j))){const a=corte(s[1],t),b=corte(l[1],h);pecas.push([s[0],l[0],s[1],l[1],a||b]);if(a&&b)cantos++;else if(a)cx1.push(s[1]);else if(b)cy.push(l[1]);else inteiras++}});
+ const cortadas=pares(cx1,t)+pares(cy,h)+cantos,base=inteiras+cortadas,comprar=Math.ceil(base*(1+res/100)-1e-9),l0=faixas(U,t,j,x.off);
+ return{U,V,t,h,pecas,inteiras,recortes:cx1.length+cy.length+cantos,cortadas,base,comprar,reserva:comprar-base,caixas:cx?Math.ceil(comprar/cx):0,x,y,esq:l0[0][1],dir:l0[l0.length-1][1],cima:linhas[0][1],baixo:linhas[linhas.length-1][1],menor:Math.min(x.menor[x.escolha],y.menor[y.escolha]),n,area:L*C/1e6}}
+</script>
+<script>
+const NOME={canto:'peça inteira no canto',peca:'peça no centro',junta:'junta no centro'};
+function mostra(r,v){const W=340,m=30,e=Math.min((W-2*m)/r.U,360/r.V),w=r.U*e,h=r.V*e,x0=(W-w)/2;let a='',b='';for(const p of r.pecas){const d='M'+(x0+p[0]*e).toFixed(2)+' '+(m+p[1]*e).toFixed(2)+'h'+(p[2]*e).toFixed(2)+'v'+(p[3]*e).toFixed(2)+'h-'+(p[2]*e).toFixed(2)+'z';p[4]?b+=d:a+=d}
+const tx=(x,y,s,q)=>'<text x="'+x+'" y="'+y+'" font-size="12" font-weight="700" text-anchor="middle" fill="#1c2b28"'+(q?' transform="rotate(-90 '+x+' '+y+')"':'')+'>'+s+'</text>';
+const M=x=>cm(x);
+$('des').innerHTML='<svg viewBox="0 0 '+W+' '+(h+2*m).toFixed(0)+'" role="img" aria-label="Desenho do piso com recortes em amarelo"><g stroke="#1f4d46" stroke-width=".7"><path fill="#fff" d="'+a+'"/><path fill="#e9b44c" d="'+b+'"/></g><rect x="'+x0+'" y="'+m+'" width="'+w+'" height="'+h+'" fill="none" stroke="#1c2b28" stroke-width="2.5"/>'+tx(x0-9,m+h/2,'esquerda '+M(r.esq),1)+tx(x0+w+17,m+h/2,'direita '+M(r.dir),1)+tx(W/2,m-9,'fundo '+M(r.cima))+tx(W/2,m+h+19,'entrada '+M(r.baixo))+'</svg>';
+$('total').textContent=plural(r.comprar,'peça','peças')+(r.caixas?', '+plural(r.caixas,'caixa','caixas'):'');
+const ruim=r.x.menor[r.x.escolha]<r.t/3-0.5||r.y.menor[r.y.escolha]<r.h/3-0.5;
+$('frase').textContent=r.recortes?'Menor recorte: '+cm(r.x.menor[r.x.escolha])+' na largura e '+cm(r.y.menor[r.y.escolha])+' no comprimento. '+(ruim?'Tem tira com menos de um terço da peça: teste outro começo, outra peça ou deixe esse lado escondido sob móvel ou porta.':'Nenhuma tira com menos de um terço da peça.'):'Fecha só com peças inteiras.';
+const cmp=(n,o,lado)=>'<tr><th>'+n+'</th><td>'+NOME[o.escolha]+'<br><span class="nota">menor recorte: '+['canto','peca','junta'].map(k=>NOME[k]+' '+cm(o.menor[k])).join('; ')+'</span></td></tr>';
+$('tab').innerHTML=cmp('Na largura',r.x)+cmp('No comprimento',r.y)+'<tr><th>Peças inteiras</th><td>'+r.inteiras+'</td></tr><tr><th>Recortes</th><td>'+r.recortes+', tirados de '+plural(r.cortadas,'peça','peças')+'</td></tr><tr><th>Reserva</th><td>'+plural(r.reserva,'peça','peças')+'</td></tr>'+(r.n>1?'<tr><th>Medidas no desenho</th><td>As laterais escritas valem para a primeira fileira; as outras mudam com a amarração.</td></tr>':'');
+return 'Piso '+v.larg+' x '+v.comp+' m, peça '+v.pl+' x '+v.pc+' cm. Recortes: esquerda '+cm(r.esq)+', direita '+cm(r.dir)+', fundo '+cm(r.cima)+', entrada '+cm(r.baixo)+'. Comprar '+plural(r.comprar,'peça','peças')+(r.caixas?', '+plural(r.caixas,'caixa','caixas'):'')+'.'}
+const F=document.getElementById('f'),$=id=>document.getElementById(id);
+const ler=()=>{const o={};for(const e of F.elements)if(e.name)o[e.name]=e.value;return o};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let ultimo='';
+function pinta(){const v=ler(),r=calcular(v);if(window.ajusta)ajusta(v);$('erro').hidden=!r.erro;$('erro').textContent=r.erro||'';$('res').hidden=!!r.erro;ultimo='';if(!r.erro)ultimo=mostra(r,v);$('bt').textContent=r.erro||$('total').textContent;$('bv').hidden=!!r.erro}
+try{new URLSearchParams(location.hash.slice(1)).forEach((x,k)=>{const e=F.elements[k];if(e&&e.name)e.value=x.slice(0,40)})}catch(e){}
+F.addEventListener('input',pinta);F.addEventListener('submit',e=>e.preventDefault());
+$('copiar').onclick=async()=>{const t=ultimo+'\n'+location.href.split('#')[0]+'#'+new URLSearchParams(ler());let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('copiado').textContent=ok?'Copiado. Cole na conversa com o cliente ou a loja.':'O navegador não deixou copiar.'};
+$('barra').onclick=e=>{e.preventDefault();if(!$('res').hidden)$('res').scrollIntoView()};
+if(window.IntersectionObserver)new IntersectionObserver(e=>{$('barra').hidden=e[0].isIntersecting||e[0].boundingClientRect.top<0}).observe($('total'));
+$('imprimir').onclick=()=>print();
+pinta();
+</script>
+</body>
+</html>

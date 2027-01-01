@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de painel ripado: quantas ripas e onde marcar</title>
+<meta name="description" content="Digite a parede, a ripa e o vão. Saem a quantidade de ripas, o vão exato e a lista de marcas da trena para todos os espaços ficarem iguais.">
+<link rel="canonical" href="https://gabemanfroi.github.io/calculadora-painel-ripado/">
+<meta property="og:title" content="Calculadora de painel ripado: quantas ripas e onde marcar">
+<meta property="og:description" content="Digite a parede, a ripa e o vão. Saem a quantidade de ripas, o vão exato e a lista de marcas da trena para todos os espaços ficarem iguais.">
+<meta name="theme-color" content="#3b2417">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23f1dfc6%22%20d%3D%22M0%200h32v32H0z%22%2F%3E%3Cpath%20fill%3D%22%236b3d20%22%20d%3D%22M2%200h6v32H2zM13%200h6v32h-6zM24%200h6v32h-6z%22%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;line-height:1.5;font-size:16px}
+main,.topo>div,footer{max-width:1040px;margin:auto;padding-left:16px;padding-right:16px}
+h1{line-height:1.08;margin:0;text-wrap:balance}h2{line-height:1.2;text-wrap:balance}p{margin:.5em 0}
+form{display:block}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-items:end}.g .t{grid-column:1/-1}
+label{display:block;font-size:14px;line-height:1.25}input,select{display:block;width:100%;min-width:0;height:44px;margin-top:4px;padding:0 10px;font:inherit;font-size:17px;border:1px solid;border-radius:0}
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}legend{padding:0;font-weight:700;margin-bottom:6px}
+.nota{font-size:14px}.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:1px solid;cursor:pointer}
+svg{display:block;width:100%;height:auto}[hidden]{display:none!important}:focus-visible{outline:3px solid;outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid;vertical-align:top}
+.duas{display:grid;gap:22px}.texto{max-width:680px;padding-top:12px}.texto h3{margin:1.2em 0 .2em;font-size:17px}#erro{padding:12px;font-weight:700}footer{padding-top:24px;padding-bottom:40px;font-size:15px}
+.grande{font-size:30px;line-height:1.1;font-weight:800;margin:0}footer a{display:inline-block;padding:10px 12px 10px 0}
+#barra{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:13px 16px calc(13px + env(safe-area-inset-bottom));background:#111;color:#fff;font-weight:700;text-decoration:none;display:flex;justify-content:space-between;gap:12px}#barra span{white-space:nowrap;text-decoration:underline}#res{scroll-margin-top:12px}@media(max-width:799px){body{padding-bottom:50px}}
+@media(min-width:800px){#barra{display:none!important}.duas{grid-template-columns:350px minmax(0,1fr);gap:40px;align-items:start}}
+@media print{#barra,form,.acoes,.texto,footer,.sub{display:none!important}.duas{display:block}body,.topo{background:#fff!important;color:#000!important}h1{color:#000!important;background:none!important;font-size:22px!important;padding:0!important}svg{max-height:11cm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+body{background:#fbf6ee;color:#2b1a10;font-family:Georgia,"Noto Serif",serif}.topo{background:repeating-linear-gradient(90deg,#4a2c1a 0 26px,#2a170c 26px 34px);padding:34px 0;margin-bottom:22px}.topo>div{max-width:1040px}.topo h1,.topo .sub{background:#fbf6ee;display:table;padding:6px 12px;margin-left:-4px}.topo h1{font-size:clamp(26px,4.6vw,42px);font-weight:700}.topo .sub{margin-top:0;max-width:560px}label,input,select,button,table,.nota,legend{font-family:"Helvetica Neue",Roboto,Arial,sans-serif}input,select{background:#fff;border-color:#8c6a52;border-radius:3px;color:inherit}button{background:#6b3d20;color:#fff;border-color:#6b3d20;border-radius:3px}#imprimir{background:transparent;color:#6b3d20}#erro{background:#f9d9c4;color:#701f00}td,th{border-color:#dccab4}.marcas{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:0 12px;font:15px "Helvetica Neue",Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums}.marcas li{border-bottom:1px solid #dccab4;padding:5px 0;display:flex;justify-content:space-between}.marcas span{color:#75543e}.grande{font-size:28px}a{color:#6b3d20}#res h2{font-size:20px;margin-bottom:0}
+</style>
+</head>
+<body>
+<header class="topo"><div><h1>Calculadora de painel ripado com vãos iguais</h1><p class="sub">Quantas ripas cabem, o vão exato e cada marca da trena, sempre medida a partir do mesmo canto.</p></div></header>
+<main>
+<div class="duas">
+<form id="f" novalidate autocomplete="off"><fieldset><legend>A parede</legend><div class="g"><label>Largura (cm)<input name="larg" value="240" inputmode="decimal"></label><label>Altura da ripa (cm)<input name="alt" value="130" inputmode="decimal"></label></div></fieldset>
+<fieldset><legend>A ripa</legend><div class="g"><label>Largura da ripa (cm)<input name="ripa" value="4" inputmode="decimal"></label><label>Vão que você quer (cm)<input name="vao" value="2" inputmode="decimal"></label><label class="t">Nas pontas da parede<select name="ponta"><option value="ripa">Começa e termina com ripa</option><option value="vao">Começa e termina com vão</option></select></label><label>Ajustar a quantidade<select name="ajuste"><option value="-2">2 ripas a menos</option><option value="-1">1 ripa a menos</option><option value="0" selected>Automática</option><option value="1">1 ripa a mais</option><option value="2">2 ripas a mais</option></select></label><label>Barra vendida (cm)<input name="barra" value="270" inputmode="decimal"></label></div><p class="nota">As medidas são um exemplo. Meça a largura real da ripa: 1 mm a mais em cada uma muda o vão.</p></fieldset></form>
+<section aria-label="Resultado">
+<p id="erro" role="alert" hidden></p>
+<div id="res"><div id="des"></div><p class="grande" id="total"></p><p id="frase"></p><h2>Marcas na trena</h2><p class="nota">Lado esquerdo de cada ripa, em cm, com a trena presa no canto esquerdo.</p><ol class="marcas" id="marcas"></ol>
+<div class="acoes"><button type="button" id="copiar">Copiar resumo</button><button type="button" id="imprimir">Imprimir ou salvar PDF</button></div>
+<p class="nota" id="copiado" role="status"></p></div>
+</section>
+</div>
+<section class="texto"><h2>Como a conta é feita</h2><p>Com ripa nas duas pontas, há um vão a menos que o número de ripas. Com vão nas pontas, há um a mais. A página testa a quantidade inteira logo abaixo e logo acima e fica com a que chega mais perto do vão pedido. Depois divide o que sobra da parede por igual.</p><p>vão = (largura da parede − ripas × largura da ripa) ÷ número de vãos</p>
+<h2>Exemplo resolvido</h2><p>Parede de 240 cm, ripa de 4 cm, vão desejado de 2 cm e ripa nas pontas. Com 40 ripas, elas ocupam 160 cm. Restam 80 cm para 39 vãos: 2,05 cm cada. A segunda ripa começa em 6,1 cm, a terceira em 12,1 cm.</p>
+<h2>Dúvidas</h2><h3>Por que marcar tudo do mesmo canto?</h3><p>Porque o erro não se soma. Se você mede de ripa em ripa e erra meio milímetro em cada uma, depois de 40 ripas são 2 cm.</p><h3>A parede está fora de prumo. E agora?</h3><p>Meça a largura em cima, no meio e embaixo. Use a menor para dividir e tire o prumo da primeira ripa com nível. A diferença aparece só na ponta.</p><h3>E tomada ou interruptor no meio?</h3><p>Olhe na lista onde as ripas caem. Com uma a mais ou a menos, às vezes a borda da caixinha fica no vão. Não mude a instalação elétrica por causa do painel sem um eletricista.</p></section>
+</main>
+<footer><a href="/">Mais ferramentas grátis</a> <br>O que você digita fica no seu aparelho.</footer>
+<a id="barra" href="#res"><b id="bt"></b><span id="bv">ver resultado</span></a>
+<script id="calc">
+// Números em pt-BR: vírgula ou ponto como decimal
+function num(s){s=String(s==null?'':s).trim().replace(/\s/g,'');if(s==='')return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s)?parseFloat(s):NaN}
+function campo(v,nome,rotulo,min,max,padrao){const n=num(v[nome]);if(n===null){if(padrao!==undefined)return padrao;throw new Aviso('Preencha: '+rotulo+'.')}if(!(n>=min&&n<=max))throw new Aviso(rotulo+': use um número de '+fmt(min,3)+' a '+fmt(max,3)+'.');return n}
+function Aviso(m){this.message=m}
+function fmt(n,c){return n.toLocaleString('pt-BR',{maximumFractionDigits:c===undefined?1:c})}
+function cm(mm){return fmt(mm/10,1)+' cm'}
+function plural(n,um,varios){return fmt(n,0)+' '+(n===1?um:varios)}
+function calcular(v){try{return conta(v)}catch(e){if(e instanceof Aviso)return{erro:e.message};throw e}}
+// Medidas internas em mm. Perda de 3 mm por corte da barra.
+function conta(v){
+ const L=campo(v,'larg','Largura da parede',5,3000)*10,h=campo(v,'alt','Altura da ripa',1,1000)*10,w=campo(v,'ripa','Largura da ripa',.3,100)*10,g=campo(v,'vao','Vão',0,200)*10,B=campo(v,'barra','Barra vendida',10,1200,0)*10,aj=Math.trunc(num(v.ajuste)||0),s=v.ponta==='vao'?1:-1;
+ const min=s===1?1:2;if(L<min*w)throw new Aviso('A parede é estreita demais para essa ripa.');
+ const vao=n=>(L-n*w)/(n+s),max=Math.min(Math.floor(L/w+1e-9),3000);
+ const c=(L-s*g)/(w+g);let n=min;for(const k of[Math.floor(c),Math.ceil(c)]){const q=Math.max(min,Math.min(max,k));if(Math.abs(vao(q)-g)<Math.abs(vao(n)-g)-1e-9)n=q}
+ const ideal=n;n=Math.max(min,Math.min(max,n+aj));
+ if(n>500)throw new Aviso('São mais de 500 ripas. Divida a parede em partes.');
+ const e=vao(n),ini=s===1?e:0,marcas=Array.from({length:n},(_,i)=>ini+i*(w+e));
+ let barras=0,emenda=false,porBarra=0;if(B){const q=Math.floor(h/B+1e-9),r=h-q*B;emenda=h>B;barras=n*q;if(r>.5){porBarra=Math.floor((B+3)/(r+3));barras+=Math.ceil(n/porBarra)}}
+ return{n,ideal,vao:e,pedido:g,marcas,barras,emenda,porBarra,L,w,h,metros:n*h/1000}}
+</script>
+<script>
+function mostra(r,v){const W=340,e=W/r.L,H=Math.max(60,Math.min(190,r.h*e));let p='';for(const m of r.marcas)p+='M'+(m*e).toFixed(2)+' 0h'+(r.w*e).toFixed(2)+'v'+H+'h-'+(r.w*e).toFixed(2)+'z';
+$('des').innerHTML='<svg viewBox="0 0 '+W+' '+(H+4)+'" role="img" aria-label="Vista da parede com '+r.n+' ripas"><rect width="'+W+'" height="'+H+'" fill="#ead9c2"/><path fill="#6b3d20" d="'+p+'"/></svg>';
+$('total').textContent=plural(r.n,'ripa','ripas')+', vão de '+fmt(r.vao/10,2)+' cm';
+$('frase').textContent=(r.barras?'Compre '+plural(r.barras,'barra','barras')+' de '+v.barra+' cm'+(r.emenda?'. A ripa é mais alta que a barra, então vai ter emenda.':', '+plural(r.porBarra,'ripa','ripas')+' por barra.'):'São '+fmt(r.metros,2)+' m de ripa.')+' Corte um calço com '+fmt(r.vao/10,2)+' cm para conferir os espaços.';
+$('marcas').innerHTML=r.marcas.map((m,i)=>'<li><span>'+(i+1)+'ª</span><b>'+fmt(m/10,1)+'</b></li>').join('');
+return 'Painel ripado de '+v.larg+' cm: '+r.n+' ripas de '+v.ripa+' cm, vão de '+fmt(r.vao/10,2)+' cm. Marcas (cm, do canto esquerdo): '+r.marcas.map(m=>fmt(m/10,1)).join(' | ')}
+const F=document.getElementById('f'),$=id=>document.getElementById(id);
+const ler=()=>{const o={};for(const e of F.elements)if(e.name)o[e.name]=e.value;return o};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let ultimo='';
+function pinta(){const v=ler(),r=calcular(v);if(window.ajusta)ajusta(v);$('erro').hidden=!r.erro;$('erro').textContent=r.erro||'';$('res').hidden=!!r.erro;ultimo='';if(!r.erro)ultimo=mostra(r,v);$('bt').textContent=r.erro||$('total').textContent;$('bv').hidden=!!r.erro}
+try{new URLSearchParams(location.hash.slice(1)).forEach((x,k)=>{const e=F.elements[k];if(e&&e.name)e.value=x.slice(0,40)})}catch(e){}
+F.addEventListener('input',pinta);F.addEventListener('submit',e=>e.preventDefault());
+$('copiar').onclick=async()=>{const t=ultimo+'\n'+location.href.split('#')[0]+'#'+new URLSearchParams(ler());let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('copiado').textContent=ok?'Copiado. Cole na conversa com o cliente ou a loja.':'O navegador não deixou copiar.'};
+$('barra').onclick=e=>{e.preventDefault();if(!$('res').hidden)$('res').scrollIntoView()};
+if(window.IntersectionObserver)new IntersectionObserver(e=>{$('barra').hidden=e[0].isIntersecting||e[0].boundingClientRect.top<0}).observe($('total'));
+$('imprimir').onclick=()=>print();
+pinta();
+</script>
+</body>
+</html>

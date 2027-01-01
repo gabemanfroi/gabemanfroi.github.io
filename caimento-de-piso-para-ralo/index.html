@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caimento de piso para ralo: quanto subir em cada parede</title>
+<meta name="description" content="Digite o box ou a lavanderia, a posição do ralo e o caimento. Veja no desenho quantos milímetros subir em cada canto. Grátis.">
+<link rel="canonical" href="https://gabemanfroi.github.io/caimento-de-piso-para-ralo/">
+<meta property="og:title" content="Caimento de piso para ralo: quanto subir em cada parede">
+<meta property="og:description" content="Digite o box ou a lavanderia, a posição do ralo e o caimento. Veja no desenho quantos milímetros subir em cada canto. Grátis.">
+<meta name="theme-color" content="#0b5c8a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23d6eef8%22%20d%3D%22M0%200h32v32H0z%22%2F%3E%3Cpath%20stroke%3D%22%230b5c8a%22%20stroke-width%3D%222%22%20d%3D%22m2%202%2028%2028M30%202%202%2030%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%226%22%20fill%3D%22%230b5c8a%22%2F%3E%3C%2Fsvg%3E">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;line-height:1.5;font-size:16px}
+main,.topo>div,footer{max-width:1040px;margin:auto;padding-left:16px;padding-right:16px}
+h1{line-height:1.08;margin:0;text-wrap:balance}h2{line-height:1.2;text-wrap:balance}p{margin:.5em 0}
+form{display:block}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;align-items:end}.g .t{grid-column:1/-1}
+label{display:block;font-size:14px;line-height:1.25}input,select{display:block;width:100%;min-width:0;height:44px;margin-top:4px;padding:0 10px;font:inherit;font-size:17px;border:1px solid;border-radius:0}
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}legend{padding:0;font-weight:700;margin-bottom:6px}
+.nota{font-size:14px}.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:1px solid;cursor:pointer}
+svg{display:block;width:100%;height:auto}[hidden]{display:none!important}:focus-visible{outline:3px solid;outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid;vertical-align:top}
+.duas{display:grid;gap:22px}.texto{max-width:680px;padding-top:12px}.texto h3{margin:1.2em 0 .2em;font-size:17px}#erro{padding:12px;font-weight:700}footer{padding-top:24px;padding-bottom:40px;font-size:15px}
+.grande{font-size:30px;line-height:1.1;font-weight:800;margin:0}footer a{display:inline-block;padding:10px 12px 10px 0}
+#barra{position:fixed;left:0;right:0;bottom:0;z-index:9;padding:13px 16px calc(13px + env(safe-area-inset-bottom));background:#111;color:#fff;font-weight:700;text-decoration:none;display:flex;justify-content:space-between;gap:12px}#barra span{white-space:nowrap;text-decoration:underline}#res{scroll-margin-top:12px}@media(max-width:799px){body{padding-bottom:50px}}
+@media(min-width:800px){#barra{display:none!important}.duas{grid-template-columns:350px minmax(0,1fr);gap:40px;align-items:start}}
+@media print{#barra,form,.acoes,.texto,footer,.sub{display:none!important}.duas{display:block}body,.topo{background:#fff!important;color:#000!important}h1{color:#000!important;background:none!important;font-size:22px!important;padding:0!important}svg{max-height:11cm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+body{background:#fff;color:#08293d;font-family:Verdana,"DejaVu Sans",Roboto,sans-serif;font-size:15px}.topo{background:linear-gradient(172deg,#d6eef8 0 72%,#fff 72.3%);padding:24px 0 46px}h1{font-size:clamp(25px,4.4vw,40px);color:#0b4a70;letter-spacing:-.03em}input,select{background:#f4fafd;border:0;border-bottom:3px solid #0b5c8a;color:inherit}button{background:#0b5c8a;color:#fff;border-color:#0b5c8a;border-radius:4px}#imprimir{background:#fff;color:#0b5c8a}#erro{background:#fff3cd;color:#5c3b00}td,th{border-color:#c5dce8}.grande{color:#0b4a70;font-size:26px}a{color:#0b5c8a}label{font-size:13px}
+</style>
+</head>
+<body>
+<header class="topo"><div><h1>Caimento de piso para o ralo, canto por canto</h1><p class="sub">Diz quantos milímetros marcar acima do ralo em cada ponto da parede. Para box, lavanderia e sacada.</p></div></header>
+<main>
+<div class="duas">
+<form id="f" novalidate autocomplete="off"><fieldset><legend>A área</legend><div class="g"><label>Largura (cm)<input name="larg" value="90" inputmode="decimal"></label><label>Comprimento (cm)<input name="comp" value="120" inputmode="decimal"></label></div></fieldset>
+<fieldset><legend>O ralo e o piso</legend><div class="g"><label class="t">Como vai ser<select name="tipo"><option value="panos">Ralo comum, piso em diagonal</option><option value="pastilha">Ralo comum, pastilha</option><option value="linear">Ralo linear no fundo</option></select></label><label class="rp">Da parede esquerda ao centro do ralo (cm)<input name="rx" value="45" inputmode="decimal"></label><label class="rp">Da parede do fundo ao centro do ralo (cm)<input name="ry" value="40" inputmode="decimal"></label><label>Caimento mínimo (%)<input name="pct" value="2" inputmode="decimal"></label><label>Massa junto ao ralo (mm)<input name="base" value="20" inputmode="decimal"></label></div><p class="nota">2% quer dizer 2 cm a cada metro. Caimento e espessura são exemplos: siga o projeto e o fabricante da impermeabilização e da argamassa.</p></fieldset></form>
+<section aria-label="Resultado">
+<p id="erro" role="alert" hidden></p>
+<div id="res"><div id="des"></div><p class="grande" id="total"></p><p id="frase"></p><table id="tab"></table>
+<div class="acoes"><button type="button" id="copiar">Copiar resumo</button><button type="button" id="imprimir">Imprimir ou salvar PDF</button></div>
+<p class="nota" id="copiado" role="status"></p></div>
+</section>
+</div>
+<section class="texto"><h2>Como a conta é feita</h2><p>Subida = distância até o ralo × caimento. Com peça cortada em diagonal, o piso vira quatro planos e a parede precisa ficar em nível. Por isso a subida sai do canto mais longe e vale para a volta toda; perto do ralo, o piso inclina mais. Com pastilha, cada ponto usa a própria distância. Com ralo linear, o piso cai para um lado só.</p>
+<h2>Exemplo resolvido</h2><p>Box de 90 × 120 cm, ralo a 45 cm da esquerda e a 40 cm do fundo. O canto mais longe está a 91,8 cm. Com 2%, são 18 mm em volta toda. Até a parede do fundo são só 40 cm, e ali o piso fica com 4,6%.</p>
+<h2>Dúvidas</h2><h3>Quantos por cento eu uso?</h3><p>Uma <a href="https://olhardigital.com.br/curiosidades/?p=26489">matéria do Olhar Digital</a> cita 2% como referência, com água parada abaixo de 1% e piso íngreme acima de 4%. Não é regra para toda obra. Se há projeto, vale o projeto.</p><h3>Marco no contrapiso ou no piso pronto?</h3><p>A diferença de altura é a mesma nos dois, desde que a argamassa e a peça tenham espessura igual em toda a área. Só não misture: meça o ralo e a parede na mesma camada.</p><h3>Como passo isso para a parede?</h3><p>Marque uma linha de nível em volta, meça dela até a borda do ralo e desconte a subida de cada ponto. Antes de assentar, jogue água e veja se ela corre.</p></section>
+</main>
+<footer><a href="/">Mais ferramentas grátis</a> <br>O que você digita fica no seu aparelho.</footer>
+<a id="barra" href="#res"><b id="bt"></b><span id="bv">ver resultado</span></a>
+<script id="calc">
+// Números em pt-BR: vírgula ou ponto como decimal
+function num(s){s=String(s==null?'':s).trim().replace(/\s/g,'');if(s==='')return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s)?parseFloat(s):NaN}
+function campo(v,nome,rotulo,min,max,padrao){const n=num(v[nome]);if(n===null){if(padrao!==undefined)return padrao;throw new Aviso('Preencha: '+rotulo+'.')}if(!(n>=min&&n<=max))throw new Aviso(rotulo+': use um número de '+fmt(min,3)+' a '+fmt(max,3)+'.');return n}
+function Aviso(m){this.message=m}
+function fmt(n,c){return n.toLocaleString('pt-BR',{maximumFractionDigits:c===undefined?1:c})}
+function cm(mm){return fmt(mm/10,1)+' cm'}
+function plural(n,um,varios){return fmt(n,0)+' '+(n===1?um:varios)}
+function calcular(v){try{return conta(v)}catch(e){if(e instanceof Aviso)return{erro:e.message};throw e}}
+// Medidas internas em mm. Altura zero = piso na borda do ralo.
+function conta(v){const L=campo(v,'larg','Largura',20,2000)*10,C=campo(v,'comp','Comprimento',20,2000)*10,p=campo(v,'pct','Caimento',.1,10)/100,b=campo(v,'base','Massa junto ao ralo',0,200,0),tipo=['panos','pastilha','linear'].includes(v.tipo)?v.tipo:'panos';let x=L/2,y=0;
+ if(tipo!=='linear'){x=campo(v,'rx','Da parede esquerda ao ralo',1,2000)*10;y=campo(v,'ry','Da parede do fundo ao ralo',1,2000)*10;if(x>=L||y>=C)throw new Aviso('O ralo ficou fora da área. Confira as distâncias.')}
+ const longe=Math.max(...[[0,0],[L,0],[0,C],[L,C]].map(q=>Math.hypot(q[0]-x,q[1]-y))),H=tipo==='linear'?p*C:p*longe;
+ const alt=(a,c)=>tipo==='linear'?p*c:tipo==='panos'?H:p*Math.hypot(a-x,c-y);
+ const pontos={fe:alt(0,0),f:alt(x,0),fd:alt(L,0),e:alt(0,y),d:alt(L,y),ee:alt(0,C),en:alt(x,C),ed:alt(L,C)};
+ if(tipo==='linear'){pontos.e=alt(0,C/2);pontos.d=alt(L,C/2)}
+ let media;if(tipo==='linear')media=H/2;else if(tipo==='panos')media=H*2/3;else{let s=0;const n=120;for(let i=0;i<n;i++)for(let k=0;k<n;k++)s+=p*Math.hypot((i+.5)/n*L-x,(k+.5)/n*C-y);media=s/n/n}
+ const perto=tipo==='linear'?C:Math.min(x,y,L-x,C-y),forte=tipo==='panos'?H/perto*100:p*100;
+ return{L,C,x,y,tipo,pct:p*100,H,pontos,litros:(media+b)*L*C/1e6,forte,base:b}}
+</script>
+<script>
+function ajusta(v){document.querySelectorAll('.rp').forEach(e=>e.hidden=v.tipo==='linear')}
+function mostra(r,v){const W=340,mx=52,my=30,e=Math.min((W-2*mx)/r.L,330/r.C),w=r.L*e,h=r.C*e,x0=(W-w)/2,X=x0+r.x*e,Y=my+r.y*e,mm=n=>fmt(Math.round(n),0),P=r.pontos;let g='';
+if(r.tipo==='linear'){for(let i=1;i<6;i++)g+='<path d="M'+x0+' '+(my+h*i/6)+'h'+w+'" stroke="#0b5c8a" opacity=".35"/>';g+='<rect x="'+x0+'" y="'+my+'" width="'+w+'" height="9" fill="#0b5c8a"/><path d="M'+W/2+' '+(my+h*.8)+'V'+(my+h*.3)+'m-7 11 7-11 7 11" fill="none" stroke="#0b5c8a" stroke-width="2.5"/>'}
+else{const s=Math.max(w,h);if(r.tipo==='panos')g+='<path d="M'+x0+' '+my+'L'+X+' '+Y+'L'+(x0+w)+' '+my+'M'+x0+' '+(my+h)+'L'+X+' '+Y+'L'+(x0+w)+' '+(my+h)+'" fill="none" stroke="#0b5c8a" stroke-width="1.6"/>';else for(let i=1;i<9;i++)g+='<circle cx="'+X+'" cy="'+Y+'" r="'+s*i/8+'" fill="none" stroke="#0b5c8a" opacity=".4"/>';g+='<circle cx="'+X+'" cy="'+Y+'" r="9" fill="#0b5c8a" stroke="#fff" stroke-width="2"/>'}
+const T=(x,y,n,a)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-size="14" font-weight="700" fill="#08293d">'+mm(n)+'</text>';const ym=r.tipo==='linear'?my+h/2:Y,longeX=w>90&&Math.min(X-x0,x0+w-X)>28,longeY=Math.min(ym-my,my+h-ym)>18;
+$('des').innerHTML='<svg viewBox="0 0 '+W+' '+(h+2*my).toFixed(0)+'" role="img" aria-label="Alturas em milímetros acima do ralo"><defs><clipPath id="c"><rect x="'+x0+'" y="'+my+'" width="'+w+'" height="'+h+'"/></clipPath></defs><rect x="'+x0+'" y="'+my+'" width="'+w+'" height="'+h+'" fill="#e3f3fa"/><g clip-path="url(#c)">'+g+'</g><rect x="'+x0+'" y="'+my+'" width="'+w+'" height="'+h+'" fill="none" stroke="#08293d" stroke-width="3"/>'+T(x0-6,my+4,P.fe,'end')+T(x0+w+6,my+4,P.fd,'start')+T(x0-6,my+h+4,P.ee,'end')+T(x0+w+6,my+h+4,P.ed,'start')+(longeY?T(x0-6,ym+5,P.e,'end')+T(x0+w+6,ym+5,P.d,'start'):'')+(longeX&&r.tipo!=='linear'?T(X,my-9,P.f,'middle')+T(X,my+h+20,P.en,'middle'):'')+'</svg>';
+$('total').textContent=r.tipo==='panos'?'Suba '+mm(r.H)+' mm em volta toda':r.tipo==='linear'?'Suba '+mm(r.H)+' mm na parede oposta':'Ponto mais alto: '+mm(r.H)+' mm';
+$('frase').textContent='Os números do desenho são milímetros acima da borda do ralo. '+(r.tipo==='panos'?'A linha da parede fica em nível e o caimento de '+fmt(r.pct,1)+'% vale até o canto mais longe.':r.tipo==='linear'?'O piso vira um plano só.':'Cada ponto sobe conforme a distância até o ralo.');
+const l=(a,b)=>'<tr><th>'+a+'</th><td>'+b+'</td></tr>';$('tab').innerHTML=(r.tipo==='panos'?l('Trecho mais inclinado',fmt(r.forte,1)+'%, na parede mais perto do ralo'+(r.forte>4?'. Passa de 4%: confira se o piso não fica íngreme demais ou mude o ralo de lugar.':'')):'')+l('Massa do contrapiso','cerca de '+fmt(r.litros,0)+' litros, com '+fmt(r.base,0)+' mm junto ao ralo');
+return 'Caimento para ralo, área '+v.larg+' x '+v.comp+' cm, '+v.pct+'%. Milímetros acima do ralo: fundo esquerdo '+mm(P.fe)+', fundo direito '+mm(P.fd)+', entrada esquerda '+mm(P.ee)+', entrada direita '+mm(P.ed)+'.'}
+const F=document.getElementById('f'),$=id=>document.getElementById(id);
+const ler=()=>{const o={};for(const e of F.elements)if(e.name)o[e.name]=e.value;return o};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let ultimo='';
+function pinta(){const v=ler(),r=calcular(v);if(window.ajusta)ajusta(v);$('erro').hidden=!r.erro;$('erro').textContent=r.erro||'';$('res').hidden=!!r.erro;ultimo='';if(!r.erro)ultimo=mostra(r,v);$('bt').textContent=r.erro||$('total').textContent;$('bv').hidden=!!r.erro}
+try{new URLSearchParams(location.hash.slice(1)).forEach((x,k)=>{const e=F.elements[k];if(e&&e.name)e.value=x.slice(0,40)})}catch(e){}
+F.addEventListener('input',pinta);F.addEventListener('submit',e=>e.preventDefault());
+$('copiar').onclick=async()=>{const t=ultimo+'\n'+location.href.split('#')[0]+'#'+new URLSearchParams(ler());let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('copiado').textContent=ok?'Copiado. Cole na conversa com o cliente ou a loja.':'O navegador não deixou copiar.'};
+$('barra').onclick=e=>{e.preventDefault();if(!$('res').hidden)$('res').scrollIntoView()};
+if(window.IntersectionObserver)new IntersectionObserver(e=>{$('barra').hidden=e[0].isIntersecting||e[0].boundingClientRect.top<0}).observe($('total'));
+$('imprimir').onclick=()=>print();
+pinta();
+</script>
+</body>
+</html>
