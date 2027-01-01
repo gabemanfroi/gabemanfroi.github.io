@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caça-palavras para imprimir com gabarito, um diferente por aluno</title>
+<meta name="description" content="Digite as palavras e imprima um caça-palavras diferente para cada aluno, com as mesmas palavras e o gabarito de todas as folhas. Grátis e sem cadastro.">
+<link rel="canonical" href="https://gabemanfroi.github.io/caca-palavras-com-gabarito/">
+<meta name="theme-color" content="#ffe14d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23ffe14d%22/%3E%3Ctext%20x%3D%2216%22%20y%3D%2223%22%20font-family%3D%22Arial%22%20font-weight%3D%22700%22%20font-size%3D%2220%22%20text-anchor%3D%22middle%22%20fill%3D%22%231d2a44%22%3E%C3%87%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}button,input,select,textarea{font:inherit;color:inherit}textarea,input[type=text]{width:100%}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.folha{display:block;width:100%;height:auto}#impressao{display:none}
+@page{size:A4;margin:0}
+@media print{body>*:not(#impressao){display:none!important}html,body{background:#fff!important;margin:0!important;padding:0!important}#impressao{display:block!important}#impressao .folha{width:210mm;height:296.8mm;break-after:page;border:0!important;box-shadow:none!important}#impressao .folha:last-child{break-after:auto}}
+[hidden]{display:none!important}
+body{background:#fdfdf8 linear-gradient(#d9e6f2 1px,transparent 1px) 0 0/22px 22px,#fdfdf8;background-image:linear-gradient(#dfe9f3 1px,transparent 1px),linear-gradient(90deg,#dfe9f3 1px,transparent 1px);color:#1d2a44;font:16px/1.5 "Trebuchet MS",Verdana,sans-serif}
+main{max-width:1120px;margin:auto;padding:14px 14px 40px}
+h1{font-size:clamp(1.45rem,5.6vw,2.7rem);line-height:1.2;margin:6px 0 8px;letter-spacing:-.01em}h1 mark{background:linear-gradient(transparent 12%,#ffe14d 12% 88%,transparent 88%);color:inherit;border-radius:12px;padding:0 .15em}
+.sub{margin:0 0 14px;max-width:60ch}
+#mini{display:grid;background:#fff;border:2px solid #1d2a44;margin-bottom:14px;text-align:center;font-weight:700;line-height:1.55}#mini .m{background:#ffe14d}
+.mesa{display:grid;gap:18px}.ficha{background:#fff;border:2px solid #1d2a44;padding:14px}
+label{font-weight:700;display:block;margin:0 0 3px}textarea,input[type=text],input[type=number],select{border:1.5px solid #1d2a44;background:#fff;padding:8px;border-radius:0}
+textarea{height:118px;line-height:1.35}.par{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;margin:10px 0}.par input,.par select{width:100%}
+.chk{font-weight:400;margin-top:10px}:focus-visible{outline:3px solid #1d6fd1;outline-offset:2px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}.acoes button{border:2px solid #1d2a44;background:#fff;padding:9px 12px;font-weight:700}.acoes .forte{background:#ffe14d}
+#resumo{margin:0;font-size:.94rem}#avisos p{margin:6px 0 0;padding:6px 9px;background:#fff1d6;border-left:4px solid #b45f00;font-size:.9rem}
+#folhas{display:grid;gap:14px}#folhas .folha{border:1px solid #9fb1c6}.mais{margin:0;padding:8px;background:#fff;text-align:center}
+.texto{background:#fff;border-top:6px solid #ffe14d;padding:6px 16px 18px;margin-top:26px}.texto h2{font-size:1.25rem;margin:18px 0 4px}.texto h3{font-size:1rem;margin:12px 0 0}.texto p{margin:4px 0;max-width:70ch}
+pre{font:700 1.05rem/1.35 "Courier New",monospace;letter-spacing:.35em;margin:8px 0;overflow-x:auto}pre b{background:#ffe14d}
+footer{max-width:1120px;margin:auto;padding:0 14px 30px;display:flex;flex-wrap:wrap;gap:6px 24px}a{color:#0b4fa3}
+@media(min-width:860px){#mini{display:none}.mesa{grid-template-columns:350px 1fr;align-items:start}.ficha{position:sticky;top:14px}#folhas{grid-template-columns:1fr 1fr}textarea{height:200px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Caça-palavras para imprimir <mark>com gabarito</mark></h1>
+<p class="sub">As mesmas palavras, uma grade diferente para cada aluno. Ninguém copia do colega, e você corrige pelo número da folha.</p>
+<div id="mini" aria-hidden="true"></div>
+<div class="mesa">
+<form class="ficha" onsubmit="return false">
+<label for="texto">Palavras, uma por linha</label>
+<textarea id="texto" spellcheck="false">Noé
+arca
+pomba
+arco-íris
+chuva
+ovelha
+leão
+girafa
+elefante
+família</textarea>
+<div class="par"><div><label for="versoes">Folhas diferentes</label><input type="number" id="versoes" min="1" max="40" value="8" inputmode="numeric"></div>
+<div><label for="nivel">Nível</label><select id="nivel"><option value="facil">Fácil: → e ↓</option><option value="medio">Médio: com diagonal</option><option value="dificil">Difícil: até de trás para frente</option></select></div></div>
+<label for="titulo">Título da folha</label><input type="text" id="titulo" maxlength="60" value="A arca de Noé">
+<label class="chk" for="gabarito"><input type="checkbox" id="gabarito" checked> Incluir o gabarito no fim</label>
+<div class="acoes"><button type="button" id="baixar" class="forte">Baixar PDF</button><button type="button" id="imprimir">Imprimir</button><button type="button" id="sortear">Sortear de novo</button></div>
+<p id="resumo" role="status"></p><div id="avisos" role="status"></div>
+</form>
+<div id="folhas" aria-label="Prévia das folhas"></div>
+</div>
+<section class="texto">
+<h2>Como a grade é montada</h2>
+<p>Cada palavra é sorteada em um lugar e as letras que faltam são preenchidas ao acaso. Depois a página procura todas as palavras nas 8 direções. Se alguma aparecer duas vezes, ela troca letras até sobrar uma resposta só.</p>
+<h2>Exemplo</h2>
+<p>Um pedaço de grade com LEÃO e ARCA. Na grade, o acento sai: LEÃO vira LEAO.</p>
+<pre>L E A O
+M <b>A R C A</b>
+S T O P</pre>
+<p>Na lista embaixo da folha a palavra continua escrita LEÃO, com acento.</p>
+<h2>Dúvidas</h2>
+<h3>Preciso imprimir uma folha por aluno?</h3><p>Não. Com 4 folhas diferentes e cópias delas, dá para sentar quem tem a mesma folha longe um do outro.</p>
+<h3>Por que uma palavra ficou de fora?</h3><p>Quando uma palavra está dentro de outra, como SOL em GIRASSOL, ela teria duas respostas. A página avisa e usa só a maior.</p>
+<h3>Os dados ficam guardados?</h3><p>Não. O que você digita não sai do seu aparelho. Ao fechar a página, a lista some: guarde o PDF.</p>
+</section>
+</main>
+<footer><a href="/">Mais ferramentas grátis</a> <span>Dúvida ou erro: </span></footer>
+<div id="impressao"></div>
+<script src="jspdf.umd.min.js"></script>
+<script id="codigo">
+// ===== folha: desenha uma vez, sai em SVG (tela/impressão) e em PDF =====
+const PT = 0.352778;
+const medidor = new jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+function largura(t, tam, negrito) {
+  medidor.setFont('helvetica', negrito ? 'bold' : 'normal'); medidor.setFontSize(tam / PT);
+  return medidor.getTextWidth(String(t));
+}
+function cabe(t, max, tam, negrito) { const w = largura(t, tam, negrito); return w <= max ? tam : tam * max / w; }
+function quebra(t, max, tam, negrito) {
+  const linhas = []; let at = '';
+  for (let p of String(t).split(/\s+/).filter(Boolean)) {
+    while (largura(p, tam, negrito) > max && p.length > 1) {
+      let n = p.length - 1; while (n > 1 && largura(p.slice(0, n), tam, negrito) > max) n--;
+      if (at) { linhas.push(at); at = ''; }
+      linhas.push(p.slice(0, n)); p = p.slice(n);
+    }
+    const j = at ? at + ' ' + p : p;
+    if (largura(j, tam, negrito) <= max) at = j; else { linhas.push(at); at = p; }
+  }
+  if (at) linhas.push(at);
+  return linhas;
+}
+class Folha {
+  constructor() { this.ops = []; }
+  texto(x, y, t, o = {}) { this.ops.push({ k: 't', x, y, t: String(t), tam: o.tam || 4, n: !!o.n, a: o.a || 'start', cor: o.cor || '#111111' }); }
+  ret(x, y, w, h, o = {}) { this.ops.push({ k: 'r', x, y, w, h, f: o.f, s: o.s === undefined ? '#111111' : o.s, e: o.e || .3, d: o.d, r: o.r || 0 }); }
+  linha(x1, y1, x2, y2, o = {}) { this.ops.push({ k: 'l', x1, y1, x2, y2, s: o.s || '#111111', e: o.e || .3, d: o.d, redonda: o.redonda }); }
+  circ(x, y, r, o = {}) { this.ops.push({ k: 'c', x, y, r, f: o.f, s: o.s === undefined ? '#111111' : o.s, e: o.e || .3 }); }
+}
+const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const num = v => +v.toFixed(3);
+function emSVG(f, rotulo) {
+  const s = f.ops.map(o => {
+    const tr = o.k !== 't' ? `${o.s ? `stroke="${o.s}" stroke-width="${o.e}"` : ''} ${o.d ? `stroke-dasharray="${o.d}"` : ''} fill="${o.f || 'none'}"` : '';
+    if (o.k === 't') return `<text x="${num(o.x)}" y="${num(o.y)}" font-size="${num(o.tam)}" text-anchor="${o.a}"${o.n ? ' font-weight="700"' : ''} fill="${o.cor}">${esc(o.t)}</text>`;
+    if (o.k === 'r') return `<rect x="${num(o.x)}" y="${num(o.y)}" width="${num(o.w)}" height="${num(o.h)}" rx="${o.r}" ${tr}/>`;
+    if (o.k === 'c') return `<circle cx="${num(o.x)}" cy="${num(o.y)}" r="${num(o.r)}" ${tr}/>`;
+    return `<line x1="${num(o.x1)}" y1="${num(o.y1)}" x2="${num(o.x2)}" y2="${num(o.y2)}" ${tr}${o.redonda ? ' stroke-linecap="round"' : ''}/>`;
+  }).join('');
+  return `<svg class="folha" viewBox="0 0 210 297" role="img" aria-label="${esc(rotulo)}" font-family="Helvetica,Arial,sans-serif"><rect width="210" height="297" fill="#fff"/>${s}</svg>`;
+}
+function emPDF(folhas, titulo) {
+  const d = new jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
+  d.setProperties({ title: titulo });
+  folhas.forEach((f, i) => {
+    if (i) d.addPage();
+    for (const o of f.ops) {
+      if (o.k === 't') {
+        d.setFont('helvetica', o.n ? 'bold' : 'normal'); d.setFontSize(o.tam / PT); d.setTextColor(o.cor);
+        d.text(o.t, o.x, o.y, { align: { start: 'left', middle: 'center', end: 'right' }[o.a] }); continue;
+      }
+      if (o.s) { d.setDrawColor(o.s); d.setLineWidth(o.e); }
+      d.setLineDashPattern(o.d ? o.d.split(' ').map(Number) : [], 0);
+      d.setLineCap(o.redonda ? 'round' : 'butt');
+      if (o.f) d.setFillColor(o.f);
+      const m = o.f ? (o.s ? 'FD' : 'F') : 'S';
+      if (o.k === 'r') o.r ? d.roundedRect(o.x, o.y, o.w, o.h, o.r, o.r, m) : d.rect(o.x, o.y, o.w, o.h, m);
+      else if (o.k === 'c') d.circle(o.x, o.y, o.r, m);
+      else d.line(o.x1, o.y1, o.x2, o.y2);
+    }
+  });
+  return d;
+}
+function rodape(f, slug) { f.texto(105, 291, 'gabemanfroi.github.io/' + slug, { tam: 2.6, a: 'middle', cor: '#666666' }); }
+function cabecalho(f, titulo, comNome) {
+  const t = titulo || ' ';
+  f.texto(105, 19, t, { tam: cabe(t, 160, 7, true), n: true, a: 'middle' });
+  if (comNome) {
+    f.texto(12, 30, 'Nome:', { tam: 4 }); f.linha(25, 30.5, 140, 30.5);
+    f.texto(146, 30, 'Data:', { tam: 4 }); f.linha(157, 30.5, 198, 30.5);
+  }
+}
+// ===== entrada =====
+// só o que a fonte do PDF sabe escrever
+function limpa(t) {
+  return String(t == null ? '' : t).normalize('NFC').replace(/[“”„]/g, '"').replace(/[‘’`´]/g, "'").replace(/[–—−]/g, '-').replace(/…/g, '...')
+    .replace(/[^\x20-\x7e\xa1-\xac\xae-\xff\n]/g, ' ').replace(/[ \t]+/g, ' ').trim();
+}
+function inteiro(v, min, max, padrao) {
+  const s = String(v == null ? '' : v).trim().replace(',', '.');
+  if (!s) return padrao;
+  const n = Math.floor(Number(s));
+  return Number.isNaN(n) ? padrao : Math.min(max, Math.max(min, n));
+}
+const semAcento = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function lerPalavras(txt, maxQtd, maxLetras) {
+  const palavras = [], avisos = [], vistas = new Set();
+  for (const bruto of String(txt || '').split(/[\n,;]+/)) {
+    const orig = limpa(bruto); if (!orig) continue;
+    const p = orig.toLocaleUpperCase('pt-BR').replace(/[^A-ZÀ-ÖØ-Ý/' -]/g, '').replace(/\s+/g, ' ').replace(/^[\s/'-]+|[\s/'-]+$/g, '');
+    const so = p.replace(/[^A-ZÀ-ÖØ-Ý]/g, '');
+    if (so.length < 2) { avisos.push(`"${orig.slice(0, 30)}" ficou de fora: precisa ter pelo menos 2 letras.`); continue; }
+    if (so.length > maxLetras) { avisos.push(`"${orig.slice(0, 30)}" ficou de fora: passa de ${maxLetras} letras.`); continue; }
+    if (vistas.has(so)) continue;
+    if (palavras.length >= maxQtd) { avisos.push(`Usei as primeiras ${maxQtd} palavras.`); break; }
+    vistas.add(so); palavras.push(p);
+  }
+  return { palavras, avisos };
+}
+// ===== sorteio repetível =====
+function sorteador(s) { s >>>= 0; return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function embaralha(l, r) { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const plural = (n, um, muitos) => `${n} ${n === 1 ? um : muitos}`;
+// ===== caça-palavras: a mesma lista, uma grade por aluno =====
+const ARQUIVO = 'caca-palavras';
+const DIRECOES = { facil: [[0, 1], [1, 0]], medio: [[0, 1], [1, 0], [1, 1], [-1, 1]], dificil: [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]] };
+const FEIAS = ['PUTA', 'PUTO', 'MERDA', 'PORRA', 'BOSTA', 'FODA', 'CUZAO', 'PICA', 'RABA', 'VACA', 'BUNDA', 'PENIS'];
+const ENCHER = 'AAAAAEEEEEIIIOOOOUUSSRRNNTTLLMMCCDDPPBBGGVFHJZXQ';
+// todos os lugares em que a palavra aparece, em qualquer das 8 direções
+function procura(g, w) {
+  const N = g.length, achados = new Map();
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (g[y][x] === w[0]) for (const [dy, dx] of DIRECOES.dificil) {
+    const c = []; let k = 0;
+    for (; k < w.length; k++) { const a = y + dy * k, b = x + dx * k; if (a < 0 || b < 0 || a >= N || b >= N || g[a][b] !== w[k]) break; c.push(a * N + b); }
+    if (k === w.length) achados.set([...c].sort((p, q) => p - q).join(), c);
+  }
+  return [...achados.values()];
+}
+function montaGrade(ws, nivel, r) {
+  const total = ws.reduce((s, w) => s + w.length, 0), dirs = DIRECOES[nivel] || DIRECOES.facil;
+  let N = Math.max(10, Math.max(...ws.map(w => w.length)), Math.ceil(Math.sqrt(total * 1.9)));
+  for (let volta = 0; volta < 400; volta++) {
+    if (volta && volta % 25 === 0) N++;
+    const g = Array.from({ length: N }, () => Array(N).fill('')), lugar = {};
+    const ok = [...ws].sort((a, b) => b.length - a.length).every(w => {
+      for (let t = 0; t < 300; t++) {
+        const [dy, dx] = dirs[Math.floor(r() * dirs.length)], m = w.length - 1, y = Math.floor(r() * N), x = Math.floor(r() * N);
+        if (y + dy * m < 0 || y + dy * m >= N || x + dx * m < 0 || x + dx * m >= N) continue;
+        if ([...w].every((c, k) => { const v = g[y + dy * k][x + dx * k]; return !v || v === c; })) {
+          [...w].forEach((c, k) => { g[y + dy * k][x + dx * k] = c; });
+          lugar[w] = { y, x, y2: y + dy * m, x2: x + dx * m }; return true;
+        }
+      }
+      return false;
+    });
+    if (!ok) continue;
+    const livre = new Set(); const sorteia = () => ENCHER[Math.floor(r() * ENCHER.length)];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!g[y][x]) { livre.add(y * N + x); g[y][x] = sorteia(); }
+    // nenhuma palavra da lista pode aparecer duas vezes, nem palavrão por acaso
+    for (let passo = 0; passo < 300; passo++) {
+      const ruins = []; let travou = false;
+      for (const w of ws) { const o = procura(g, w); if (o.length > 1) { const s = o.filter(c => c.some(i => livre.has(i))); if (s.length < o.length - 1) travou = true; ruins.push(...s); } }
+      for (const w of FEIAS) ruins.push(...procura(g, w).filter(c => c.some(i => livre.has(i))));
+      if (travou) break;
+      if (!ruins.length) return { N, g, lugar };
+      for (const c of ruins) { const l = c.filter(i => livre.has(i)), i = l[Math.floor(r() * l.length)]; g[Math.floor(i / N)][i % N] = sorteia(); }
+    }
+  }
+  return null;
+}
+function desenhaGrade(f, gr, x0, y0, lado, gabarito) {
+  const c = lado / gr.N, meio = v => (v + .5) * c;
+  if (gabarito) for (const l of Object.values(gr.lugar)) f.linha(x0 + meio(l.x), y0 + meio(l.y), x0 + meio(l.x2), y0 + meio(l.y2), { s: '#cfcfcf', e: c * .8, redonda: true });
+  const dentro = new Set();
+  if (gabarito) for (const l of Object.values(gr.lugar)) { const n = Math.max(Math.abs(l.y2 - l.y), Math.abs(l.x2 - l.x)); for (let k = 0; k <= n; k++) dentro.add((l.y + (l.y2 - l.y) / n * k) * gr.N + l.x + (l.x2 - l.x) / n * k); }
+  f.ret(x0, y0, lado, lado, { e: .5 });
+  gr.g.forEach((lin, y) => lin.forEach((ch, x) => { const d = dentro.has(y * gr.N + x); f.texto(x0 + meio(x), y0 + meio(y) + c * .22, ch, { tam: c * .62, a: 'middle', n: !gabarito || d, cor: gabarito && !d ? '#8a8a8a' : '#111111' }); }));
+}
+function gerar(e, semente) {
+  const { palavras: lidas, avisos } = lerPalavras(e.texto, 24, 16), r = sorteador(semente);
+  const itens = []; const seco = p => semAcento(p).replace(/[^A-Z]/g, '');
+  const vira = w => [...w].reverse().join('');
+  for (const p of [...lidas].sort((a, b) => seco(b).length - seco(a).length)) {
+    const w = seco(p), dona = itens.find(i => i.w.includes(w) || i.w.includes(vira(w)));
+    if (dona) avisos.push(`"${p}" ficou de fora: já aparece dentro de "${dona.p}" e daria duas respostas.`); else itens.push({ p: p.replace(/\//g, ''), w });
+  }
+  itens.sort((a, b) => lidas.indexOf(a.p) - lidas.indexOf(b.p));
+  const qtd = inteiro(e.versoes, 1, 40, 1), titulo = limpa(e.titulo).replace(/\n/g, ' ').slice(0, 60), folhas = [], grades = [];
+  if (!itens.length) return { folhas, grades, itens, avisos: ['Digite pelo menos uma palavra, uma por linha.', ...avisos], resumo: '' };
+  const vistas = new Set();
+  for (let t = 0; grades.length < qtd && t < qtd * 5; t++) { const g = montaGrade(itens.map(i => i.w), e.nivel, r); if (!g) break; const k = g.g.join(); if (!vistas.has(k)) { vistas.add(k); grades.push(g); } }
+  if (!grades.length) return { folhas, grades, itens, avisos: ['Não consegui encaixar essa lista. Tire algumas palavras e tente de novo.'], resumo: '' };
+  const acento = itens.some(i => semAcento(i.p) !== i.p), linhasLista = Math.ceil(itens.length / 3);
+  grades.forEach((gr, i) => {
+    const f = new Folha(); cabecalho(f, titulo, true);
+    if (qtd > 1) f.texto(198, 10, 'Folha ' + (i + 1), { tam: 3.6, a: 'end', n: true });
+    const lado = Math.min(182, 297 - 36 - 16 - linhasLista * 7 - 12); desenhaGrade(f, gr, 105 - lado / 2, 36, lado, false);
+    let y = 36 + lado + 9;
+    itens.forEach((it, k) => { const x = 16 + (k % 3) * 62, yy = y + Math.floor(k / 3) * 7; f.ret(x, yy - 3, 3.2, 3.2); f.texto(x + 5, yy, it.p, { tam: cabe(it.p, 54, 4.2, false) }); });
+    if (acento) f.texto(105, y + linhasLista * 7 - 1, 'Na grade, as palavras estão sem acento e sem cedilha.', { tam: 3, a: 'middle', cor: '#444444' });
+    rodape(f, 'caca-palavras-com-gabarito'); folhas.push(f);
+  });
+  if (e.gabarito !== false) for (let i = 0; i < grades.length; i += 4) {
+    const f = new Folha(); cabecalho(f, 'Gabarito' + (titulo ? ': ' + titulo : ''), false);
+    grades.slice(i, i + 4).forEach((gr, k) => { const x = 12 + (k % 2) * 96, y = 36 + Math.floor(k / 2) * 124; f.texto(x, y - 3, 'Folha ' + (i + k + 1), { tam: 4, n: true }); desenhaGrade(f, gr, x, y, 90, true); });
+    rodape(f, 'caca-palavras-com-gabarito'); folhas.push(f);
+  }
+  return { folhas, grades, itens, avisos, resumo: `${plural(grades.length, 'folha de aluno', 'folhas de aluno, cada uma com uma grade diferente')}${e.gabarito !== false ? ', mais ' + plural(folhas.length - grades.length, 'página de gabarito', 'páginas de gabarito') : ''}.` };
+}
+const ler = $ => ({ texto: $('texto').value, titulo: $('titulo').value, versoes: $('versoes').value, nivel: $('nivel').value, gabarito: $('gabarito').checked });
+function vivo($, a) { // primeiras linhas da folha 1, com o que já dá para achar nelas
+  const g = a.grades[0]; $('mini').hidden = !g; if (!g) return;
+  const m = new Set(), L = 5;
+  for (const l of Object.values(g.lugar)) { const n = Math.max(Math.abs(l.y2 - l.y), Math.abs(l.x2 - l.x)); if (l.y < L && l.y2 < L) for (let k = 0; k <= n; k++) m.add((l.y + (l.y2 - l.y) / n * k) * g.N + l.x + (l.x2 - l.x) / n * k); }
+  $('mini').style.gridTemplateColumns = `repeat(${g.N},1fr)`;
+  $('mini').innerHTML = g.g.slice(0, L).flat().map((c, i) => `<span${m.has(i) ? ' class="m"' : ''}>${c}</span>`).join('');
+}
+// ===== tela =====
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id);
+  let semente = crypto.getRandomValues(new Uint32Array(1))[0], atual, espera;
+  const todas = () => atual.folhas.map((f, i) => emSVG(f, `Página ${i + 1}`)).join('');
+  function atualizar() {
+    atual = gerar(ler($), semente);
+    const n = atual.folhas.length;
+    $('avisos').innerHTML = atual.avisos.map(a => `<p>${esc(a)}</p>`).join('');
+    $('resumo').textContent = n ? atual.resumo : 'Ainda não há folha para imprimir.';
+    $('folhas').innerHTML = atual.folhas.slice(0, 3).map((f, i) => emSVG(f, `Prévia da página ${i + 1}`)).join('') +
+      (n > 4 ? '<p class="mais">As páginas do meio (da 4 à ' + (n - 1) + ') estão no PDF.</p>' : '') + (n > 3 ? emSVG(atual.folhas[n - 1], 'Prévia da última página') : '');
+    $('baixar').disabled = $('imprimir').disabled = !n;
+    if (typeof vivo === 'function') vivo($, atual);
+  }
+  document.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(atualizar, 250); });
+  const agora = () => { clearTimeout(espera); atualizar(); return atual.folhas.length; };
+  $('sortear').onclick = () => { semente = semente * 31 + 7 >>> 0; atualizar(); };
+  $('baixar').onclick = () => { if (agora()) emPDF(atual.folhas, document.title).save(ARQUIVO + '.pdf'); };
+  $('imprimir').onclick = () => { if (agora()) window.print(); };
+  addEventListener('beforeprint', () => { agora(); $('impressao').innerHTML = todas(); });
+  addEventListener('afterprint', () => { $('impressao').innerHTML = ''; });
+  atualizar();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dominó de sílabas para imprimir com as suas palavras</title>
+<meta name="description" content="Digite as palavras e baixe um dominó de sílabas pronto para recortar. As peças fecham uma roda e vêm com gabarito. Grátis e sem cadastro.">
+<link rel="canonical" href="https://gabemanfroi.github.io/domino-de-silabas/">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%2314532d%22/%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%2226%22%20height%3D%2214%22%20rx%3D%223%22%20fill%3D%22%23fffdf0%22/%3E%3Cpath%20d%3D%22M16%2011v10%22%20stroke%3D%22%23222%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%229.500%22%20cy%3D%2216%22%20r%3D%222.500%22/%3E%3Ccircle%20cx%3D%2222.500%22%20cy%3D%2216%22%20r%3D%222.500%22/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}button,input,select,textarea{font:inherit;color:inherit}textarea,input[type=text]{width:100%}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.folha{display:block;width:100%;height:auto}#impressao{display:none}
+@page{size:A4;margin:0}
+@media print{body>*:not(#impressao){display:none!important}html,body{background:#fff!important;margin:0!important;padding:0!important}#impressao{display:block!important}#impressao .folha{width:210mm;height:296.8mm;break-after:page;border:0!important;box-shadow:none!important}#impressao .folha:last-child{break-after:auto}}
+[hidden]{display:none!important}
+body{background:#14532d;color:#f4f6e8;font:17px/1.5 Verdana,Geneva,sans-serif;font-size:16px}
+main{max-width:1060px;margin:auto;padding:16px 14px 30px}h1{font-size:clamp(1.5rem,6.4vw,2.6rem);line-height:1.1;margin:0 0 4px}.sub{margin:0 0 14px;max-width:58ch}
+#mesa{display:flex;flex-wrap:wrap;gap:8px 4px;align-items:center;margin:0 0 16px}.pedra{display:inline-flex;background:#fffdf0;color:#161616;border-radius:8px;box-shadow:0 3px 0 #b9b28c;height:42px}.pedra b{min-width:42px;padding:0 8px;display:grid;place-items:center;font-size:.95rem}.pedra b+b{border-left:2px solid #161616}.resto{padding:0 8px;font-size:.9rem}
+.caixa{background:#0c3b1f;border:1px solid #6fa37f;border-radius:14px;padding:14px;display:grid;gap:12px}
+label{display:block;font-weight:700;margin-bottom:3px}textarea,input[type=number]{background:#fffdf0;color:#161616;border:0;border-radius:8px;padding:9px;width:100%}textarea{height:92px}.chk{font-weight:400;font-size:.92rem}.peq{font-size:.9rem;margin:4px 0 0}:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}.acoes button{background:transparent;border:2px solid #fffdf0;border-radius:8px;padding:9px 14px;font-weight:700}.acoes .forte{background:#ffd34d;border-color:#ffd34d;color:#161616}
+#resumo{margin:0}#avisos p{margin:6px 0 0;padding-left:12px;border-left:3px solid #ffd34d;font-size:.9rem}
+#folhas{display:grid;gap:14px;margin:16px 0 0}#folhas .folha{border-radius:4px}.mais{margin:0}
+.texto{border-top:1px solid #6fa37f;margin-top:28px;display:grid;gap:4px 34px}.texto h2{font-size:1.15rem;color:#ffd34d;margin:18px 0 4px}.texto p{margin:0 0 8px}
+footer{padding:0 14px 30px;max-width:1060px;margin:auto;display:flex;flex-wrap:wrap;gap:6px 24px}a{color:#ffe28a}
+@media(min-width:760px){.caixa{grid-template-columns:2fr 1fr}#folhas{grid-template-columns:repeat(3,1fr)}.texto{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Dominó de sílabas</h1>
+<p class="sub">Digite as palavras. Cada peça leva o fim de uma e o começo de outra, e a última encaixa na primeira.</p>
+<div id="mesa" aria-label="Peças na ordem do jogo"></div>
+<form class="caixa" onsubmit="return false">
+<div><label for="texto">Palavras</label><textarea id="texto" spellcheck="false">gato, boneca, sapo, janela, tatu, girafa, cavalo, foguete, menino, vela, dedo, lua</textarea><p class="peq">Para mandar na separação, use barra: pro/i/bi/do.</p></div>
+<div><label for="jogos">Quantos jogos iguais</label><input type="number" id="jogos" min="1" max="10" value="1" inputmode="numeric">
+<label class="chk" for="repetir" style="margin-top:10px"><input type="checkbox" id="repetir"> Aceitar palavras que começam ou terminam igual (mais de um encaixe)</label></div>
+</form>
+<div class="acoes"><button type="button" id="baixar" class="forte">Baixar PDF</button><button type="button" id="imprimir">Imprimir</button><button type="button" id="sortear">Sortear de novo</button></div>
+<p id="resumo" role="status"></p><div id="avisos" role="status"></div>
+<div id="folhas" aria-label="Prévia das páginas"></div>
+<section class="texto">
+<div><h2>Como as peças são feitas</h2><p>A palavra é cortada depois da primeira sílaba: BO + NECA. As palavras entram em ordem sorteada. A metade direita de uma peça traz o começo da palavra, e a metade esquerda da peça seguinte traz o resto.</p></div>
+<div><h2>Exemplo</h2><p>Com GATO, SAPO e LUA saem três peças: [A | GA], [TO | SA] e [PO | LU]. GA encosta em TO, SA em PO, e LU volta para o A da primeira.</p></div>
+<div><h2>Em que papel imprimo?</h2><p>Sulfite serve. Colado em cartolina dura mais e a letra não aparece do outro lado.</p>
+<h2>Por que uma palavra saiu?</h2><p>GATO e PATO terminam em TO, e a peça serviria nos dois. Marque "aceitar" se quiser assim mesmo.</p>
+<h2>A lista fica salva?</h2><p>Não. O que você digita não sai do seu aparelho.</p></div>
+</section>
+</main>
+<footer><a href="/">Mais ferramentas grátis</a> <span>Dúvida ou erro: </span></footer>
+<div id="impressao"></div>
+<script src="jspdf.umd.min.js"></script>
+<script id="codigo">
+// ===== folha: desenha uma vez, sai em SVG (tela/impressão) e em PDF =====
+const PT = 0.352778;
+const medidor = new jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+function largura(t, tam, negrito) {
+  medidor.setFont('helvetica', negrito ? 'bold' : 'normal'); medidor.setFontSize(tam / PT);
+  return medidor.getTextWidth(String(t));
+}
+function cabe(t, max, tam, negrito) { const w = largura(t, tam, negrito); return w <= max ? tam : tam * max / w; }
+function quebra(t, max, tam, negrito) {
+  const linhas = []; let at = '';
+  for (let p of String(t).split(/\s+/).filter(Boolean)) {
+    while (largura(p, tam, negrito) > max && p.length > 1) {
+      let n = p.length - 1; while (n > 1 && largura(p.slice(0, n), tam, negrito) > max) n--;
+      if (at) { linhas.push(at); at = ''; }
+      linhas.push(p.slice(0, n)); p = p.slice(n);
+    }
+    const j = at ? at + ' ' + p : p;
+    if (largura(j, tam, negrito) <= max) at = j; else { linhas.push(at); at = p; }
+  }
+  if (at) linhas.push(at);
+  return linhas;
+}
+class Folha {
+  constructor() { this.ops = []; }
+  texto(x, y, t, o = {}) { this.ops.push({ k: 't', x, y, t: String(t), tam: o.tam || 4, n: !!o.n, a: o.a || 'start', cor: o.cor || '#111111' }); }
+  ret(x, y, w, h, o = {}) { this.ops.push({ k: 'r', x, y, w, h, f: o.f, s: o.s === undefined ? '#111111' : o.s, e: o.e || .3, d: o.d, r: o.r || 0 }); }
+  linha(x1, y1, x2, y2, o = {}) { this.ops.push({ k: 'l', x1, y1, x2, y2, s: o.s || '#111111', e: o.e || .3, d: o.d, redonda: o.redonda }); }
+  circ(x, y, r, o = {}) { this.ops.push({ k: 'c', x, y, r, f: o.f, s: o.s === undefined ? '#111111' : o.s, e: o.e || .3 }); }
+}
+const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const num = v => +v.toFixed(3);
+function emSVG(f, rotulo) {
+  const s = f.ops.map(o => {
+    const tr = o.k !== 't' ? `${o.s ? `stroke="${o.s}" stroke-width="${o.e}"` : ''} ${o.d ? `stroke-dasharray="${o.d}"` : ''} fill="${o.f || 'none'}"` : '';
+    if (o.k === 't') return `<text x="${num(o.x)}" y="${num(o.y)}" font-size="${num(o.tam)}" text-anchor="${o.a}"${o.n ? ' font-weight="700"' : ''} fill="${o.cor}">${esc(o.t)}</text>`;
+    if (o.k === 'r') return `<rect x="${num(o.x)}" y="${num(o.y)}" width="${num(o.w)}" height="${num(o.h)}" rx="${o.r}" ${tr}/>`;
+    if (o.k === 'c') return `<circle cx="${num(o.x)}" cy="${num(o.y)}" r="${num(o.r)}" ${tr}/>`;
+    return `<line x1="${num(o.x1)}" y1="${num(o.y1)}" x2="${num(o.x2)}" y2="${num(o.y2)}" ${tr}${o.redonda ? ' stroke-linecap="round"' : ''}/>`;
+  }).join('');
+  return `<svg class="folha" viewBox="0 0 210 297" role="img" aria-label="${esc(rotulo)}" font-family="Helvetica,Arial,sans-serif"><rect width="210" height="297" fill="#fff"/>${s}</svg>`;
+}
+function emPDF(folhas, titulo) {
+  const d = new jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
+  d.setProperties({ title: titulo });
+  folhas.forEach((f, i) => {
+    if (i) d.addPage();
+    for (const o of f.ops) {
+      if (o.k === 't') {
+        d.setFont('helvetica', o.n ? 'bold' : 'normal'); d.setFontSize(o.tam / PT); d.setTextColor(o.cor);
+        d.text(o.t, o.x, o.y, { align: { start: 'left', middle: 'center', end: 'right' }[o.a] }); continue;
+      }
+      if (o.s) { d.setDrawColor(o.s); d.setLineWidth(o.e); }
+      d.setLineDashPattern(o.d ? o.d.split(' ').map(Number) : [], 0);
+      d.setLineCap(o.redonda ? 'round' : 'butt');
+      if (o.f) d.setFillColor(o.f);
+      const m = o.f ? (o.s ? 'FD' : 'F') : 'S';
+      if (o.k === 'r') o.r ? d.roundedRect(o.x, o.y, o.w, o.h, o.r, o.r, m) : d.rect(o.x, o.y, o.w, o.h, m);
+      else if (o.k === 'c') d.circle(o.x, o.y, o.r, m);
+      else d.line(o.x1, o.y1, o.x2, o.y2);
+    }
+  });
+  return d;
+}
+function rodape(f, slug) { f.texto(105, 291, 'gabemanfroi.github.io/' + slug, { tam: 2.6, a: 'middle', cor: '#666666' }); }
+function cabecalho(f, titulo, comNome) {
+  const t = titulo || ' ';
+  f.texto(105, 19, t, { tam: cabe(t, 160, 7, true), n: true, a: 'middle' });
+  if (comNome) {
+    f.texto(12, 30, 'Nome:', { tam: 4 }); f.linha(25, 30.5, 140, 30.5);
+    f.texto(146, 30, 'Data:', { tam: 4 }); f.linha(157, 30.5, 198, 30.5);
+  }
+}
+// ===== entrada =====
+// só o que a fonte do PDF sabe escrever
+function limpa(t) {
+  return String(t == null ? '' : t).normalize('NFC').replace(/[“”„]/g, '"').replace(/[‘’`´]/g, "'").replace(/[–—−]/g, '-').replace(/…/g, '...')
+    .replace(/[^\x20-\x7e\xa1-\xac\xae-\xff\n]/g, ' ').replace(/[ \t]+/g, ' ').trim();
+}
+function inteiro(v, min, max, padrao) {
+  const s = String(v == null ? '' : v).trim().replace(',', '.');
+  if (!s) return padrao;
+  const n = Math.floor(Number(s));
+  return Number.isNaN(n) ? padrao : Math.min(max, Math.max(min, n));
+}
+const semAcento = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function lerPalavras(txt, maxQtd, maxLetras) {
+  const palavras = [], avisos = [], vistas = new Set();
+  for (const bruto of String(txt || '').split(/[\n,;]+/)) {
+    const orig = limpa(bruto); if (!orig) continue;
+    const p = orig.toLocaleUpperCase('pt-BR').replace(/[^A-ZÀ-ÖØ-Ý/' -]/g, '').replace(/\s+/g, ' ').replace(/^[\s/'-]+|[\s/'-]+$/g, '');
+    const so = p.replace(/[^A-ZÀ-ÖØ-Ý]/g, '');
+    if (so.length < 2) { avisos.push(`"${orig.slice(0, 30)}" ficou de fora: precisa ter pelo menos 2 letras.`); continue; }
+    if (so.length > maxLetras) { avisos.push(`"${orig.slice(0, 30)}" ficou de fora: passa de ${maxLetras} letras.`); continue; }
+    if (vistas.has(so)) continue;
+    if (palavras.length >= maxQtd) { avisos.push(`Usei as primeiras ${maxQtd} palavras.`); break; }
+    vistas.add(so); palavras.push(p);
+  }
+  return { palavras, avisos };
+}
+// ===== sorteio repetível =====
+function sorteador(s) { s >>>= 0; return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function embaralha(l, r) { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const plural = (n, um, muitos) => `${n} ${n === 1 ? um : muitos}`;
+// ===== separação de sílabas do português (palavra em maiúsculas) =====
+// PRO/I/BI/DO manda na regra; hífen e espaço separam palavras compostas
+const SILABAS_FIXAS = { 'PROIBIDO': 'PRO/I/BI/DO', 'PROIBIR': 'PRO/I/BIR', 'REUNIÃO': 'RE/U/NI/ÃO', 'REUNIR': 'RE/U/NIR', 'SUBLINHAR': 'SUB/LI/NHAR', 'SUBLINHADO': 'SUB/LI/NHA/DO' };
+function separa(palavra) {
+  const P = palavra.replace(/'/g, '');
+  if (P.includes('/')) return P.split('/').map(s => s.replace(/[ -]/g, '')).filter(Boolean);
+  if (/[ -]/.test(P)) return P.split(/[ -]+/).filter(Boolean).flatMap(separa);
+  if (SILABAS_FIXAS[P]) return SILABAS_FIXAS[P].split('/');
+  const V = /[AEIOUYÁÉÍÓÚÂÊÔÃÕÀÜ]/, ehV = i => i >= 0 && i < P.length && V.test(P[i]) && !mudo[i], mudo = [];
+  for (let i = 0; i < P.length - 1; i++) if (P[i + 1] === 'U' && 'QG'.includes(P[i]) && V.test(P[i + 2] || '') ) mudo[i + 1] = true;
+  // núcleos: [início, fim] de cada grupo de vogais que fica junto
+  const nuc = []; let i = 0;
+  while (i < P.length) {
+    if (!ehV(i)) { i++; continue; }
+    let fim = i; const a = P[i], b = P[i + 1];
+    if (ehV(i + 1)) {
+      if (/^(ÃO|ÃE|ÕE|ÃI)$/.test(a + b)) fim = i + 1;
+      else if (/[IU]/.test(b) && a !== b && /[AEOIUÁÉÓÂÊÔ]/.test(a)) {
+        const c = P[i + 2], d = P[i + 3];
+        const fechaComConsoante = c && /[LMNRZ]/.test(c) && !(d && V.test(d));
+        const antesDeNH = c === 'N' && d === 'H';
+        const saiu = b === 'I' && c === 'U' && /^S?$/.test(P.slice(i + 3));
+        if (!fechaComConsoante && !antesDeNH && !saiu) fim = i + 1;
+      } else if (/[IUEO]/.test(a) && /[AEO]/.test(b) && /^S?$/.test(P.slice(i + 2)) && nuc.length && /[ÁÉÍÓÚÂÊÔ]/.test(P.slice(nuc[nuc.length - 1][0], nuc[nuc.length - 1][1] + 1)) && !ehV(i - 1)) fim = i + 1; // his-tó-ria
+    }
+    nuc.push([i, fim]); i = fim + 1;
+  }
+  if (nuc.length < 2) return [P];
+  const cortes = [];
+  for (let k = 1; k < nuc.length; k++) {
+    const de = nuc[k - 1][1] + 1, ate = nuc[k][0]; let ini = ate; // consoantes em [de, ate)
+    if (ate > de) {
+      ini = ate - 1; if (mudo[ini]) ini--;
+      const par = P[ini - 1] + P[ini];
+      if (ini - 1 >= de && /^(CH|LH|NH|[PBTCGFV][LR]|DR)$/.test(par)) ini--;
+    }
+    cortes.push(ini);
+  }
+  return [0, ...cortes].map((c, k) => P.slice(c, cortes[k]));
+}
+// ===== dominó: cada peça tem o fim de uma palavra e o começo da próxima =====
+const ARQUIVO = 'domino-de-silabas';
+function gerar(e, semente) {
+  const { palavras, avisos } = lerPalavras(e.texto, 40, 16), r = sorteador(semente); let itens = [];
+  for (const p of palavras) {
+    const s = separa(p), nome = p.replace(/\//g, '');
+    if (s.length < 2) { avisos.push(`"${nome}" ficou de fora: tem uma sílaba só.`); continue; }
+    const it = { nome, ini: s[0], fim: s.slice(1).join(''), s };
+    const igual = itens.find(o => o.ini === it.ini || o.fim === it.fim);
+    if (igual && !e.repetir) { avisos.push(`"${nome}" ficou de fora: ${igual.ini === it.ini ? 'começa' : 'termina'} igual a "${igual.nome}" e a peça serviria em dois lugares.`); continue; }
+    itens.push(it);
+  }
+  const base = { folhas: [], itens, pecas: [], ordem: [], avisos, resumo: '' };
+  if (itens.length < 3) { avisos.unshift('O dominó precisa de pelo menos 3 palavras com duas sílabas ou mais.'); return base; }
+  const ordem = embaralha(itens, r), n = ordem.length;
+  const cadeia = ordem.map((it, i) => ({ esq: ordem[(i + n - 1) % n].fim, dir: it.ini })); // peça i + peça i+1 formam ordem[i]
+  // não deixa a folha entregar a resposta: peças vizinhas na folha não são vizinhas no jogo
+  let ids = [...cadeia.keys()]; for (let t = 0; t < 300; t++) { ids = embaralha(ids, r); if (!ids.some((v, k) => k && (ids[k - 1] + 1) % n === v)) break; }
+  const pecas = ids.map(i => ({ ...cadeia[i], i })), jogos = inteiro(e.jogos, 1, 10, 1), folhas = [], slug = 'domino-de-silabas', todas = [];
+  for (let j = 0; j < jogos; j++) pecas.forEach(p => todas.push({ ...p, j }));
+  const porPagina = 14;
+  for (let j = 0; j < jogos; j++) for (let i = 0; i < n; i += porPagina) {
+    const f = new Folha();
+    pecas.slice(i, i + porPagina).forEach((p, k) => {
+      const x = 11 + (k % 2) * 96, y = 12 + Math.floor(k / 2) * 39, w = 92, h = 35;
+      f.ret(x, y, w, h, { e: .8, r: 4 }); f.linha(x + w / 2, y + 4, x + w / 2, y + h - 4, { e: .8 });
+      [[p.esq, x + w / 4], [p.dir, x + w * .75]].forEach(([t, cx]) => { const m = cabe(t, 39, 14, true); f.texto(cx, y + h / 2 + m * .36, t, { tam: m, n: true, a: 'middle' }); });
+      if (jogos > 1) f.texto(x + w - 3, y + h - 2, 'jogo ' + (j + 1), { tam: 2.4, a: 'end', cor: '#555555' });
+    });
+    rodape(f, slug); folhas.push(f);
+  }
+  const f = new Folha(); cabecalho(f, 'Gabarito do dominó', false);
+  f.texto(12, 29, 'Como jogar: espalhe as peças. A criança encosta a metade da direita na metade da esquerda', { tam: 3.7 });
+  f.texto(12, 34, 'de outra peça para formar uma palavra. A última peça se liga à primeira e fecha a roda.', { tam: 3.7 });
+  ordem.forEach((it, i) => { const c = i % 2, l = Math.floor(i / 2), x = 12 + c * 96, y = 45 + l * 11; f.texto(x, y, (i + 1) + '.', { tam: 3.8 }); f.ret(x + 9, y - 5.5, 46, 8, { r: 1.5 }); const t = `${it.ini} + ${it.fim}`; f.texto(x + 32, y, t, { tam: cabe(t, 42, 4, true), n: true, a: 'middle' }); f.texto(x + 58, y, it.nome, { tam: cabe(it.nome, 34, 4, false) }); });
+  rodape(f, slug); folhas.push(f);
+  if (e.repetir && (new Set(itens.map(i => i.ini)).size < n || new Set(itens.map(i => i.fim)).size < n)) avisos.push('Há metades repetidas: a turma pode fechar a roda antes de usar todas as peças.');
+  return { ...base, folhas, ordem, pecas, cadeia, resumo: `${plural(n, 'peça', 'peças')} por jogo, ${plural(jogos, 'jogo', 'jogos')}, mais a página de gabarito: ${folhas.length} páginas.` };
+}
+const ler = $ => ({ texto: $('texto').value, jogos: $('jogos').value, repetir: $('repetir').checked });
+function vivo($, a) { const c = a.cadeia || []; $('mesa').innerHTML = c.slice(0, 8).map(p => `<span class="pedra"><b>${esc(p.esq)}</b><b>${esc(p.dir)}</b></span>`).join('') + (c.length > 8 ? `<span class="resto">e mais ${c.length - 8}</span>` : ''); }
+// ===== tela =====
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id);
+  let semente = crypto.getRandomValues(new Uint32Array(1))[0], atual, espera;
+  const todas = () => atual.folhas.map((f, i) => emSVG(f, `Página ${i + 1}`)).join('');
+  function atualizar() {
+    atual = gerar(ler($), semente);
+    const n = atual.folhas.length;
+    $('avisos').innerHTML = atual.avisos.map(a => `<p>${esc(a)}</p>`).join('');
+    $('resumo').textContent = n ? atual.resumo : 'Ainda não há folha para imprimir.';
+    $('folhas').innerHTML = atual.folhas.slice(0, 3).map((f, i) => emSVG(f, `Prévia da página ${i + 1}`)).join('') +
+      (n > 4 ? '<p class="mais">As páginas do meio (da 4 à ' + (n - 1) + ') estão no PDF.</p>' : '') + (n > 3 ? emSVG(atual.folhas[n - 1], 'Prévia da última página') : '');
+    $('baixar').disabled = $('imprimir').disabled = !n;
+    if (typeof vivo === 'function') vivo($, atual);
+  }
+  document.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(atualizar, 250); });
+  const agora = () => { clearTimeout(espera); atualizar(); return atual.folhas.length; };
+  $('sortear').onclick = () => { semente = semente * 31 + 7 >>> 0; atualizar(); };
+  $('baixar').onclick = () => { if (agora()) emPDF(atual.folhas, document.title).save(ARQUIVO + '.pdf'); };
+  $('imprimir').onclick = () => { if (agora()) window.print(); };
+  addEventListener('beforeprint', () => { agora(); $('impressao').innerHTML = todas(); });
+  addEventListener('afterprint', () => { $('impressao').innerHTML = ''; });
+  atualizar();
+}
+</script>
+</body>
+</html>

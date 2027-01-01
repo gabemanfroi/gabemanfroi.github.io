@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Print Quote Calculator: Plates, Failed Prints and a Customer PDF</title>
+<meta name="description" content="Price a 3D print order by the plate. Counts plates, allows for failed prints, shows when a few extra pieces cost almost nothing, and makes a clean customer PDF.">
+<link rel="canonical" href="https://gabemanfroi.github.io/3d-print-quote/">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;line-height:1.5;overflow-wrap:anywhere}section,figure,div{min-width:0}
+input,select,button{font:inherit;color:inherit;max-width:100%}input:not([type=checkbox]),select{width:100%;min-width:0;min-height:42px;padding:8px 10px;font-size:16px}
+label{display:block;min-width:0}label>span:first-child{display:block;font-size:.82rem;font-weight:600;margin-bottom:3px}
+label.ck{display:flex;gap:8px;align-items:center;min-height:42px}label.ck input{width:20px;height:20px;flex:none}label.ck span{margin:0!important}
+button{cursor:pointer;min-height:42px}fieldset{min-width:0;margin:0}.err{display:block;font-size:.76rem;color:#a11212;font-weight:600}
+svg{display:block;width:100%;height:auto}:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}table{border-collapse:collapse;width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+
+body{background:#15191e;color:#e8ecef;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:15px}
+header,main,footer{max-width:1120px;margin:auto;padding:0 16px}h1{font-size:clamp(1.3rem,5.4vw,2.1rem);line-height:1.15;margin:18px 0 6px;letter-spacing:-.03em}header p{margin:0 0 14px;max-width:62ch}
+.bed{border:1px solid #47525d;background:linear-gradient(#2a323a 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#2a323a 1px,transparent 1px) 0 0/22px 22px,#1b2127;padding:14px}
+.price{font-size:2.3rem;font-weight:800;color:#ff9a3c;line-height:1.05}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.facts div{background:#15191e;border:1px solid #47525d;padding:8px;font-size:.76rem}.facts b{display:block;font-size:1.05rem;color:#fff}
+.tip{border-left:4px solid #ff9a3c;padding:4px 0 4px 10px;margin:10px 0}.tip:empty{display:none}.warn{color:#ffb4a8;font-weight:700}.warn:empty{display:none}
+.go{background:#ff9a3c;color:#1c1206;border:0;font-weight:800;padding:12px 18px;width:100%}
+h2{font-size:1.02rem;margin:22px 0 8px;color:#ff9a3c;text-transform:none}
+input,select{background:#0e1114;border:1px solid #66737f;color:#fff;border-radius:0}.err{color:#ffb4a8}::placeholder{color:#98a4ae}
+.row{border:1px solid #47525d;padding:8px 10px 10px;margin-bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.row legend{padding:0 6px;color:#ff9a3c}.f-name{grid-column:1/-1}.del{justify-self:end;align-self:end;background:none;border:1px solid #66737f;padding:0 12px}.add{background:none;border:1px dashed #ff9a3c;padding:0 16px;color:#ff9a3c}
+.scroll{overflow-x:auto}td,th{text-align:right;padding:6px 4px;border-bottom:1px solid #38424b;font-size:.82rem}td:first-child,th:first-child{text-align:left;overflow-wrap:anywhere}.small{font-size:.82rem;margin:6px 0}
+.info{max-width:72ch}footer{font-size:.82rem;padding-bottom:30px;margin-top:24px}a{color:#ffb36b}#reset{background:none;border:0;text-decoration:underline;padding:0;text-align:left}
+@media(min-width:900px){.tool{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}.bed{order:2;position:sticky;top:16px}.form{order:1}.form h2:first-child{margin-top:0}.row{grid-template-columns:repeat(4,1fr)}.del{grid-column:-2}}
+</style>
+</head>
+<body>
+<header><h1>3D print quote, priced by the plate</h1><p>An order for 40 clips is not 40 small prints. It is 4 plates, one of them half empty. Quote what your printer will really do.</p></header>
+<main><div class="tool">
+<section class="bed" aria-live="polite"><div>Quote total</div><div class="price" id="price"></div><div class="facts" id="facts"></div><div id="tips"></div><p class="warn" id="warn"></p><button class="go" id="pdf" type="button">Download customer quote (PDF)</button><p class="small">The PDF shows prices only. Your costs and markup stay here.</p>
+<h2>Where the money goes</h2><div class="scroll"><table id="cost"></table></div></section>
+<section class="form">
+<h2>Parts, as sliced</h2><div id="items"></div>
+<h2>Your shop</h2><p class="small">Example numbers. Put in your own.</p>
+<div class="g2">
+<label><span>Spool price</span><input data-k="spool" inputmode="decimal" data-min="0" data-max="100000"></label>
+<label><span>Spool weight (g)</span><input data-k="grams" inputmode="decimal" data-min="1" data-max="100000"></label>
+<label><span>Printer cost per hour</span><input data-k="rate" inputmode="decimal" data-min="0" data-max="10000"></label>
+<label><span>Plates that fail (%)</span><input data-k="fail" inputmode="decimal" data-min="0" data-max="90"></label>
+<label><span>Your minutes per plate</span><input data-k="min" inputmode="decimal" data-min="0" data-max="10000"></label>
+<label><span>Your time, per hour</span><input data-k="wage" inputmode="decimal" data-min="0" data-max="10000"></label>
+<label><span>Markup on cost (%)</span><input data-k="mark" inputmode="decimal" data-min="0" data-max="1000"></label>
+<label><span>Setup fee, one time</span><input data-k="setup" inputmode="decimal" data-min="0" data-max="1000000"></label>
+<label><span>Printers on this job</span><input data-k="printers" inputmode="numeric" data-min="1" data-max="500"></label>
+<label><span>Hours each runs a day</span><input data-k="hours" inputmode="decimal" data-min="1" data-max="24"></label>
+</div>
+<h2>On the quote</h2>
+<div class="g2"><label><span>Your shop name</span><input data-k="shop" maxlength="60"></label><label><span>Customer</span><input data-k="to" maxlength="60"></label>
+<label><span>Quote number</span><input data-k="no" maxlength="20"></label><label><span>Good for (days)</span><input data-k="valid" inputmode="numeric" data-min="1" data-max="365"></label>
+<label><span>Currency sign</span><select data-k="cur"><option>$</option><option>£</option><option>€</option></select></label><label><span>Paper</span><select data-k="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select></label></div>
+<label style="margin-top:10px"><span>Note to the customer</span><input data-k="note" maxlength="160"></label>
+</section></div>
+<section class="info">
+<h2>How it is worked out</h2>
+<p>Plates = pieces ÷ pieces per plate, rounded up. If 8% of plates fail, you start 1 ÷ 0.92 plates for each good one, and filament, printer hours and your minutes all grow by that much. Then comes the markup. The setup fee is added once, without markup.</p>
+<p><b>Example:</b> 40 clips at 12 per plate are 4 plates. With 8% failing, plan for 4 ÷ 0.92 = 4.35 plates. At 96 g a plate that is <b>417 g</b> of filament, not the 320 g the 40 clips weigh.</p>
+<h2>Questions</h2>
+<p><b>What goes in "printer cost per hour"?</b> What you want each printing hour to pay for: wear, parts, power and replacing the machine one day. If you have no number yet, divide the printer's price by the hours you expect from it, then add your running costs.</p>
+<p><b>The last plate is half full. Should I charge all of it?</b> This page does, because a half plate still uses a slot and your time. Enter grams and hours for a full plate. If the last one is much shorter, add it as its own part.</p>
+<p><b>Is tax included?</b> No. Say so in the note if you need to add it.</p>
+</section></main>
+<footer><p><a href="/">More free tools</a> · </p><p>What you type stays in this browser. <button type="button" id="reset">Clear it and reload the example</button></p></footer>
+<script src="jspdf.umd.min.js"></script>
+<script id="calc">
+// Reads "1,5", "1.5", "1,234.50" and "$12". Returns null when it is not a usable number.
+function num(s){
+  s=String(s==null?'':s).trim().replace(/[\s$£€%]/g,'');
+  if(!/^[\d.,]+$/.test(s)||!/\d/.test(s))return null;
+  const c=s.lastIndexOf(','),d=s.lastIndexOf('.');
+  if(c>=0&&d>=0){const t=c>d?'.':',';s=s.split(t).join('').replace(',','.')}
+  else if(c>=0){s=/^[1-9]\d{0,2}(,\d{3})+$/.test(s)?s.replace(/,/g,''):s.replace(',','.')}
+  const n=Number(s);return Number.isFinite(n)?n:null;
+}
+function val(s,lo,hi){const n=num(s);return n===null?lo:Math.min(hi,Math.max(lo,n))}
+
+function quote(S){
+  const v=(k,a,b)=>val(S[k],a,b),gram=v('spool',0,1e5)/v('grams',1,1e5),rate=v('rate',0,1e4),f=v('fail',0,90)/100,wage=v('wage',0,1e4)/60*v('min',0,1e4),mk=1+v('mark',0,1000)/100,setup=Math.round(v('setup',0,1e6)*100)/100;
+  const lines=S.items.map(r=>{
+    const qty=Math.round(val(r.qty,0,1e6)),per=Math.max(1,Math.floor(val(r.per,1,1e5))),g=val(r.g,0,1e5),h=val(r.h,0,1000);
+    const plates=Math.ceil(qty/per),runs=plates/(1-f);
+    const fil=runs*g*gram,mach=runs*h*rate,lab=runs*wage,cost=fil+mach+lab;
+    const unit=qty?Math.ceil(cost*mk/qty*100-1e-6)/100:0;
+    return{name:String(r.name||'').trim()||'Printed part',qty,per,plates,runs,spare:plates*per-qty,grams:runs*g,hours:runs*h,fil,mach,lab,cost,unit,total:Math.round(unit*qty*100)/100,fullUnit:plates?cost*mk/(plates*per):0};
+  });
+  const sum=k=>lines.reduce((a,l)=>a+l[k],0),hours=sum('hours');
+  return{lines,setup,plates:sum('plates'),grams:sum('grams'),hours,fil:sum('fil'),mach:sum('mach'),lab:sum('lab'),cost:sum('cost'),total:Math.round((sum('total')+setup)*100)/100,days:Math.ceil(hours/(Math.round(v('printers',1,500))*v('hours',1,24))-1e-9)};
+}
+</script>
+<script>
+const KEY='3d-print-quote';
+const EXAMPLE={items:[{name:'Cable clip, black',qty:'40',per:'12',g:'96',h:'4.5'},{name:'Wall planter',qty:'6',per:'2',g:'210',h:'9'}],spool:'22',grams:'1000',rate:'1',fail:'8',min:'6',wage:'20',mark:'40',setup:'15',printers:'1',hours:'16',shop:'Your shop',to:'Customer name',no:'001',valid:'14',cur:'$',paper:'letter',note:'Color and finish as in the sample. Tax and shipping not included.'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S;
+function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  S=Object.assign(JSON.parse(JSON.stringify(EXAMPLE)),s&&typeof s==='object'?s:{});}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function check(el){
+  if(!el.dataset.min)return;
+  const lo=+el.dataset.min,hi=+el.dataset.max,t=el.value.trim(),n=num(t);
+  const m=t===''?(el.dataset.blank?'':'Empty: using '+lo):n===null?'Numbers only: using '+lo:n<lo?'Lowest is '+lo:n>hi?'Highest is '+hi:'';
+  let e=el.parentNode.querySelector('.err');
+  if(m&&!e){e=document.createElement('span');e.className='err';el.parentNode.appendChild(e)}
+  if(e)e.textContent=m;
+  el.toggleAttribute('aria-invalid',!!m);
+}
+function bind(){
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    const k=el.dataset.k,box=el.type==='checkbox';
+    if(box)el.checked=!!S[k];else el.value=S[k];
+    check(el);
+    el.oninput=()=>{S[k]=box?el.checked:el.value;check(el);store();render()};
+  });
+}
+// fields: [key,label,type,min,max,placeholder]
+function rows(box,key,fields,blank,noun,max){
+  const draw=()=>{
+    box.innerHTML=S[key].map((r,i)=>'<fieldset class="row"><legend>'+noun+' '+(i+1)+'</legend>'+fields.map(f=>
+      '<label class="f-'+f[0]+'"><span>'+f[1]+'</span><input data-i="'+i+'" data-f="'+f[0]+'" type="'+(f[2]==='date'?'date':'text')+'"'+
+      (f[2]==='num'?' inputmode="decimal" data-min="'+f[3]+'" data-max="'+f[4]+'"'+(f[6]?' data-blank="'+f[6]+'"':''):' maxlength="60"')+
+      (f[5]?' placeholder="'+f[5]+'"':'')+' value="'+esc(r[f[0]]==null?'':r[f[0]])+'"></label>').join('')+
+      '<button type="button" class="del" data-del="'+i+'" aria-label="Remove '+noun.toLowerCase()+' '+(i+1)+'">Remove</button></fieldset>').join('')+
+      (S[key].length<max?'<button type="button" class="add">+ Add '+noun.toLowerCase()+'</button>':'');
+    box.querySelectorAll('input').forEach(check);
+  };
+  box.oninput=e=>{const t=e.target;if(t.dataset.f){S[key][t.dataset.i][t.dataset.f]=t.value;check(t);store();render()}};
+  box.onclick=e=>{const t=e.target;
+    if(t.dataset.del!==undefined){S[key].splice(+t.dataset.del,1);if(!S[key].length)S[key].push({...blank});store();draw();render()}
+    else if(t.className==='add'){S[key].push({...blank});store();draw();render();const f=box.querySelectorAll('fieldset');f[f.length-1].querySelector('input').focus()}};
+  draw();
+}
+
+// Everything printable is a list of shapes in millimetres, drawn both on screen (SVG) and in the PDF.
+const PDF_OK=/[^\x20-\x7E\xA0-\xFF€‘’“”–—•…™]/g;
+const safe=s=>String(s).replace(/\s+/g,' ').replace(PDF_OK,'?');
+const T=(v,x,y,s,o)=>Object.assign({t:'t',v:safe(v),x,y,s,b:0,f:'helvetica',c:'#000000',a:'l',r:0},o);
+const LN=(x1,y1,x2,y2,w,c,d)=>({t:'l',x1,y1,x2,y2,w:w||.2,c:c||'#000000',d:d||0});
+const R=(x,y,w,h,fill,stroke,lw)=>({t:'r',x,y,w,h,fill:fill||'',stroke:stroke||'',lw:lw||.2});
+function measurer(doc){return(v,s,b,f)=>{doc.setFont(f||'helvetica',b?'bold':'normal');doc.setFontSize(s);return doc.getTextWidth(safe(v))}}
+function fit(v,w,s,min,m,b,f){v=safe(v);while(s>min&&m(v,s,b,f)>w)s=Math.max(min,s-.5);
+  if(m(v,s,b,f)>w){while(v.length>1&&m(v+'…',s,b,f)>w)v=v.slice(0,-1);v=v.trimEnd()+'…'}return{v,s}}
+function toSVG(ops,x,y,w,h,label){
+  return'<svg viewBox="'+[x,y,w,h].join(' ')+'" role="img" aria-label="'+label+'" xmlns="http://www.w3.org/2000/svg">'+ops.map(o=>
+    o.t==='t'?'<text x="'+o.x+'" y="'+o.y+'" font-size="'+o.s*.352778+'" font-family="'+(o.f==='times'?'Times New Roman,Times,serif':'Helvetica,Arial,sans-serif')+'"'+(o.b?' font-weight="700"':'')+' fill="'+o.c+'" text-anchor="'+({l:'start',c:'middle',r:'end'})[o.a]+'"'+(o.r?' transform="rotate('+-o.r+' '+o.x+' '+o.y+')"':'')+'>'+esc(o.v)+'</text>':
+    o.t==='l'?'<line x1="'+o.x1+'" y1="'+o.y1+'" x2="'+o.x2+'" y2="'+o.y2+'" stroke="'+o.c+'" stroke-width="'+o.w+'"'+(o.d?' stroke-dasharray="'+o.d+'"':'')+'/>':
+    '<rect x="'+o.x+'" y="'+o.y+'" width="'+o.w+'" height="'+o.h+'" fill="'+(o.fill||'none')+'"'+(o.stroke?' stroke="'+o.stroke+'" stroke-width="'+o.lw+'"':'')+'/>').join('')+'</svg>';
+}
+function toPDF(doc,ops){
+  for(const o of ops){
+    if(o.t==='t'){doc.setFont(o.f,o.b?'bold':'normal');doc.setFontSize(o.s);doc.setTextColor(o.c);
+      const w=doc.getTextWidth(o.v),k=o.a==='c'?-w/2:o.a==='r'?-w:0,q=o.r*Math.PI/180;
+      doc.text(o.v,o.x+k*Math.cos(q),o.y-k*Math.sin(q),{angle:o.r});}
+    else if(o.t==='l'){doc.setDrawColor(o.c);doc.setLineWidth(o.w);doc.setLineDashPattern(o.d?[o.d,o.d]:[],0);doc.line(o.x1,o.y1,o.x2,o.y2)}
+    else{doc.setLineDashPattern([],0);doc.setLineWidth(o.lw);if(o.fill)doc.setFillColor(o.fill);if(o.stroke)doc.setDrawColor(o.stroke);doc.rect(o.x,o.y,o.w,o.h,o.fill&&o.stroke?'FD':o.fill?'F':'S')}
+  }
+}
+function newPDF(paper,land){return new jspdf.jsPDF({unit:'mm',format:paper==='a4'?'a4':'letter',orientation:land?'landscape':'portrait'})}
+function oddChars(){const m=JSON.stringify(S).match(PDF_OK);return m?'These characters are not in the PDF font and will print as "?": '+[...new Set(m.join(''))].slice(0,8).join(' '):''}
+
+const mo=n=>S.cur+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),nn=(n,d)=>n.toLocaleString('en-US',{maximumFractionDigits:d||0});
+const day=d=>d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+const m=measurer(newPDF('letter'));
+function pages(Q,now){
+  const W=S.paper==='a4'?210:215.9,H=S.paper==='a4'?297:279.4,L=20,Rr=W-20,out=[];let o=[],y;
+  const head=()=>{o.push(R(L,y-6,Rr-L,9,'#222a31'),T('Item',L+3,y,10,{b:1,c:'#ffffff'}),T('Qty',Rr-72,y,10,{b:1,c:'#ffffff',a:'r'}),T('Each',Rr-38,y,10,{b:1,c:'#ffffff',a:'r'}),T('Amount',Rr-3,y,10,{b:1,c:'#ffffff',a:'r'}));y+=10};
+  const room=n=>{if(y+n>H-20){out.push(o);o=[];y=26;head()}};
+  const s=fit(S.shop||'Quote',110,22,11,m,1);o.push(T(s.v,L,28,s.s,{b:1}),T('Quote'+(S.no?' '+S.no:''),Rr,28,14,{a:'r'}),R(L,33,Rr-L,1.2,'#d96b0b'));
+  const c=fit('For: '+(S.to||''),100,12,8,m);o.push(T(c.v,L,43,c.s),T('Date: '+day(now),Rr,43,10.5,{a:'r'}),T('Good until: '+day(new Date(now.getTime()+Math.round(val(S.valid,1,365))*864e5)),Rr,49,10.5,{a:'r'}));
+  y=64;head();
+  const line=(n,q,u,t)=>{room(9);const k=fit(n,Rr-L-92,11,8,m),z=fit(t,34,11,7,m);o.push(T(k.v,L+3,y,k.s),T(q,Rr-72,y,11,{a:'r'}),T(u,Rr-38,y,11,{a:'r'}),T(z.v,Rr-3,y,z.s,{a:'r'}),LN(L,y+3,Rr,y+3,.15,'#bbbbbb'));y+=9};
+  Q.lines.filter(l=>l.qty).forEach(l=>line(l.name,nn(l.qty),mo(l.unit),mo(l.total)));
+  if(Q.setup)line('Setup and file preparation','1',mo(Q.setup),mo(Q.setup));
+  room(40);y+=6;o.push(T('Total',Rr-62,y,15,{b:1,a:'r'}));const t=fit(mo(Q.total),56,17,9,m,1);o.push(T(t.v,Rr-3,y,t.s,{b:1,a:'r'}));
+  y+=14;o.push(T('Printing time: about '+nn(Q.days)+(Q.days===1?' day':' days')+' from your approval.',L,y,10.5));
+  if(S.note){y+=7;let w='';for(const p of safe(S.note).split(' ')){if(w&&m(w+' '+p,10.5,0)>Rr-L){o.push(T(w,L,y,10.5));y+=5.5;w=p}else w=w?w+' '+p:p}const z=fit(w,Rr-L,10.5,5,m);o.push(T(z.v,L,y,z.s))}
+  out.push(o);return out;
+}
+function render(){
+  const Q=quote(S);
+  $('#price').textContent=mo(Q.total);
+  $('#facts').innerHTML='<div><b>'+nn(Q.plates)+'</b>'+(Q.plates===1?'plate':'plates')+'</div><div><b>'+nn(Q.hours,1)+' h</b>printing, with failures</div><div><b>'+nn(Q.days)+(Q.days===1?' day':' days')+'</b>to print</div>';
+  $('#tips').innerHTML=Q.lines.filter(l=>l.qty&&l.spare&&l.cost>0).slice(0,4).map(l=>'<p class="tip"><b>'+esc(l.name)+':</b> the last plate has room for '+nn(l.spare)+' more. Offer '+nn(l.qty+l.spare)+' at '+mo(l.fullUnit)+' each instead of '+mo(l.unit)+'. You run the same plates.</p>').join('');
+  const r=(a,b,c)=>'<tr><td>'+a+'</td><td>'+b+'</td><td>'+c+'</td></tr>';
+  $('#cost').innerHTML=r('Filament',nn(Q.grams)+' g',mo(Q.fil))+r('Printer',nn(Q.hours,1)+' h',mo(Q.mach))+r('Your time','',mo(Q.lab))+r('<b>Cost</b>','','<b>'+mo(Q.cost)+'</b>')+r('Setup fee','',mo(Q.setup))+r('Markup and rounding','',mo(Math.max(0,Q.total-Q.cost-Q.setup)));
+  const any=Q.lines.some(l=>l.qty);$('#pdf').disabled=!any;
+  $('#warn').textContent=[any?'':'Type how many pieces the customer wants.',Q.lines.some(l=>l.qty&&!l.cost)?'A part has no cost yet. Check its grams and hours.':'',oddChars()].filter(Boolean).join(' ');
+}
+$('#pdf').onclick=()=>{const d=newPDF(S.paper);pages(quote(S),new Date()).forEach((o,i)=>{if(i)d.addPage();toPDF(d,o)});d.save('3d-print-quote'+(S.no?'-'+S.no.replace(/[^\w-]/g,''):'')+'.pdf')};
+function start(){bind();rows($('#items'),'items',[['name','Part'],['qty','Pieces ordered','num',0,1000000],['per','Pieces per plate','num',1,100000],['g','Grams per plate','num',0,100000],['h','Hours per plate','num',0,1000]],{name:'',qty:'1',per:'1',g:'',h:''},'Part',40);render()}
+$('#reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}load();start()};
+load();start();
+</script>
+</body></html>

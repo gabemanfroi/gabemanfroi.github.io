@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bingo de sílabas para imprimir com as suas palavras</title>
+<meta name="description" content="Digite as palavras da semana. A página separa as sílabas e monta cartelas diferentes, fichas para sortear e a lista de conferência. Grátis, em PDF.">
+<link rel="canonical" href="https://gabemanfroi.github.io/bingo-de-silabas/">
+<meta name="theme-color" content="#b3161b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23b3161b%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22%23fff%22/%3E%3Ctext%20x%3D%2216%22%20y%3D%2221%22%20font-family%3D%22Arial%22%20font-weight%3D%22700%22%20font-size%3D%2213%22%20text-anchor%3D%22middle%22%20fill%3D%22%23b3161b%22%3EBA%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}button,input,select,textarea{font:inherit;color:inherit}textarea,input[type=text]{width:100%}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.folha{display:block;width:100%;height:auto}#impressao{display:none}
+@page{size:A4;margin:0}
+@media print{body>*:not(#impressao){display:none!important}html,body{background:#fff!important;margin:0!important;padding:0!important}#impressao{display:block!important}#impressao .folha{width:210mm;height:296.8mm;break-after:page;border:0!important;box-shadow:none!important}#impressao .folha:last-child{break-after:auto}}
+[hidden]{display:none!important}
+body{background:#fff6e6;color:#3a1010;font:17px/1.5 Georgia,"Times New Roman",serif}
+.topo{background:#b3161b;color:#fff;padding:16px 16px 22px;text-align:center;border-radius:0 0 50% 50%/0 0 26px 26px}
+h1{font:900 clamp(1.7rem,7.5vw,3.4rem)/1.05 "Arial Black",Impact,Arial,sans-serif;margin:0 0 6px}.topo p{margin:0 auto;max-width:46ch}
+#bolas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px auto 0;max-width:820px}#bolas i,#bolas b{width:42px;height:42px;border-radius:50%;background:#fff;color:#3a1010;display:grid;place-items:center;font:700 .82rem Arial,sans-serif;box-shadow:inset 0 -4px 0 #e3cfae}#bolas i:nth-child(3n){background:#ffd24a}#bolas i:nth-child(5n){background:#bfe6df}#bolas b{background:none;color:#fff;box-shadow:none}
+main{max-width:920px;margin:auto;padding:16px}
+form{display:grid;gap:12px}label{font-weight:700;display:block}textarea,input[type=text],input[type=number],select{border:2px solid #b3161b;border-radius:12px;background:#fff;padding:9px 11px;width:100%}textarea{height:96px}
+.tres{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tres>:last-child{grid-column:1/-1}
+.nota{margin:4px 0 0;font-size:.92rem}:focus-visible{outline:3px solid #1c6b60;outline-offset:2px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 8px}.acoes button{border:2px solid #b3161b;border-radius:99px;background:#fff;padding:10px 18px;font-weight:700}.acoes .forte{background:#b3161b;color:#fff}
+#resumo{text-align:center;margin:0}#avisos p{margin:8px auto 0;max-width:640px;background:#fff;border:2px dashed #b3161b;border-radius:12px;padding:8px 12px;font-size:.95rem}
+#folhas{display:flex;gap:14px;overflow-x:auto;padding:16px 2px;scroll-snap-type:x proximity}#folhas .folha{flex:0 0 min(86%,380px);scroll-snap-align:start;box-shadow:0 2px 10px #3a101033;border-radius:4px}#folhas .mais{flex:0 0 150px;align-self:center;text-align:center}
+.texto{max-width:660px;margin:16px auto 0}.texto h2{font:900 1.3rem Arial,sans-serif;color:#b3161b;margin:26px 0 4px}.texto p{margin:4px 0}dt{font-weight:700;margin-top:12px}dd{margin:0}
+footer{text-align:center;padding:20px 16px 34px;display:grid;gap:6px}a{color:#8d0f14}
+@media(min-width:700px){form{grid-template-columns:1.2fr 1fr}.tres>:last-child{grid-column:1/-1}textarea{height:170px}}
+</style>
+</head>
+<body>
+<header class="topo"><h1>Bingo de sílabas</h1><p>Digite as palavras que a turma está aprendendo. As sílabas viram cartelas.</p><div id="bolas" aria-label="Sílabas do bingo"></div></header>
+<main>
+<form onsubmit="return false">
+<div><label for="texto">Palavras</label><textarea id="texto" spellcheck="false">gato, boneca, sapo, macaco, pipoca, janela, tatu, girafa</textarea>
+<p class="nota">Separei assim: <span id="separadas"></span>. Saiu errado? Escreva com barra: pro/i/bi/do.</p></div>
+<div class="tres"><div><label for="cartelas">Cartelas</label><input type="number" id="cartelas" min="1" max="40" value="12" inputmode="numeric"></div>
+<div><label for="lado">Tamanho</label><select id="lado"><option value="3">3 × 3</option><option value="4">4 × 4</option></select></div>
+<div><label for="titulo">Título da cartela</label><input type="text" id="titulo" maxlength="40" value="Bingo de sílabas"></div></div>
+</form>
+<div class="acoes"><button type="button" id="baixar" class="forte">Baixar PDF</button><button type="button" id="imprimir">Imprimir</button><button type="button" id="sortear">Sortear de novo</button></div>
+<p id="resumo" role="status"></p><div id="avisos" role="status"></div>
+<div id="folhas" aria-label="Prévia das páginas" tabindex="0"></div>
+<section class="texto">
+<h2>Como as cartelas são feitas</h2>
+<p>A página separa cada palavra em sílabas e guarda cada sílaba uma vez. Cada cartela sorteia 9 (ou 16) delas, e não saem duas cartelas com o mesmo conjunto.</p>
+<h2>Exemplo</h2>
+<p>GATO, SAPO e PIPOCA viram GA, TO, SA, PO, PI e CA. O PO aparece em SAPO e em PIPOCA, mas vira uma ficha só. São 6 sílabas: ainda faltam 3 para a cartela de 3 × 3.</p>
+<h2>Dúvidas</h2>
+<dl><dt>Como sorteio?</dt><dd>Recorte as fichas e tire de um saquinho. Cada uma traz uma palavra de apoio, para você falar "PO, de sapo".</dd>
+<dt>Como sei se o bingo vale?</dt><dd>A última página lista as sílabas de cada cartela pelo número. Compare com as fichas que já saíram.</dd>
+<dt>Preciso informar os nomes das crianças?</dt><dd>Não. A cartela tem uma linha para escrever à mão. O que você digita não sai do seu aparelho.</dd></dl>
+</section>
+</main>
+<footer><a href="/">Mais ferramentas grátis</a> <span>Dúvida ou erro: </span></footer>
+<div id="impressao"></div>
+<script src="jspdf.umd.min.js"></script>
+<script id="codigo">
+// ===== folha: desenha uma vez, sai em SVG (tela/impressão) e em PDF =====
+const PT = 0.352778;
+const medidor = new jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+function largura(t, tam, negrito) {
+  medidor.setFont('helvetica', negrito ? 'bold' : 'normal'); medidor.setFontSize(tam / PT);
+  return medidor.getTextWidth(String(t));
+}
+function cabe(t, max, tam, negrito) { const w = largura(t, tam, negrito); return w <= max ? tam : tam * max / w; }
+function quebra(t, max, tam, negrito) {
+  const linhas = []; let at = '';
+  for (let p of String(t).split(/\s+/).filter(Boolean)) {
+    while (largura(p, tam, negrito) > max && p.length > 1) {
+      let n = p.length - 1; while (n > 1 && largura(p.slice(0, n), tam, negrito) > max) n--;
+      if (at) { linhas.push(at); at = ''; }
+      linhas.push(p.slice(0, n)); p = p.slice(n);
+    }
+    const j = at ? at + ' ' + p : p;
+    if (largura(j, tam, negrito) <= max) at = j; else { linhas.push(at); at = p; }
+  }
+  if (at) linhas.push(at);
+  return linhas;
+}
+class Folha {
+  constructor() { this.ops = []; }
+  texto(x, y, t, o = {}) { this.ops.push({ k: 't', x, y, t: String(t), tam: o.tam || 4, n: !!o.n, a: o.a || 'start', cor: o.cor || '#111111' }); }
+  ret(x, y, w, h, o = {}) { this.ops.push({ k: 'r', x, y, w, h, f: o.f, s: o.s === undefined ? '#111111' : o.s, e: o.e || .3, d: o.d, r: o.r || 0 }); }
+  linha(x1, y1, x2, y2, o = {}) { this.ops.push({ k: 'l', x1, y1, x2, y2, s: o.s || '#111111', e: o.e || .3, d: o.d, redonda: o.redonda }); }
+  circ(x, y, r, o = {}) { this.ops.push({ k: 'c', x, y, r, f: o.f, s: o.s === undefined ? '#111111' : o.s, e: o.e || .3 }); }
+}
+const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const num = v => +v.toFixed(3);
+function emSVG(f, rotulo) {
+  const s = f.ops.map(o => {
+    const tr = o.k !== 't' ? `${o.s ? `stroke="${o.s}" stroke-width="${o.e}"` : ''} ${o.d ? `stroke-dasharray="${o.d}"` : ''} fill="${o.f || 'none'}"` : '';
+    if (o.k === 't') return `<text x="${num(o.x)}" y="${num(o.y)}" font-size="${num(o.tam)}" text-anchor="${o.a}"${o.n ? ' font-weight="700"' : ''} fill="${o.cor}">${esc(o.t)}</text>`;
+    if (o.k === 'r') return `<rect x="${num(o.x)}" y="${num(o.y)}" width="${num(o.w)}" height="${num(o.h)}" rx="${o.r}" ${tr}/>`;
+    if (o.k === 'c') return `<circle cx="${num(o.x)}" cy="${num(o.y)}" r="${num(o.r)}" ${tr}/>`;
+    return `<line x1="${num(o.x1)}" y1="${num(o.y1)}" x2="${num(o.x2)}" y2="${num(o.y2)}" ${tr}${o.redonda ? ' stroke-linecap="round"' : ''}/>`;
+  }).join('');
+  return `<svg class="folha" viewBox="0 0 210 297" role="img" aria-label="${esc(rotulo)}" font-family="Helvetica,Arial,sans-serif"><rect width="210" height="297" fill="#fff"/>${s}</svg>`;
+}
+function emPDF(folhas, titulo) {
+  const d = new jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
+  d.setProperties({ title: titulo });
+  folhas.forEach((f, i) => {
+    if (i) d.addPage();
+    for (const o of f.ops) {
+      if (o.k === 't') {
+        d.setFont('helvetica', o.n ? 'bold' : 'normal'); d.setFontSize(o.tam / PT); d.setTextColor(o.cor);
+        d.text(o.t, o.x, o.y, { align: { start: 'left', middle: 'center', end: 'right' }[o.a] }); continue;
+      }
+      if (o.s) { d.setDrawColor(o.s); d.setLineWidth(o.e); }
+      d.setLineDashPattern(o.d ? o.d.split(' ').map(Number) : [], 0);
+      d.setLineCap(o.redonda ? 'round' : 'butt');
+      if (o.f) d.setFillColor(o.f);
+      const m = o.f ? (o.s ? 'FD' : 'F') : 'S';
+      if (o.k === 'r') o.r ? d.roundedRect(o.x, o.y, o.w, o.h, o.r, o.r, m) : d.rect(o.x, o.y, o.w, o.h, m);
+      else if (o.k === 'c') d.circle(o.x, o.y, o.r, m);
+      else d.line(o.x1, o.y1, o.x2, o.y2);
+    }
+  });
+  return d;
+}
+function rodape(f, slug) { f.texto(105, 291, 'gabemanfroi.github.io/' + slug, { tam: 2.6, a: 'middle', cor: '#666666' }); }
+function cabecalho(f, titulo, comNome) {
+  const t = titulo || ' ';
+  f.texto(105, 19, t, { tam: cabe(t, 160, 7, true), n: true, a: 'middle' });
+  if (comNome) {
+    f.texto(12, 30, 'Nome:', { tam: 4 }); f.linha(25, 30.5, 140, 30.5);
+    f.texto(146, 30, 'Data:', { tam: 4 }); f.linha(157, 30.5, 198, 30.5);
+  }
+}
+// ===== entrada =====
+// só o que a fonte do PDF sabe escrever
+function limpa(t) {
+  return String(t == null ? '' : t).normalize('NFC').replace(/[“”„]/g, '"').replace(/[‘’`´]/g, "'").replace(/[–—−]/g, '-').replace(/…/g, '...')
+    .replace(/[^\x20-\x7e\xa1-\xac\xae-\xff\n]/g, ' ').replace(/[ \t]+/g, ' ').trim();
+}
+function inteiro(v, min, max, padrao) {
+  const s = String(v == null ? '' : v).trim().replace(',', '.');
+  if (!s) return padrao;
+  const n = Math.floor(Number(s));
+  return Number.isNaN(n) ? padrao : Math.min(max, Math.max(min, n));
+}
+const semAcento = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function lerPalavras(txt, maxQtd, maxLetras) {
+  const palavras = [], avisos = [], vistas = new Set();
+  for (const bruto of String(txt || '').split(/[\n,;]+/)) {
+    const orig = limpa(bruto); if (!orig) continue;
+    const p = orig.toLocaleUpperCase('pt-BR').replace(/[^A-ZÀ-ÖØ-Ý/' -]/g, '').replace(/\s+/g, ' ').replace(/^[\s/'-]+|[\s/'-]+$/g, '');
+    const so = p.replace(/[^A-ZÀ-ÖØ-Ý]/g, '');
+    if (so.length < 2) { avisos.push(`"${orig.slice(0, 30)}" ficou de fora: precisa ter pelo menos 2 letras.`); continue; }
+    if (so.length > maxLetras) { avisos.push(`"${orig.slice(0, 30)}" ficou de fora: passa de ${maxLetras} letras.`); continue; }
+    if (vistas.has(so)) continue;
+    if (palavras.length >= maxQtd) { avisos.push(`Usei as primeiras ${maxQtd} palavras.`); break; }
+    vistas.add(so); palavras.push(p);
+  }
+  return { palavras, avisos };
+}
+// ===== sorteio repetível =====
+function sorteador(s) { s >>>= 0; return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function embaralha(l, r) { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const plural = (n, um, muitos) => `${n} ${n === 1 ? um : muitos}`;
+// ===== separação de sílabas do português (palavra em maiúsculas) =====
+// PRO/I/BI/DO manda na regra; hífen e espaço separam palavras compostas
+const SILABAS_FIXAS = { 'PROIBIDO': 'PRO/I/BI/DO', 'PROIBIR': 'PRO/I/BIR', 'REUNIÃO': 'RE/U/NI/ÃO', 'REUNIR': 'RE/U/NIR', 'SUBLINHAR': 'SUB/LI/NHAR', 'SUBLINHADO': 'SUB/LI/NHA/DO' };
+function separa(palavra) {
+  const P = palavra.replace(/'/g, '');
+  if (P.includes('/')) return P.split('/').map(s => s.replace(/[ -]/g, '')).filter(Boolean);
+  if (/[ -]/.test(P)) return P.split(/[ -]+/).filter(Boolean).flatMap(separa);
+  if (SILABAS_FIXAS[P]) return SILABAS_FIXAS[P].split('/');
+  const V = /[AEIOUYÁÉÍÓÚÂÊÔÃÕÀÜ]/, ehV = i => i >= 0 && i < P.length && V.test(P[i]) && !mudo[i], mudo = [];
+  for (let i = 0; i < P.length - 1; i++) if (P[i + 1] === 'U' && 'QG'.includes(P[i]) && V.test(P[i + 2] || '') ) mudo[i + 1] = true;
+  // núcleos: [início, fim] de cada grupo de vogais que fica junto
+  const nuc = []; let i = 0;
+  while (i < P.length) {
+    if (!ehV(i)) { i++; continue; }
+    let fim = i; const a = P[i], b = P[i + 1];
+    if (ehV(i + 1)) {
+      if (/^(ÃO|ÃE|ÕE|ÃI)$/.test(a + b)) fim = i + 1;
+      else if (/[IU]/.test(b) && a !== b && /[AEOIUÁÉÓÂÊÔ]/.test(a)) {
+        const c = P[i + 2], d = P[i + 3];
+        const fechaComConsoante = c && /[LMNRZ]/.test(c) && !(d && V.test(d));
+        const antesDeNH = c === 'N' && d === 'H';
+        const saiu = b === 'I' && c === 'U' && /^S?$/.test(P.slice(i + 3));
+        if (!fechaComConsoante && !antesDeNH && !saiu) fim = i + 1;
+      } else if (/[IUEO]/.test(a) && /[AEO]/.test(b) && /^S?$/.test(P.slice(i + 2)) && nuc.length && /[ÁÉÍÓÚÂÊÔ]/.test(P.slice(nuc[nuc.length - 1][0], nuc[nuc.length - 1][1] + 1)) && !ehV(i - 1)) fim = i + 1; // his-tó-ria
+    }
+    nuc.push([i, fim]); i = fim + 1;
+  }
+  if (nuc.length < 2) return [P];
+  const cortes = [];
+  for (let k = 1; k < nuc.length; k++) {
+    const de = nuc[k - 1][1] + 1, ate = nuc[k][0]; let ini = ate; // consoantes em [de, ate)
+    if (ate > de) {
+      ini = ate - 1; if (mudo[ini]) ini--;
+      const par = P[ini - 1] + P[ini];
+      if (ini - 1 >= de && /^(CH|LH|NH|[PBTCGFV][LR]|DR)$/.test(par)) ini--;
+    }
+    cortes.push(ini);
+  }
+  return [0, ...cortes].map((c, k) => P.slice(c, cortes[k]));
+}
+// ===== bingo de sílabas =====
+const ARQUIVO = 'bingo-de-silabas';
+function combina(n, k) { if (k > n) return 0; let c = 1; for (let i = 1; i <= k; i++) { c = c * (n - k + i) / i; if (c > 1e6) return 1e6; } return Math.round(c); }
+function gerar(e, semente) {
+  const { palavras, avisos } = lerPalavras(e.texto, 60, 20), r = sorteador(semente), banco = new Map(), separadas = [];
+  for (const p of palavras) { const s = separa(p); separadas.push({ p: p.replace(/\//g, ''), s }); for (const x of s) if (!banco.has(x)) banco.set(x, p.replace(/\//g, '')); }
+  const lado = String(e.lado) === '4' ? 4 : 3, casas = lado * lado, silabas = [...banco.keys()], base = { folhas: [], cartelas: [], silabas, separadas, lado, avisos, resumo: '' };
+  if (silabas.length < casas) { avisos.unshift(!silabas.length ? 'Digite as palavras da turma, separadas por vírgula ou uma por linha.' : `As palavras dão ${plural(silabas.length, 'sílaba diferente', 'sílabas diferentes')}. A cartela de ${lado} × ${lado} precisa de ${casas}: acrescente palavras.`); return base; }
+  const pedido = inteiro(e.cartelas, 1, 40, 12), max = combina(silabas.length, casas), qtd = Math.min(pedido, max), cartelas = [], vistas = new Set();
+  if (qtd < pedido) avisos.push(`Com ${silabas.length} sílabas só existem ${plural(max, 'cartela diferente', 'cartelas diferentes')}. Acrescente palavras para fazer mais.`);
+  else if (silabas.length < casas * 1.5) avisos.push('Há poucas sílabas para esse tamanho de cartela: várias crianças podem completar juntas. Mais palavras resolvem.');
+  while (cartelas.length < qtd) { const c = embaralha(silabas, r).slice(0, casas), k = [...c].sort().join('|'); if (!vistas.has(k)) { vistas.add(k); cartelas.push(c); } }
+  const folhas = [], titulo = limpa(e.titulo).replace(/\n/g, ' ').slice(0, 40) || 'Bingo de sílabas', slug = 'bingo-de-silabas';
+  for (let i = 0; i < qtd; i += 4) {
+    const f = new Folha();
+    cartelas.slice(i, i + 4).forEach((c, k) => {
+      const x = 10 + (k % 2) * 97, y = 12 + Math.floor(k / 2) * 138, w = 93, g = 85, t = g / lado;
+      f.ret(x, y, w, 132, { d: '2 1.5', s: '#777777' });
+      f.ret(x + 4, y + 5, g, 20, { f: '#111111', r: 3 });
+      f.texto(x + w / 2, y + 18, titulo, { tam: cabe(titulo, 78, 7.5, true), n: true, a: 'middle', cor: '#ffffff' });
+      c.forEach((s, j) => { const cx = x + 4 + (j % lado) * t, cy = y + 30 + Math.floor(j / lado) * t; f.ret(cx, cy, t, t, { e: .6 }); const m = cabe(s, t - 4, t * .42, true); f.texto(cx + t / 2, cy + t / 2 + m * .36, s, { tam: m, n: true, a: 'middle' }); });
+      f.texto(x + 4, y + 125, 'Nome:', { tam: 3.4 }); f.linha(x + 15, y + 125.5, x + 66, y + 125.5); f.texto(x + 89, y + 125, 'Cartela ' + (i + k + 1), { tam: 3.4, a: 'end' });
+    });
+    rodape(f, slug); folhas.push(f);
+  }
+  const sorte = embaralha(silabas, r);
+  for (let i = 0; i < sorte.length; i += 50) {
+    const f = new Folha(); cabecalho(f, 'Fichas do sorteio: recorte e dobre', false);
+    sorte.slice(i, i + 50).forEach((s, k) => { const x = 10 + (k % 5) * 38, y = 30 + Math.floor(k / 5) * 25; f.ret(x, y, 38, 25, { d: '2 1.5', s: '#777777' }); const m = cabe(s, 32, 9, true); f.texto(x + 19, y + 13, s, { tam: m, n: true, a: 'middle' }); const d = 'de ' + banco.get(s); f.texto(x + 19, y + 20.5, d, { tam: cabe(d, 34, 3.4, false), a: 'middle' }); });
+    rodape(f, slug); folhas.push(f);
+  }
+  const f = new Folha(); cabecalho(f, 'Conferência de quem gritou bingo', false); f.texto(12, 28, 'Ache o número da cartela e confira se todas as sílabas dela já saíram.', { tam: 3.6 });
+  cartelas.forEach((c, i) => { const y = 37 + i * 6.2, t = c.join('  ·  '); if (i % 2 === 0) f.ret(10, y - 4.2, 190, 6.2, { f: '#eeeeee', s: null }); f.texto(13, y, i + 1, { tam: 3.6, n: true }); f.texto(24, y, t, { tam: cabe(t, 172, 3.6, false) }); });
+  rodape(f, slug); folhas.push(f);
+  return { ...base, folhas, cartelas, banco, sorte, resumo: `${plural(qtd, 'cartela', 'cartelas diferentes')}, ${silabas.length} fichas para sortear e a lista de conferência: ${folhas.length} páginas.` };
+}
+const ler = $ => ({ texto: $('texto').value, titulo: $('titulo').value, cartelas: $('cartelas').value, lado: $('lado').value });
+function vivo($, a) { $('bolas').innerHTML = a.silabas.slice(0, 40).map(s => `<i>${esc(s)}</i>`).join('') + (a.silabas.length > 40 ? `<b>+${a.silabas.length - 40}</b>` : ''); $('separadas').textContent = a.separadas.map(x => x.s.join('-')).join(', ').toLocaleLowerCase('pt-BR'); }
+// ===== tela =====
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id);
+  let semente = crypto.getRandomValues(new Uint32Array(1))[0], atual, espera;
+  const todas = () => atual.folhas.map((f, i) => emSVG(f, `Página ${i + 1}`)).join('');
+  function atualizar() {
+    atual = gerar(ler($), semente);
+    const n = atual.folhas.length;
+    $('avisos').innerHTML = atual.avisos.map(a => `<p>${esc(a)}</p>`).join('');
+    $('resumo').textContent = n ? atual.resumo : 'Ainda não há folha para imprimir.';
+    $('folhas').innerHTML = atual.folhas.slice(0, 3).map((f, i) => emSVG(f, `Prévia da página ${i + 1}`)).join('') +
+      (n > 4 ? '<p class="mais">As páginas do meio (da 4 à ' + (n - 1) + ') estão no PDF.</p>' : '') + (n > 3 ? emSVG(atual.folhas[n - 1], 'Prévia da última página') : '');
+    $('baixar').disabled = $('imprimir').disabled = !n;
+    if (typeof vivo === 'function') vivo($, atual);
+  }
+  document.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(atualizar, 250); });
+  const agora = () => { clearTimeout(espera); atualizar(); return atual.folhas.length; };
+  $('sortear').onclick = () => { semente = semente * 31 + 7 >>> 0; atualizar(); };
+  $('baixar').onclick = () => { if (agora()) emPDF(atual.folhas, document.title).save(ARQUIVO + '.pdf'); };
+  $('imprimir').onclick = () => { if (agora()) window.print(); };
+  addEventListener('beforeprint', () => { agora(); $('impressao').innerHTML = todas(); });
+  addEventListener('afterprint', () => { $('impressao').innerHTML = ''; });
+  atualizar();
+}
+</script>
+</body>
+</html>

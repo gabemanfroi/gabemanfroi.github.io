@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eu tenho, quem tem? Gerador de cartas para imprimir</title>
+<meta name="description" content="Monte o jogo Eu tenho, quem tem com suas perguntas ou com a tabuada. As cartas fecham a roda sozinhas e vêm com a ordem certa. Grátis, em PDF.">
+<link rel="canonical" href="https://gabemanfroi.github.io/eu-tenho-quem-tem/">
+<meta name="theme-color" content="#5b2a86">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%235b2a86%22/%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%2213%22%20height%3D%2219%22%20rx%3D%222%22%20fill%3D%22%23fff%22%20transform%3D%22rotate%28-10%2011%2015%29%22/%3E%3Crect%20x%3D%2214%22%20y%3D%227%22%20width%3D%2213%22%20height%3D%2219%22%20rx%3D%222%22%20fill%3D%22%23ff9d3c%22%20transform%3D%22rotate%288%2020%2016%29%22/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}button,input,select,textarea{font:inherit;color:inherit}textarea,input[type=text]{width:100%}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.folha{display:block;width:100%;height:auto}#impressao{display:none}
+@page{size:A4;margin:0}
+@media print{body>*:not(#impressao){display:none!important}html,body{background:#fff!important;margin:0!important;padding:0!important}#impressao{display:block!important}#impressao .folha{width:210mm;height:296.8mm;break-after:page;border:0!important;box-shadow:none!important}#impressao .folha:last-child{break-after:auto}}
+[hidden]{display:none!important}
+body{background:#f3ecfa;color:#2c1142;font:17px/1.5 "Gill Sans","Gill Sans MT",Calibri,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:auto;padding:14px}
+h1{font-size:clamp(1.8rem,8.4vw,4rem);line-height:.98;margin:6px 0 8px;color:#5b2a86}h1 em{font-style:normal;color:#a84300;display:block}.sub{margin:0 0 12px;max-width:54ch}
+.grade{display:grid;gap:16px}.grade>*{min-width:0}label,legend{font-weight:700}select,textarea,input[type=number]{width:100%;border:2px solid #5b2a86;border-radius:10px;background:#fff;padding:9px}textarea{height:136px;font-size:.98rem}.campo{margin-bottom:10px}.peq{margin:3px 0 0;font-size:.92rem}
+fieldset{border:2px solid #5b2a86;border-radius:10px;margin:0 0 10px;min-width:0;background:#fff}fieldset div{display:flex;flex-wrap:wrap;gap:6px 14px}fieldset label{font-weight:400}fieldset input{accent-color:#5b2a86;margin-right:5px}:focus-visible{outline:3px solid #a84300;outline-offset:2px}
+#roda{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px}.carta{flex:1 0 148px;background:#fff;border-radius:14px;border:2px solid #5b2a86;overflow:hidden;display:flex;flex-direction:column;text-align:center}.carta small{padding:6px 8px 0;font-weight:700;color:#5b2a86}.carta strong{font-size:1.35rem;line-height:1.15;padding:2px 8px 10px;flex:1}.carta .q{background:#ff9d3c;color:#2c1142;padding:3px 8px}.carta span{padding:8px;min-height:62px;display:grid;place-items:center;line-height:1.2}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}.acoes button{border:2px solid #5b2a86;background:#fff;color:#5b2a86;border-radius:10px;padding:10px 14px;font-weight:700}.acoes .forte{background:#5b2a86;color:#fff}
+#resumo{margin:0}#avisos p{margin:8px 0 0;background:#ffe3c6;border-radius:10px;padding:8px 12px;font-size:.96rem}
+#folhas{display:grid;gap:14px;margin-top:16px}#folhas .folha{border-radius:8px;border:1px solid #c6addb}.mais{margin:0;align-self:center;text-align:center}
+.texto{margin-top:26px;display:grid;gap:12px}.texto article{background:#fff;border-radius:14px;padding:12px 16px}.texto h2{font-size:1.2rem;margin:0 0 4px;color:#5b2a86}.texto p{margin:0 0 6px}
+footer{max-width:1080px;margin:auto;padding:12px 14px 34px;display:flex;flex-wrap:wrap;gap:6px 24px}a{color:#5b2a86}
+@media(min-width:800px){.grade{grid-template-columns:1fr 1.15fr}#folhas{grid-template-columns:repeat(3,1fr)}.texto{grid-template-columns:repeat(6,1fr)}.texto article{grid-column:span 2}.texto article.meio{grid-column:span 3}h1 em{display:inline}}
+</style>
+</head>
+<body>
+<main>
+<h1>Eu tenho, <em>quem tem?</em></h1>
+<p class="sub">Cada criança lê a sua carta e a resposta está na mão de outra. Serve para catequese, tabuada ou qualquer matéria.</p>
+<form class="grade" onsubmit="return false">
+<div>
+<div class="campo"><label for="tipo">Cartas com</label><select id="tipo"><option value="texto">minhas perguntas</option><option value="tabuada">tabuada sorteada</option></select></div>
+<div id="blocoTexto"><label for="texto">Uma por linha: pergunta = resposta</label>
+<textarea id="texto" spellcheck="false">o nome da mãe de Jesus = Maria
+quem construiu a arca = Noé
+a cidade onde Jesus nasceu = Belém
+quem venceu Golias = Davi
+o primeiro livro da Bíblia = Gênesis
+o último livro da Bíblia = Apocalipse
+o rio onde Jesus foi batizado = Jordão
+o número de apóstolos = 12</textarea></div>
+<div id="blocoTab" hidden><fieldset id="tabs"><legend>Tabuadas</legend><div><label for="t2"><input type="checkbox" id="t2" value="2">2</label><label for="t3"><input type="checkbox" id="t3" value="3">3</label><label for="t4"><input type="checkbox" id="t4" value="4">4</label><label for="t5"><input type="checkbox" id="t5" value="5">5</label><label for="t6"><input type="checkbox" id="t6" value="6" checked>6</label><label for="t7"><input type="checkbox" id="t7" value="7" checked>7</label><label for="t8"><input type="checkbox" id="t8" value="8" checked>8</label><label for="t9"><input type="checkbox" id="t9" value="9" checked>9</label><label for="t10"><input type="checkbox" id="t10" value="10">10</label></div></fieldset><div class="campo"><label for="cartas">Cartas</label><input type="number" id="cartas" min="3" max="40" value="20" inputmode="numeric"></div></div>
+</div>
+<div><div id="roda" aria-label="Três primeiras cartas da roda" tabindex="0"></div><div class="acoes"><button type="button" id="baixar" class="forte">Baixar PDF</button><button type="button" id="imprimir">Imprimir</button><button type="button" id="sortear">Sortear de novo</button></div>
+<p id="resumo" role="status"></p><div id="avisos" role="status"></div></div>
+</form>
+<div id="folhas" aria-label="Prévia das páginas"></div>
+<section class="texto">
+<article class="meio"><h2>Como as cartas se ligam</h2><p>A página sorteia a ordem dos pares. Cada carta leva uma resposta e a pergunta do par seguinte. A última leva a pergunta do primeiro, e a roda fecha.</p></article>
+<article class="meio"><h2>Exemplo com 3 pares</h2><p>"Eu tenho 42. Quem tem 7 × 8?" chama "Eu tenho 56. Quem tem 9 × 3?", que chama "Eu tenho 27. Quem tem 6 × 7?". A resposta é 42: voltou ao começo.</p></article>
+<article><h2>Tenho menos crianças que cartas. E agora?</h2><p>Entregue duas cartas para algumas. Todas precisam estar na roda, senão uma pergunta fica sem resposta.</p></article>
+<article><h2>Posso repetir uma resposta?</h2><p>Não. Duas crianças responderiam juntas. A página tira o par repetido e avisa qual foi.</p></article>
+<article><h2>Minhas perguntas ficam salvas?</h2><p>Não. O que você digita não sai do seu aparelho. Guarde o PDF para usar outra vez.</p></article>
+</section>
+</main>
+<footer><a href="/">Mais ferramentas grátis</a> <span>Dúvida ou erro: </span></footer>
+<div id="impressao"></div>
+<script src="jspdf.umd.min.js"></script>
+<script id="codigo">
+// ===== folha: desenha uma vez, sai em SVG (tela/impressão) e em PDF =====
+const PT = 0.352778;
+const medidor = new jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+function largura(t, tam, negrito) {
+  medidor.setFont('helvetica', negrito ? 'bold' : 'normal'); medidor.setFontSize(tam / PT);
+  return medidor.getTextWidth(String(t));
+}
+function cabe(t, max, tam, negrito) { const w = largura(t, tam, negrito); return w <= max ? tam : tam * max / w; }
+function quebra(t, max, tam, negrito) {
+  const linhas = []; let at = '';
+  for (let p of String(t).split(/\s+/).filter(Boolean)) {
+    while (largura(p, tam, negrito) > max && p.length > 1) {
+      let n = p.length - 1; while (n > 1 && largura(p.slice(0, n), tam, negrito) > max) n--;
+      if (at) { linhas.push(at); at = ''; }
+      linhas.push(p.slice(0, n)); p = p.slice(n);
+    }
+    const j = at ? at + ' ' + p : p;
+    if (largura(j, tam, negrito) <= max) at = j; else { linhas.push(at); at = p; }
+  }
+  if (at) linhas.push(at);
+  return linhas;
+}
+class Folha {
+  constructor() { this.ops = []; }
+  texto(x, y, t, o = {}) { this.ops.push({ k: 't', x, y, t: String(t), tam: o.tam || 4, n: !!o.n, a: o.a || 'start', cor: o.cor || '#111111' }); }
+  ret(x, y, w, h, o = {}) { this.ops.push({ k: 'r', x, y, w, h, f: o.f, s: o.s === undefined ? '#111111' : o.s, e: o.e || .3, d: o.d, r: o.r || 0 }); }
+  linha(x1, y1, x2, y2, o = {}) { this.ops.push({ k: 'l', x1, y1, x2, y2, s: o.s || '#111111', e: o.e || .3, d: o.d, redonda: o.redonda }); }
+  circ(x, y, r, o = {}) { this.ops.push({ k: 'c', x, y, r, f: o.f, s: o.s === undefined ? '#111111' : o.s, e: o.e || .3 }); }
+}
+const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const num = v => +v.toFixed(3);
+function emSVG(f, rotulo) {
+  const s = f.ops.map(o => {
+    const tr = o.k !== 't' ? `${o.s ? `stroke="${o.s}" stroke-width="${o.e}"` : ''} ${o.d ? `stroke-dasharray="${o.d}"` : ''} fill="${o.f || 'none'}"` : '';
+    if (o.k === 't') return `<text x="${num(o.x)}" y="${num(o.y)}" font-size="${num(o.tam)}" text-anchor="${o.a}"${o.n ? ' font-weight="700"' : ''} fill="${o.cor}">${esc(o.t)}</text>`;
+    if (o.k === 'r') return `<rect x="${num(o.x)}" y="${num(o.y)}" width="${num(o.w)}" height="${num(o.h)}" rx="${o.r}" ${tr}/>`;
+    if (o.k === 'c') return `<circle cx="${num(o.x)}" cy="${num(o.y)}" r="${num(o.r)}" ${tr}/>`;
+    return `<line x1="${num(o.x1)}" y1="${num(o.y1)}" x2="${num(o.x2)}" y2="${num(o.y2)}" ${tr}${o.redonda ? ' stroke-linecap="round"' : ''}/>`;
+  }).join('');
+  return `<svg class="folha" viewBox="0 0 210 297" role="img" aria-label="${esc(rotulo)}" font-family="Helvetica,Arial,sans-serif"><rect width="210" height="297" fill="#fff"/>${s}</svg>`;
+}
+function emPDF(folhas, titulo) {
+  const d = new jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
+  d.setProperties({ title: titulo });
+  folhas.forEach((f, i) => {
+    if (i) d.addPage();
+    for (const o of f.ops) {
+      if (o.k === 't') {
+        d.setFont('helvetica', o.n ? 'bold' : 'normal'); d.setFontSize(o.tam / PT); d.setTextColor(o.cor);
+        d.text(o.t, o.x, o.y, { align: { start: 'left', middle: 'center', end: 'right' }[o.a] }); continue;
+      }
+      if (o.s) { d.setDrawColor(o.s); d.setLineWidth(o.e); }
+      d.setLineDashPattern(o.d ? o.d.split(' ').map(Number) : [], 0);
+      d.setLineCap(o.redonda ? 'round' : 'butt');
+      if (o.f) d.setFillColor(o.f);
+      const m = o.f ? (o.s ? 'FD' : 'F') : 'S';
+      if (o.k === 'r') o.r ? d.roundedRect(o.x, o.y, o.w, o.h, o.r, o.r, m) : d.rect(o.x, o.y, o.w, o.h, m);
+      else if (o.k === 'c') d.circle(o.x, o.y, o.r, m);
+      else d.line(o.x1, o.y1, o.x2, o.y2);
+    }
+  });
+  return d;
+}
+function rodape(f, slug) { f.texto(105, 291, 'gabemanfroi.github.io/' + slug, { tam: 2.6, a: 'middle', cor: '#666666' }); }
+function cabecalho(f, titulo, comNome) {
+  const t = titulo || ' ';
+  f.texto(105, 19, t, { tam: cabe(t, 160, 7, true), n: true, a: 'middle' });
+  if (comNome) {
+    f.texto(12, 30, 'Nome:', { tam: 4 }); f.linha(25, 30.5, 140, 30.5);
+    f.texto(146, 30, 'Data:', { tam: 4 }); f.linha(157, 30.5, 198, 30.5);
+  }
+}
+// ===== entrada =====
+// só o que a fonte do PDF sabe escrever
+function limpa(t) {
+  return String(t == null ? '' : t).normalize('NFC').replace(/[“”„]/g, '"').replace(/[‘’`´]/g, "'").replace(/[–—−]/g, '-').replace(/…/g, '...')
+    .replace(/[^\x20-\x7e\xa1-\xac\xae-\xff\n]/g, ' ').replace(/[ \t]+/g, ' ').trim();
+}
+function inteiro(v, min, max, padrao) {
+  const s = String(v == null ? '' : v).trim().replace(',', '.');
+  if (!s) return padrao;
+  const n = Math.floor(Number(s));
+  return Number.isNaN(n) ? padrao : Math.min(max, Math.max(min, n));
+}
+const semAcento = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function lerPalavras(txt, maxQtd, maxLetras) {
+  const palavras = [], avisos = [], vistas = new Set();
+  for (const bruto of String(txt || '').split(/[\n,;]+/)) {
+    const orig = limpa(bruto); if (!orig) continue;
+    const p = orig.toLocaleUpperCase('pt-BR').replace(/[^A-ZÀ-ÖØ-Ý/' -]/g, '').replace(/\s+/g, ' ').replace(/^[\s/'-]+|[\s/'-]+$/g, '');
+    const so = p.replace(/[^A-ZÀ-ÖØ-Ý]/g, '');
+    if (so.length < 2) { avisos.push(`"${orig.slice(0, 30)}" ficou de fora: precisa ter pelo menos 2 letras.`); continue; }
+    if (so.length > maxLetras) { avisos.push(`"${orig.slice(0, 30)}" ficou de fora: passa de ${maxLetras} letras.`); continue; }
+    if (vistas.has(so)) continue;
+    if (palavras.length >= maxQtd) { avisos.push(`Usei as primeiras ${maxQtd} palavras.`); break; }
+    vistas.add(so); palavras.push(p);
+  }
+  return { palavras, avisos };
+}
+// ===== sorteio repetível =====
+function sorteador(s) { s >>>= 0; return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function embaralha(l, r) { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const plural = (n, um, muitos) => `${n} ${n === 1 ? um : muitos}`;
+// ===== eu tenho, quem tem: cartas em roda =====
+const ARQUIVO = 'eu-tenho-quem-tem';
+function lerPares(txt) {
+  const pares = [], avisos = [], vistos = new Map();
+  for (const l of String(txt || '').split('\n')) {
+    const t = limpa(l); if (!t) continue; const k = t.lastIndexOf('=');
+    const q = t.slice(0, k).trim().replace(/\?+$/, '').trim(), a = t.slice(k + 1).trim();
+    if (k < 1 || !q || !a) { avisos.push(`"${t.slice(0, 40)}" ficou de fora: escreva pergunta = resposta.`); continue; }
+    if (q.length > 90 || a.length > 40) { avisos.push(`"${t.slice(0, 40)}..." ficou de fora: pergunta até 90 letras, resposta até 40.`); continue; }
+    const c = semAcento(a).toLowerCase();
+    if (vistos.has(c)) { avisos.push(`"${q.slice(0, 40)}" ficou de fora: a resposta "${a}" já está em outra carta, e duas crianças responderiam.`); continue; }
+    if (pares.length >= 40) { avisos.push('Usei os primeiros 40 pares.'); break; }
+    vistos.set(c, 1); pares.push({ q, a });
+  }
+  return { pares, avisos };
+}
+function paresTabuada(tabs, qtd, r) {
+  const m = new Map();
+  for (const a of embaralha(tabs, r)) for (const b of embaralha([2, 3, 4, 5, 6, 7, 8, 9, 10], r)) { if (!m.has(a * b)) m.set(a * b, []); m.get(a * b).push(`${a} × ${b}`); }
+  return embaralha([...m], r).slice(0, qtd).map(([p, c]) => ({ q: c[Math.floor(r() * c.length)], a: String(p) }));
+}
+function gerar(e, semente) {
+  const r = sorteador(semente), slug = 'eu-tenho-quem-tem'; let pares, avisos = [];
+  if (e.tipo === 'tabuada') {
+    const tabs = [...new Set((e.tabs || []).map(Number))].filter(t => t >= 2 && t <= 10), qtd = inteiro(e.cartas, 3, 40, 20);
+    pares = paresTabuada(tabs, qtd, r);
+    if (!tabs.length) avisos.push('Marque pelo menos uma tabuada.'); else if (pares.length < qtd) avisos.push(`Essas tabuadas têm só ${pares.length} resultados diferentes, então saíram ${pares.length} cartas.${tabs.length < 9 ? ' Marque mais tabuadas para fazer mais.' : ''}`);
+  } else ({ pares, avisos } = lerPares(e.texto));
+  const base = { folhas: [], avisos, resumo: '', cartas: [] };
+  if (pares.length < 3) { if (e.tipo !== 'tabuada') avisos.unshift('A roda precisa de pelo menos 3 pares de pergunta e resposta.'); return base; }
+  const o = embaralha(pares, r), n = o.length, cartas = o.map((p, i) => ({ tenho: p.a, quem: o[(i + 1) % n].q, ordem: i })), folhas = [];
+  const mist = embaralha(cartas, r);
+  for (let i = 0; i < n; i += 8) {
+    const f = new Folha();
+    mist.slice(i, i + 8).forEach((c, k) => {
+      const x = 10 + (k % 2) * 95, y = 12 + Math.floor(k / 2) * 68, w = 95, h = 68;
+      f.ret(x, y, w, h, { d: '2 1.5', s: '#777777' }); f.ret(x + 3, y + 3, w - 6, h - 6, { r: 4, e: .6 });
+      f.texto(x + 8, y + 11, 'Eu tenho', { tam: 4 }); if (c.ordem === 0) f.texto(x + w - 8, y + 11, 'COMEÇA', { tam: 3.6, n: true, a: 'end' });
+      let m = 9, l = quebra(c.tenho, 81, m, true); while (l.length > 2 || l.length * m > 15) { m -= .5; l = quebra(c.tenho, 81, m, true); }
+      l.forEach((t, j) => f.texto(x + w / 2, y + 21 + m * .1 + j * m * 1.1 + (l.length === 1 ? 2 : 0), t, { tam: m, n: true, a: 'middle' }));
+      f.ret(x + 3.3, y + 33, w - 6.6, 9, { f: '#111111', s: null }); f.texto(x + 8, y + 39, 'Quem tem', { tam: 4, n: true, cor: '#ffffff' });
+      const q = c.quem + '?'; m = 7; l = quebra(q, 81, m, false); while (l.length * m * 1.15 > 18) { m -= .25; l = quebra(q, 81, m, false); }
+      l.forEach((t, j) => f.texto(x + w / 2, y + 53.5 - (l.length - 1) * m * .575 + m * .35 + j * m * 1.15, t, { tam: m, a: 'middle' }));
+    });
+    rodape(f, slug); folhas.push(f);
+  }
+  const passo = Math.min(9, 236 / n), f = new Folha(); cabecalho(f, 'Ordem certa da roda (para quem conduz)', false);
+  f.texto(12, 28, 'Quem está com a carta COMEÇA lê primeiro. A última pergunta volta para essa carta.', { tam: 3.7 });
+  cartas.forEach((c, i) => { const y = 39 + i * passo, a = 'Tenho ' + c.tenho, q = 'Quem tem ' + c.quem + '?'; f.texto(12, y, i + 1 + '.', { tam: 3.6, n: true }); f.texto(21, y, a, { tam: cabe(a, 58, 3.8, true), n: true }); f.texto(82, y, q, { tam: cabe(q, 116, 3.8, false) }); });
+  rodape(f, slug); folhas.push(f);
+  return { ...base, folhas, cartas, resumo: `${n} cartas em ${plural(folhas.length - 1, 'página', 'páginas')}, mais a ordem certa. Dá 1 carta para cada uma de ${n} crianças${n % 2 === 0 ? `, ou 2 para cada uma de ${n / 2}` : ''}.` };
+}
+const ler = $ => ({ tipo: $('tipo').value, texto: $('texto').value, cartas: $('cartas').value, tabs: [...document.querySelectorAll('#tabs input:checked')].map(i => i.value) });
+function vivo($, a) {
+  const t = $('tipo').value === 'tabuada'; $('blocoTexto').hidden = t; $('blocoTab').hidden = !t;
+  $('roda').innerHTML = a.cartas.slice(0, 3).map(c => `<div class="carta"><small>Eu tenho</small><strong>${esc(c.tenho)}</strong><small class="q">Quem tem</small><span>${esc(c.quem)}?</span></div>`).join('');
+}
+// ===== tela =====
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id);
+  let semente = crypto.getRandomValues(new Uint32Array(1))[0], atual, espera;
+  const todas = () => atual.folhas.map((f, i) => emSVG(f, `Página ${i + 1}`)).join('');
+  function atualizar() {
+    atual = gerar(ler($), semente);
+    const n = atual.folhas.length;
+    $('avisos').innerHTML = atual.avisos.map(a => `<p>${esc(a)}</p>`).join('');
+    $('resumo').textContent = n ? atual.resumo : 'Ainda não há folha para imprimir.';
+    $('folhas').innerHTML = atual.folhas.slice(0, 3).map((f, i) => emSVG(f, `Prévia da página ${i + 1}`)).join('') +
+      (n > 4 ? '<p class="mais">As páginas do meio (da 4 à ' + (n - 1) + ') estão no PDF.</p>' : '') + (n > 3 ? emSVG(atual.folhas[n - 1], 'Prévia da última página') : '');
+    $('baixar').disabled = $('imprimir').disabled = !n;
+    if (typeof vivo === 'function') vivo($, atual);
+  }
+  document.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(atualizar, 250); });
+  const agora = () => { clearTimeout(espera); atualizar(); return atual.folhas.length; };
+  $('sortear').onclick = () => { semente = semente * 31 + 7 >>> 0; atualizar(); };
+  $('baixar').onclick = () => { if (agora()) emPDF(atual.folhas, document.title).save(ARQUIVO + '.pdf'); };
+  $('imprimir').onclick = () => { if (agora()) window.print(); };
+  addEventListener('beforeprint', () => { agora(); $('impressao').innerHTML = todas(); });
+  addEventListener('afterprint', () => { $('impressao').innerHTML = ''; });
+  atualizar();
+}
+</script>
+</body>
+</html>

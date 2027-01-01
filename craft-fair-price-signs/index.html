@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Craft Fair Price Signs: Free Printable Folding Table Signs</title>
+<meta name="description" content="Make folding price signs for a craft fair table, each with its own item and multi-buy deal. The back shows you the total for 1 to 6 pieces. Free PDF, no account.">
+<link rel="canonical" href="https://gabemanfroi.github.io/craft-fair-price-signs/">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;line-height:1.5;overflow-wrap:anywhere}section,figure,div{min-width:0}
+input,select,button{font:inherit;color:inherit;max-width:100%}input:not([type=checkbox]),select{width:100%;min-width:0;min-height:42px;padding:8px 10px;font-size:16px}
+label{display:block;min-width:0}label>span:first-child{display:block;font-size:.82rem;font-weight:600;margin-bottom:3px}
+label.ck{display:flex;gap:8px;align-items:center;min-height:42px}label.ck input{width:20px;height:20px;flex:none}label.ck span{margin:0!important}
+button{cursor:pointer;min-height:42px}fieldset{min-width:0;margin:0}.err{display:block;font-size:.76rem;color:#a11212;font-weight:600}
+svg{display:block;width:100%;height:auto}:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}table{border-collapse:collapse;width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+
+body{background:#fdf6e7;color:#2b1d14;font-family:Georgia,"Times New Roman",serif}
+.awn{height:34px;background:repeating-linear-gradient(90deg,#b3261e 0 28px,#fff 28px 56px);border-bottom:3px solid #7d1712;border-radius:0 0 12px 12px/0 0 9px 9px}
+header,main,footer{max-width:1080px;margin:auto;padding:0 16px}
+h1{font-size:clamp(1.55rem,6vw,2.5rem);line-height:1.1;margin:16px 0 6px}header p{margin:0 0 12px;max-width:60ch}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.duo figure{margin:0}.duo svg{background:#fff;box-shadow:0 3px 0 #c9b48d,0 8px 18px #5a3b1a33}
+figcaption{font-size:.8rem;margin-top:8px;color:#5d4433}
+.go{display:block;width:100%;background:#b3261e;color:#fff;border:0;border-radius:4px;font-weight:700;font-size:1.05rem;padding:12px;margin:14px 0 6px}
+.msg{font-size:.88rem;margin:6px 0}.warn{color:#8c1a13;font-weight:700}
+input,select{border:1.5px solid #8b6f52;border-radius:4px;background:#fff}
+.row{border:0;border-top:2px dashed #c9a877;padding:10px 0 14px;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.row legend{font-weight:700;padding-right:8px}.f-name,.f-note{grid-column:span 6}.f-price,.f-q,.f-deal{grid-column:span 2}
+.del{grid-column:span 6;justify-self:start;background:none;border:0;text-decoration:underline;color:#7d1712;padding:0}
+.add{background:#fff;border:2px solid #b3261e;color:#8c1a13;border-radius:4px;padding:6px 16px;font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 16px}.pages{display:grid;gap:16px}.pages svg{background:#fff;border:1px solid #c9b48d}
+h2{font-size:1.3rem;margin:26px 0 8px}.info{max-width:68ch}footer{font-size:.88rem;padding-bottom:30px;border-top:1px solid #c9a877;margin-top:28px}a{color:#8c1a13}#reset{background:none;border:0;text-decoration:underline;padding:0}
+@media(min-width:800px){.tool{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}.top{grid-column:2;grid-row:1}.form{grid-column:1;grid-row:1/4}.f-name{grid-column:span 6}}
+</style>
+</head>
+<body>
+<div class="awn"></div>
+<header><h1>Craft fair price signs that fold and stand up</h1><p>One sign per item. Shoppers see the price; you see the total for 1 to 6 pieces on the back.</p></header>
+<main>
+<div class="tool">
+<section class="top" aria-label="Your first sign">
+<div class="duo"><figure><div id="front"></div><figcaption>Front, for the shopper</figcaption></figure><figure><div id="back"></div><figcaption>Back, for you</figcaption></figure></div>
+<button class="go" id="pdf" type="button">Download the signs (PDF)</button>
+<p class="msg" id="sum" aria-live="polite"></p><p class="msg warn" id="warn" aria-live="polite"></p>
+</section>
+<section class="form">
+<h2>Your items</h2>
+<div id="items"></div>
+<h2>Look and paper</h2>
+<div class="opts">
+<label><span>Currency sign</span><select data-k="cur"><option>$</option><option>£</option><option>€</option></select></label>
+<label><span>Color</span><select data-k="ink"><option value="#8c1a13">Barn red</option><option value="#1f4d36">Forest</option><option value="#1d3d6b">Navy</option><option value="#000000">Black only</option></select></label>
+<label><span>Lettering</span><select data-k="font"><option value="times">Classic serif</option><option value="helvetica">Plain sans</option></select></label>
+<label><span>Paper</span><select data-k="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select></label>
+<label><span>Type of sign</span><select data-k="kind"><option value="tent">Folding, 4 per page</option><option value="flat">Flat card, 8 per page</option></select></label>
+<label><span>Copies of each</span><input data-k="copies" inputmode="numeric" data-min="1" data-max="20"></label>
+</div>
+</section>
+<section><h2>Pages to print</h2><div class="pages" id="pages"></div></section>
+</div>
+<section class="info">
+<h2>How the totals on the back are worked out</h2>
+<p>For each quantity the page takes the cheapest mix of single pieces and bundles. It also warns you when the deal is not a deal, or when buying one more piece would cost the shopper less.</p>
+<p><b>Example:</b> soap at $7, or 3 for $18. Four bars are one bundle plus one single: $18 + $7 = <b>$25</b>. Six bars are two bundles: <b>$36</b>.</p>
+<h2>Questions</h2>
+<p><b>What paper works?</b> Card stock that your printer accepts. Plain paper sags; if that is all you have, fold it over a piece of stiff card.</p>
+<p><b>How do I fold it?</b> Cut on the grey dashed lines. Fold on the dotted line with the print on the outside, and the back panel turns the right way up.</p>
+<p><b>Can I leave the price blank?</b> Yes. Empty the price and the sign prints with a line to write on.</p>
+</section>
+</main>
+<footer><p><a href="/">More free tools</a> · </p><p>What you type stays in this browser. <button type="button" id="reset">Clear it and reload the example</button></p></footer>
+<script src="jspdf.umd.min.js"></script>
+<script id="calc">
+// Reads "1,5", "1.5", "1,234.50" and "$12". Returns null when it is not a usable number.
+function num(s){
+  s=String(s==null?'':s).trim().replace(/[\s$£€%]/g,'');
+  if(!/^[\d.,]+$/.test(s)||!/\d/.test(s))return null;
+  const c=s.lastIndexOf(','),d=s.lastIndexOf('.');
+  if(c>=0&&d>=0){const t=c>d?'.':',';s=s.split(t).join('').replace(',','.')}
+  else if(c>=0){s=/^[1-9]\d{0,2}(,\d{3})+$/.test(s)?s.replace(/,/g,''):s.replace(',','.')}
+  const n=Number(s);return Number.isFinite(n)?n:null;
+}
+function val(s,lo,hi){const n=num(s);return n===null?lo:Math.min(hi,Math.max(lo,n))}
+
+function money(n,cur){const v=Math.round(n*100)/100;return cur+(Number.isInteger(v)?v.toLocaleString('en-US'):v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}))}
+// Cheapest total for 1..max pieces, counted in cents.
+function totals(price,q,deal,max){
+  const p=Math.round(price*100),d=Math.round(deal*100),b=[0];
+  for(let n=1;n<=max;n++){b[n]=b[n-1]+p;if(q>=2&&d>0&&n>=q)b[n]=Math.min(b[n],b[n-q]+d)}
+  return b.slice(1).map(c=>c/100);
+}
+function readItem(r){
+  const price=num(r.price),qn=num(r.q),dn=num(r.deal);
+  const o={name:String(r.name||'').trim(),note:String(r.note||'').trim(),price:price>0?Math.min(price,999999):null,q:0,deal:0,save:0,warn:''};
+  const q=qn===null?0:Math.min(99,Math.floor(qn));
+  if(o.price&&q>=2&&dn>0){
+    o.q=q;o.deal=Math.min(dn,9999999);o.save=Math.round((o.price*q-o.deal)*100)/100;
+    if(o.save<=0)o.warn=q+' pieces at the single price cost the same or less than the deal, so the deal is left off the sign.',o.q=0,o.deal=0,o.save=0;
+    else if(o.price*(q-1)>o.deal)o.warn='Buying '+(q-1)+' costs more than buying '+q+'. Check that you want that.';
+  }else if((qn!==null||dn!==null)&&o.price)o.warn='A deal needs 2 or more pieces and a deal price.';
+  return o;
+}
+</script>
+<script>
+const KEY='craft-fair-price-signs';
+const EXAMPLE={items:[{name:'Lavender soap bar',price:'7',q:'3',deal:'18',note:'Made in small batches'},{name:'Beeswax candle',price:'14',q:'2',deal:'25',note:''},{name:'Crochet coaster set',price:'16.50',q:'',deal:'',note:'Set of 4'},{name:'Greeting card',price:'4',q:'5',deal:'16',note:'Blank inside'}],cur:'$',ink:'#8c1a13',font:'times',paper:'letter',kind:'tent',copies:'1'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S;
+function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  S=Object.assign(JSON.parse(JSON.stringify(EXAMPLE)),s&&typeof s==='object'?s:{});}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function check(el){
+  if(!el.dataset.min)return;
+  const lo=+el.dataset.min,hi=+el.dataset.max,t=el.value.trim(),n=num(t);
+  const m=t===''?(el.dataset.blank?'':'Empty: using '+lo):n===null?'Numbers only: using '+lo:n<lo?'Lowest is '+lo:n>hi?'Highest is '+hi:'';
+  let e=el.parentNode.querySelector('.err');
+  if(m&&!e){e=document.createElement('span');e.className='err';el.parentNode.appendChild(e)}
+  if(e)e.textContent=m;
+  el.toggleAttribute('aria-invalid',!!m);
+}
+function bind(){
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    const k=el.dataset.k,box=el.type==='checkbox';
+    if(box)el.checked=!!S[k];else el.value=S[k];
+    check(el);
+    el.oninput=()=>{S[k]=box?el.checked:el.value;check(el);store();render()};
+  });
+}
+// fields: [key,label,type,min,max,placeholder]
+function rows(box,key,fields,blank,noun,max){
+  const draw=()=>{
+    box.innerHTML=S[key].map((r,i)=>'<fieldset class="row"><legend>'+noun+' '+(i+1)+'</legend>'+fields.map(f=>
+      '<label class="f-'+f[0]+'"><span>'+f[1]+'</span><input data-i="'+i+'" data-f="'+f[0]+'" type="'+(f[2]==='date'?'date':'text')+'"'+
+      (f[2]==='num'?' inputmode="decimal" data-min="'+f[3]+'" data-max="'+f[4]+'"'+(f[6]?' data-blank="'+f[6]+'"':''):' maxlength="60"')+
+      (f[5]?' placeholder="'+f[5]+'"':'')+' value="'+esc(r[f[0]]==null?'':r[f[0]])+'"></label>').join('')+
+      '<button type="button" class="del" data-del="'+i+'" aria-label="Remove '+noun.toLowerCase()+' '+(i+1)+'">Remove</button></fieldset>').join('')+
+      (S[key].length<max?'<button type="button" class="add">+ Add '+noun.toLowerCase()+'</button>':'');
+    box.querySelectorAll('input').forEach(check);
+  };
+  box.oninput=e=>{const t=e.target;if(t.dataset.f){S[key][t.dataset.i][t.dataset.f]=t.value;check(t);store();render()}};
+  box.onclick=e=>{const t=e.target;
+    if(t.dataset.del!==undefined){S[key].splice(+t.dataset.del,1);if(!S[key].length)S[key].push({...blank});store();draw();render()}
+    else if(t.className==='add'){S[key].push({...blank});store();draw();render();const f=box.querySelectorAll('fieldset');f[f.length-1].querySelector('input').focus()}};
+  draw();
+}
+
+// Everything printable is a list of shapes in millimetres, drawn both on screen (SVG) and in the PDF.
+const PDF_OK=/[^\x20-\x7E\xA0-\xFF€‘’“”–—•…™]/g;
+const safe=s=>String(s).replace(/\s+/g,' ').replace(PDF_OK,'?');
+const T=(v,x,y,s,o)=>Object.assign({t:'t',v:safe(v),x,y,s,b:0,f:'helvetica',c:'#000000',a:'l',r:0},o);
+const LN=(x1,y1,x2,y2,w,c,d)=>({t:'l',x1,y1,x2,y2,w:w||.2,c:c||'#000000',d:d||0});
+const R=(x,y,w,h,fill,stroke,lw)=>({t:'r',x,y,w,h,fill:fill||'',stroke:stroke||'',lw:lw||.2});
+function measurer(doc){return(v,s,b,f)=>{doc.setFont(f||'helvetica',b?'bold':'normal');doc.setFontSize(s);return doc.getTextWidth(safe(v))}}
+function fit(v,w,s,min,m,b,f){v=safe(v);while(s>min&&m(v,s,b,f)>w)s=Math.max(min,s-.5);
+  if(m(v,s,b,f)>w){while(v.length>1&&m(v+'…',s,b,f)>w)v=v.slice(0,-1);v=v.trimEnd()+'…'}return{v,s}}
+function toSVG(ops,x,y,w,h,label){
+  return'<svg viewBox="'+[x,y,w,h].join(' ')+'" role="img" aria-label="'+label+'" xmlns="http://www.w3.org/2000/svg">'+ops.map(o=>
+    o.t==='t'?'<text x="'+o.x+'" y="'+o.y+'" font-size="'+o.s*.352778+'" font-family="'+(o.f==='times'?'Times New Roman,Times,serif':'Helvetica,Arial,sans-serif')+'"'+(o.b?' font-weight="700"':'')+' fill="'+o.c+'" text-anchor="'+({l:'start',c:'middle',r:'end'})[o.a]+'"'+(o.r?' transform="rotate('+-o.r+' '+o.x+' '+o.y+')"':'')+'>'+esc(o.v)+'</text>':
+    o.t==='l'?'<line x1="'+o.x1+'" y1="'+o.y1+'" x2="'+o.x2+'" y2="'+o.y2+'" stroke="'+o.c+'" stroke-width="'+o.w+'"'+(o.d?' stroke-dasharray="'+o.d+'"':'')+'/>':
+    '<rect x="'+o.x+'" y="'+o.y+'" width="'+o.w+'" height="'+o.h+'" fill="'+(o.fill||'none')+'"'+(o.stroke?' stroke="'+o.stroke+'" stroke-width="'+o.lw+'"':'')+'/>').join('')+'</svg>';
+}
+function toPDF(doc,ops){
+  for(const o of ops){
+    if(o.t==='t'){doc.setFont(o.f,o.b?'bold':'normal');doc.setFontSize(o.s);doc.setTextColor(o.c);
+      const w=doc.getTextWidth(o.v),k=o.a==='c'?-w/2:o.a==='r'?-w:0,q=o.r*Math.PI/180;
+      doc.text(o.v,o.x+k*Math.cos(q),o.y-k*Math.sin(q),{angle:o.r});}
+    else if(o.t==='l'){doc.setDrawColor(o.c);doc.setLineWidth(o.w);doc.setLineDashPattern(o.d?[o.d,o.d]:[],0);doc.line(o.x1,o.y1,o.x2,o.y2)}
+    else{doc.setLineDashPattern([],0);doc.setLineWidth(o.lw);if(o.fill)doc.setFillColor(o.fill);if(o.stroke)doc.setDrawColor(o.stroke);doc.rect(o.x,o.y,o.w,o.h,o.fill&&o.stroke?'FD':o.fill?'F':'S')}
+  }
+}
+function newPDF(paper,land){return new jspdf.jsPDF({unit:'mm',format:paper==='a4'?'a4':'letter',orientation:land?'landscape':'portrait'})}
+function oddChars(){const m=JSON.stringify(S).match(PDF_OK);return m?'These characters are not in the PDF font and will print as "?": '+[...new Set(m.join(''))].slice(0,8).join(' '):''}
+
+const m=measurer(newPDF('letter'));
+function front(it,x,y,w,h){
+  const o=[],f=S.font,cx=x+w/2,k=h/70;
+  o.push(R(x+4,y+4,w-8,h-8,'',S.ink,.7),R(x+5.3,y+5.3,w-10.6,h-10.6,'',S.ink,.2));
+  const n=fit(it.name||'Item name',w-18,24*k,11,m,1,f);o.push(T(n.v,cx,y+17*k,n.s,{b:1,f,a:'c'}));
+  const big=it.price?money(it.price,S.cur):S.cur+' ______',has=it.q>0;
+  const p=fit(big,w-20,(has?54:66)*k,14,m,1,f);o.push(T(p.v,cx,y+(has?37.5:43)*k,p.s,{b:1,f,a:'c',c:S.ink}));
+  if(has){const d=fit(it.q+' for '+money(it.deal,S.cur)+' (save '+money(it.save,S.cur)+')',w-24,19*k,9,m,1,f);
+    o.push(R(x+9,y+42*k,w-18,10.5*k,S.ink),T(d.v,cx,y+49.4*k,d.s,{b:1,f,a:'c',c:'#ffffff'}))}
+  if(it.note){const t=fit(it.note,w-20,13*k,8,m,0,f);o.push(T(t.v,cx,y+60*k,t.s,{f,a:'c'}))}
+  return o;
+}
+// up=true draws it upright for the screen; on paper it is upside down because of the fold.
+function back(it,x,y,w,h,up){
+  const o=[],f=S.font;const P=(X,Y)=>up?[x+X,y+Y]:[x+w-X,y+h-Y],r=up?0:180;
+  const t=(v,X,Y,s,e)=>{const q=P(X,Y);o.push(T(v,q[0],q[1],s,Object.assign({r,f},e)))};
+  const n=fit(it.name||'Item name',w-16,14,8,m,1,f);t(n.v,w/2,12,n.s,{b:1,a:'c'});
+  if(!it.price){t('No price typed yet',w/2,h/2,12,{a:'c'});return o}
+  totals(it.price,it.q,it.deal,6).forEach((v,i)=>{
+    const c=Math.floor(i/3),l=i%3,X0=8+c*(w-16)/2,Y=26+l*14,cw=(w-16)/2;
+    t((i+1)+' =',X0+3,Y,13);const a=fit(money(v,S.cur),cw-18,20,8,m,1,f);t(a.v,X0+cw-4,Y,a.s,{b:1,a:'r'});
+  });
+  t(it.q?'Totals already include '+it.q+' for '+money(it.deal,S.cur):'No multi-buy deal',w/2,h-6,9,{a:'c'});
+  return o;
+}
+const size=()=>S.paper==='a4'?[210,297]:[215.9,279.4];
+function pages(){
+  const its=S.items.map(readItem),c=Math.round(val(S.copies,1,20)),all=its.flatMap(i=>Array(c).fill(i)),[W,H]=size(),tent=S.kind==='tent',per=tent?4:8,rowsN=per/2,cw=W/2,ch=H/rowsN,out=[];
+  for(let i=0;i<all.length;i+=per){const o=[];
+    all.slice(i,i+per).forEach((it,j)=>{const x=j%2*cw,y=Math.floor(j/2)*ch;
+      if(tent){o.push(...back(it,x,y,cw,ch/2,false),LN(x+3,y+ch/2,x+cw-3,y+ch/2,.3,'#777777',.6),...front(it,x,y+ch/2,cw,ch/2))}else o.push(...front(it,x,y,cw,ch))});
+    o.push(LN(cw,0,cw,H,.2,'#999999',2));for(let k=1;k<rowsN;k++)o.push(LN(0,k*ch,W,k*ch,.2,'#999999',2));
+    out.push(o)}
+  return out;
+}
+function render(){
+  const its=S.items.map(readItem),[W,H]=size(),ps=pages(),h=H/4,w=W/2;
+  $('#front').innerHTML=toSVG(front(its[0],0,0,w,h),0,0,w,h,'Front of the first sign');
+  $('#back').innerHTML=toSVG(back(its[0],0,0,w,h,true),0,0,w,h,'Back of the first sign with totals');
+  document.querySelector('.duo figure:last-child').hidden=S.kind!=='tent';
+  $('#pages').innerHTML=ps.slice(0,3).map((o,i)=>toSVG(o,0,0,W,H,'Page '+(i+1)+' of the signs')).join('')+(ps.length>3?'<p>Plus '+(ps.length-3)+' more in the PDF.</p>':'');
+  const n=its.length*Math.round(val(S.copies,1,20));
+  $('#sum').textContent=n+(n===1?' sign':' signs')+' on '+ps.length+(ps.length===1?' page.':' pages.')+' Print at 100% size.';
+  $('#warn').textContent=its.map((i,k)=>i.warn?(i.name||'Item '+(k+1))+': '+i.warn:'').concat(oddChars()).filter(Boolean).join(' ');
+}
+$('#pdf').onclick=()=>{const d=newPDF(S.paper);pages().forEach((o,i)=>{if(i)d.addPage();toPDF(d,o)});d.save('price-signs.pdf')};
+function start(){bind();rows($('#items'),'items',[['name','Item'],['price','Price each','num',0,999999,'','Blank line to write on'],['q','Deal: pieces','num',2,99,'optional','No deal'],['deal','Deal price','num',0.01,9999999,'optional','No deal'],['note','Small line under it (optional)']],{name:'',price:'',q:'',deal:'',note:''},'Item',40);render()}
+$('#reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}load();start()};
+load();start();
+</script>
+</body></html>

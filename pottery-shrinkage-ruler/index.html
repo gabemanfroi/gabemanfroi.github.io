@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pottery Shrinkage Ruler: Printable PDF for Any Clay Percentage</title>
+<meta name="description" content="Print a true-size shrink ruler for your exact clay, from a test tile or a shrinkage percentage. Inches or centimeters, with a printer check line. Free PDF.">
+<link rel="canonical" href="https://gabemanfroi.github.io/pottery-shrinkage-ruler/">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;line-height:1.5;overflow-wrap:anywhere}section,figure,div{min-width:0}
+input,select,button{font:inherit;color:inherit;max-width:100%}input:not([type=checkbox]),select{width:100%;min-width:0;min-height:42px;padding:8px 10px;font-size:16px}
+label{display:block;min-width:0}label>span:first-child{display:block;font-size:.82rem;font-weight:600;margin-bottom:3px}
+label.ck{display:flex;gap:8px;align-items:center;min-height:42px}label.ck input{width:20px;height:20px;flex:none}label.ck span{margin:0!important}
+button{cursor:pointer;min-height:42px}fieldset{min-width:0;margin:0}.err{display:block;font-size:.76rem;color:#a11212;font-weight:600}
+svg{display:block;width:100%;height:auto}:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}table{border-collapse:collapse;width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+
+body{background:#f4ece6;color:#33211a;font-family:Optima,Candara,"Gill Sans",sans-serif}
+header{background:#9c4a2f;color:#fff;padding:14px 0 26px;position:relative}header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,#fff 0 1.5px,transparent 1.5px 12px)}
+header>div,main,footer{max-width:1000px;margin:auto;padding:0 16px}h1{font-size:clamp(1.5rem,6vw,2.4rem);line-height:1.1;margin:0 0 6px;font-weight:600}header p{margin:0;max-width:60ch}
+.out{margin:16px 0;padding:0}.big{font-size:1.15rem;margin:0 0 10px}.big b{font-size:1.9rem;color:#8a3b21;white-space:nowrap}
+.strip{background:#fff;border:1px solid #cdb5a7;overflow:hidden}.go{background:#8a3b21;color:#fff;border:0;border-radius:24px;padding:10px 24px;font-weight:700;margin:12px 0 4px;width:100%}
+.form{background:#fffaf6;border-radius:18px;padding:6px 16px 18px;border:1px solid #dcc6b8}h2{font-size:1.2rem;margin:16px 0 8px;font-weight:700}
+input,select{border:0;border-bottom:2px solid #9c4a2f;background:#f7ebe3;border-radius:6px 6px 0 0}.small{font-size:.87rem;margin:6px 0}.warn{color:#9a1b0e;font-weight:700}.warn:empty{display:none}
+.g2{margin-bottom:10px}#sheet svg{background:#fff;border:1px solid #cdb5a7}.info{max-width:68ch}footer{font-size:.88rem;padding-bottom:30px;margin-top:24px}a{color:#8a3b21}#reset{background:none;border:0;text-decoration:underline;padding:0}
+@media(min-width:820px){.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.go{width:auto}}
+</style>
+</head>
+<body>
+<header><div><h1>Printable pottery shrinkage ruler</h1><p>Made for your clay's exact percentage. Measure wet clay with it and read the fired size.</p></div></header>
+<main>
+<section class="out"><p class="big" id="big" aria-live="polite"></p><div class="strip" id="strip"></div><button class="go" id="pdf" type="button">Download the ruler (PDF)</button><p class="small" id="sum"></p><p class="small warn" id="warn" aria-live="polite"></p></section>
+<div class="two">
+<section class="form">
+<h2>Your clay</h2>
+<label><span>I know</span><select data-k="mode"><option value="tile">my test tile, before and after firing</option><option value="pct">the shrinkage percentage</option></select></label><p class="small"></p>
+<div class="g2" id="tile"><label><span>Mark on wet clay</span><input data-k="wet" inputmode="decimal" data-min="0.01" data-max="1000"></label><label><span>Same mark after firing</span><input data-k="fired" inputmode="decimal" data-min="0.01" data-max="1000"></label></div>
+<label id="pct"><span>Shrinkage, wet to fired (%)</span><input data-k="pct" inputmode="decimal" data-min="0" data-max="30"></label>
+<label><span>Clay name, printed on the ruler</span><input data-k="clay" maxlength="40"></label>
+<h2>The ruler</h2>
+<div class="g2"><label><span>Units</span><select data-k="unit"><option value="in">Inches</option><option value="cm">Centimeters</option></select></label>
+<label><span id="lenlab">Reads up to</span><input data-k="len" inputmode="decimal" data-min="1" data-max="100"></label>
+<label><span>Paper</span><select data-k="paper"><option value="letter">US Letter</option><option value="a4">A4</option></select></label>
+<label><span>Size I want after firing</span><input data-k="want" inputmode="decimal" data-min="0" data-max="100"></label></div>
+<h2>Printer a little off?</h2>
+<label><span>The 100 mm check line measured (mm)</span><input data-k="line" inputmode="decimal" data-min="90" data-max="110"></label>
+<p class="small">Leave 100 for the first print. If your real ruler says 98.5, type that and download again. The new file makes up for it.</p>
+</section>
+<section><h2>First page</h2><div id="sheet"></div></section>
+</div>
+<section class="info">
+<h2>How it is worked out</h2>
+<p>Shrinkage = (wet length − fired length) ÷ wet length. Each mark on the ruler is moved out to <i>mark ÷ (1 − shrinkage)</i>, so a pot that measures 4 on this ruler while wet ends up a true 4 after firing.</p>
+<p><b>Example:</b> a 100 mm line on wet clay measures 88 mm after the glaze firing. Shrinkage is 12 ÷ 100 = <b>12%</b>. For a 4 in fired cup, make it 4 ÷ 0.88 = <b>4.55 in</b> wet.</p>
+<h2>Questions</h2>
+<p><b>Should I use the number on the bag?</b> It is a start. Your kiln, your cone and how wet you work all change it. A test tile fired like your pots gives a better number.</p>
+<p><b>Does it work on leather-hard clay?</b> Only if the first measurement on your tile was also leather-hard. Measure pots at the same stage as the tile.</p>
+<p><b>Will it survive the studio?</b> Cover it with clear packing tape on both sides, or laminate it. Check the 100 mm line before you do.</p>
+</section></main>
+<footer><p><a href="/">More free tools</a> · </p><p>What you type stays in this browser. <button type="button" id="reset">Clear it and reload the example</button></p></footer>
+<script src="jspdf.umd.min.js"></script>
+<script id="calc">
+// Reads "1,5", "1.5", "1,234.50" and "$12". Returns null when it is not a usable number.
+function num(s){
+  s=String(s==null?'':s).trim().replace(/[\s$£€%]/g,'');
+  if(!/^[\d.,]+$/.test(s)||!/\d/.test(s))return null;
+  const c=s.lastIndexOf(','),d=s.lastIndexOf('.');
+  if(c>=0&&d>=0){const t=c>d?'.':',';s=s.split(t).join('').replace(',','.')}
+  else if(c>=0){s=/^[1-9]\d{0,2}(,\d{3})+$/.test(s)?s.replace(/,/g,''):s.replace(',','.')}
+  const n=Number(s);return Number.isFinite(n)?n:null;
+}
+function val(s,lo,hi){const n=num(s);return n===null?lo:Math.min(hi,Math.max(lo,n))}
+
+function shrinkage(o){
+  if(o.mode==='pct'){const p=num(o.pct);return p===null?{s:0,err:'Type the shrinkage percentage.'}:p>30?{s:.3,err:'This page goes up to 30%. Check the number.'}:{s:p/100,err:''}}
+  const w=num(o.wet),f=num(o.fired);
+  if(!w||!f)return{s:0,err:'Type both test tile measurements.'};
+  if(f>w)return{s:0,err:'The fired mark is longer than the wet one. Are they swapped?'};
+  const s=(w-f)/w;return s>.3?{s:.3,err:'That is more than 30% shrinkage. Check the two measurements.'}:{s,err:''};
+}
+const wetSize=(fired,s)=>fired/(1-s);
+function frac16(x){let n=Math.round(x*16),w=Math.floor(n/16),r=n%16,d=16;while(r&&r%2===0){r/=2;d/=2}return r?(w?w+' ':'')+r+'/'+d:String(w)}
+// Cuts a long ruler into strips of whole units that fit the page.
+function strips(len,unitMM,usable){const per=Math.max(1,Math.floor(usable/unitMM+1e-9)),out=[];for(let a=0;a<len;a+=per)out.push([a,Math.min(len,a+per)]);return out}
+</script>
+<script>
+const KEY='pottery-shrinkage-ruler';
+const EXAMPLE={mode:'tile',wet:'100',fired:'88',pct:'12',clay:'Speckled stoneware',unit:'in',len:'12',paper:'letter',want:'4',line:'100'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S;
+function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  S=Object.assign(JSON.parse(JSON.stringify(EXAMPLE)),s&&typeof s==='object'?s:{});}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function check(el){
+  if(!el.dataset.min)return;
+  const lo=+el.dataset.min,hi=+el.dataset.max,t=el.value.trim(),n=num(t);
+  const m=t===''?(el.dataset.blank?'':'Empty: using '+lo):n===null?'Numbers only: using '+lo:n<lo?'Lowest is '+lo:n>hi?'Highest is '+hi:'';
+  let e=el.parentNode.querySelector('.err');
+  if(m&&!e){e=document.createElement('span');e.className='err';el.parentNode.appendChild(e)}
+  if(e)e.textContent=m;
+  el.toggleAttribute('aria-invalid',!!m);
+}
+function bind(){
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    const k=el.dataset.k,box=el.type==='checkbox';
+    if(box)el.checked=!!S[k];else el.value=S[k];
+    check(el);
+    el.oninput=()=>{S[k]=box?el.checked:el.value;check(el);store();render()};
+  });
+}
+// fields: [key,label,type,min,max,placeholder]
+function rows(box,key,fields,blank,noun,max){
+  const draw=()=>{
+    box.innerHTML=S[key].map((r,i)=>'<fieldset class="row"><legend>'+noun+' '+(i+1)+'</legend>'+fields.map(f=>
+      '<label class="f-'+f[0]+'"><span>'+f[1]+'</span><input data-i="'+i+'" data-f="'+f[0]+'" type="'+(f[2]==='date'?'date':'text')+'"'+
+      (f[2]==='num'?' inputmode="decimal" data-min="'+f[3]+'" data-max="'+f[4]+'"'+(f[6]?' data-blank="'+f[6]+'"':''):' maxlength="60"')+
+      (f[5]?' placeholder="'+f[5]+'"':'')+' value="'+esc(r[f[0]]==null?'':r[f[0]])+'"></label>').join('')+
+      '<button type="button" class="del" data-del="'+i+'" aria-label="Remove '+noun.toLowerCase()+' '+(i+1)+'">Remove</button></fieldset>').join('')+
+      (S[key].length<max?'<button type="button" class="add">+ Add '+noun.toLowerCase()+'</button>':'');
+    box.querySelectorAll('input').forEach(check);
+  };
+  box.oninput=e=>{const t=e.target;if(t.dataset.f){S[key][t.dataset.i][t.dataset.f]=t.value;check(t);store();render()}};
+  box.onclick=e=>{const t=e.target;
+    if(t.dataset.del!==undefined){S[key].splice(+t.dataset.del,1);if(!S[key].length)S[key].push({...blank});store();draw();render()}
+    else if(t.className==='add'){S[key].push({...blank});store();draw();render();const f=box.querySelectorAll('fieldset');f[f.length-1].querySelector('input').focus()}};
+  draw();
+}
+
+// Everything printable is a list of shapes in millimetres, drawn both on screen (SVG) and in the PDF.
+const PDF_OK=/[^\x20-\x7E\xA0-\xFF€‘’“”–—•…™]/g;
+const safe=s=>String(s).replace(/\s+/g,' ').replace(PDF_OK,'?');
+const T=(v,x,y,s,o)=>Object.assign({t:'t',v:safe(v),x,y,s,b:0,f:'helvetica',c:'#000000',a:'l',r:0},o);
+const LN=(x1,y1,x2,y2,w,c,d)=>({t:'l',x1,y1,x2,y2,w:w||.2,c:c||'#000000',d:d||0});
+const R=(x,y,w,h,fill,stroke,lw)=>({t:'r',x,y,w,h,fill:fill||'',stroke:stroke||'',lw:lw||.2});
+function measurer(doc){return(v,s,b,f)=>{doc.setFont(f||'helvetica',b?'bold':'normal');doc.setFontSize(s);return doc.getTextWidth(safe(v))}}
+function fit(v,w,s,min,m,b,f){v=safe(v);while(s>min&&m(v,s,b,f)>w)s=Math.max(min,s-.5);
+  if(m(v,s,b,f)>w){while(v.length>1&&m(v+'…',s,b,f)>w)v=v.slice(0,-1);v=v.trimEnd()+'…'}return{v,s}}
+function toSVG(ops,x,y,w,h,label){
+  return'<svg viewBox="'+[x,y,w,h].join(' ')+'" role="img" aria-label="'+label+'" xmlns="http://www.w3.org/2000/svg">'+ops.map(o=>
+    o.t==='t'?'<text x="'+o.x+'" y="'+o.y+'" font-size="'+o.s*.352778+'" font-family="'+(o.f==='times'?'Times New Roman,Times,serif':'Helvetica,Arial,sans-serif')+'"'+(o.b?' font-weight="700"':'')+' fill="'+o.c+'" text-anchor="'+({l:'start',c:'middle',r:'end'})[o.a]+'"'+(o.r?' transform="rotate('+-o.r+' '+o.x+' '+o.y+')"':'')+'>'+esc(o.v)+'</text>':
+    o.t==='l'?'<line x1="'+o.x1+'" y1="'+o.y1+'" x2="'+o.x2+'" y2="'+o.y2+'" stroke="'+o.c+'" stroke-width="'+o.w+'"'+(o.d?' stroke-dasharray="'+o.d+'"':'')+'/>':
+    '<rect x="'+o.x+'" y="'+o.y+'" width="'+o.w+'" height="'+o.h+'" fill="'+(o.fill||'none')+'"'+(o.stroke?' stroke="'+o.stroke+'" stroke-width="'+o.lw+'"':'')+'/>').join('')+'</svg>';
+}
+function toPDF(doc,ops){
+  for(const o of ops){
+    if(o.t==='t'){doc.setFont(o.f,o.b?'bold':'normal');doc.setFontSize(o.s);doc.setTextColor(o.c);
+      const w=doc.getTextWidth(o.v),k=o.a==='c'?-w/2:o.a==='r'?-w:0,q=o.r*Math.PI/180;
+      doc.text(o.v,o.x+k*Math.cos(q),o.y-k*Math.sin(q),{angle:o.r});}
+    else if(o.t==='l'){doc.setDrawColor(o.c);doc.setLineWidth(o.w);doc.setLineDashPattern(o.d?[o.d,o.d]:[],0);doc.line(o.x1,o.y1,o.x2,o.y2)}
+    else{doc.setLineDashPattern([],0);doc.setLineWidth(o.lw);if(o.fill)doc.setFillColor(o.fill);if(o.stroke)doc.setDrawColor(o.stroke);doc.rect(o.x,o.y,o.w,o.h,o.fill&&o.stroke?'FD':o.fill?'F':'S')}
+  }
+}
+function newPDF(paper,land){return new jspdf.jsPDF({unit:'mm',format:paper==='a4'?'a4':'letter',orientation:land?'landscape':'portrait'})}
+function oddChars(){const m=JSON.stringify(S).match(PDF_OK);return m?'These characters are not in the PDF font and will print as "?": '+[...new Set(m.join(''))].slice(0,8).join(' '):''}
+
+const m=measurer(newPDF('letter')),MG=12,SH=27,GAP=7;
+function model(){const q=shrinkage(S),k=100/val(S.line,90,110),base=S.unit==='in'?25.4:10,u=base*k/(1-q.s),W=S.paper==='a4'?297:279.4,H=S.paper==='a4'?210:215.9,len=Math.round(val(S.len,1,100));
+  return{...q,k,u,W,H,len,segs:strips(len,u,W-2*MG-9)}}
+const pctText=s=>Math.round(s*1000)/10+'%';
+function strip(M,seg,x,y,last){
+  const o=[],[a,b]=seg,w=(b-a)*M.u,sub=S.unit==='in'?16:10;
+  o.push(R(x,y,w+(last?9:0),SH,'','#333333',.25));
+  for(let i=0;i<=(b-a)*sub;i++){const X=x+i*M.u/sub,t=i%sub,h=t===0?11:sub===16?(t%8===0?8:t%4===0?6:t%2===0?4.2:2.6):(t===5?6.5:4);o.push(LN(X,y,X,y+h,t===0?.35:.18))}
+  for(let n=a;n<=b;n++){const e=n===b;if(e&&!last)continue;o.push(T(String(n),x+(n-a)*M.u+.9,y+15.6,S.unit==='in'?14:10,{b:1}))}
+  const t=fit((S.clay||'My clay')+' · '+pctText(M.s)+' shrinkage · measure wet, read fired '+(S.unit==='in'?'inches':'cm'),w-5,10,6,m,0);
+  o.push(T(t.v,x+2.5,y+23.5,t.s));
+  return o;
+}
+function pages(M){
+  const per=Math.floor((M.H-MG-44)/(SH+GAP)),out=[];
+  for(let i=0;i<M.segs.length;i+=per){const o=[];
+    M.segs.slice(i,i+per).forEach((g,j)=>o.push(...strip(M,g,MG,MG+j*(SH+GAP),i+j===M.segs.length-1)));
+    const y=M.H-26,L=100*M.k;
+    o.push(LN(MG,y,MG+L,y,.4),LN(MG,y-4,MG,y+4,.4),LN(MG+L,y-4,MG+L,y+4,.4),T('This line must measure exactly 100 mm (3 15/16 in) on a normal ruler.',MG,y+9,10,{b:1}),T('If it does not, print at 100% / actual size, or type what it measured on the page and download again.',MG,y+14,9));
+    if(M.segs.length>1)o.push(T('Cut out the strips and join them in order, edge to edge: the next strip starts on the number that follows.',MG,y-9,9));
+    out.push(o)}
+  return out;
+}
+function render(){
+  const M=model(),u=S.unit,w=val(S.want,0,100),z=wetSize(w,M.s);
+  $('#tile').hidden=S.mode!=='tile';$('#pct').hidden=S.mode==='tile';
+  $('#lenlab').textContent='Reads up to ('+u+')';
+  $('#big').innerHTML='<b>'+pctText(M.s)+'</b> shrinkage. For '+w+' '+u+' fired, make it <b>'+(Math.round(z*100)/100)+' '+u+'</b> wet'+(u==='in'?' (about '+frac16(z)+')':'')+'.';
+  const g=M.segs[0],n=Math.min(g[1],u==='in'?4:10),vis=n*M.u;
+  $('#strip').innerHTML=toSVG(strip(M,[0,n],1,1,false),0,0,vis+2,SH+2,'Start of your shrinkage ruler');
+  const ps=pages(M);$('#sheet').innerHTML=toSVG(ps[0],0,0,M.W,M.H,'First page of the PDF');
+  $('#sum').textContent=M.len+' '+u+' ruler in '+M.segs.length+(M.segs.length===1?' strip':' strips')+', '+ps.length+(ps.length===1?' page':' pages')+'. Print at 100% size. The picture is not to scale on screen.';
+  $('#warn').textContent=[M.err,oddChars()].filter(Boolean).join(' ');$('#pdf').disabled=!!M.err;$('#pdf').style.opacity=M.err?.5:1;
+}
+$('#pdf').onclick=()=>{const M=model(),d=newPDF(S.paper,true);pages(M).forEach((o,i)=>{if(i)d.addPage();toPDF(d,o)});d.save('shrinkage-ruler.pdf')};
+function start(){bind();render()}
+$('#reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}load();start()};
+load();start();
+</script>
+</body></html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soap Batch Labels: Free Printable Batch Number and Cure Date Labels</title>
+<meta name="description" content="Print soap and candle batch labels with batch number, made date and ready date worked out for you. Mix batches on one sheet and start on a half-used sheet. Free PDF.">
+<link rel="canonical" href="https://gabemanfroi.github.io/soap-batch-labels/">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;line-height:1.5;overflow-wrap:anywhere}section,figure,div{min-width:0}
+input,select,button{font:inherit;color:inherit;max-width:100%}input:not([type=checkbox]),select{width:100%;min-width:0;min-height:42px;padding:8px 10px;font-size:16px}
+label{display:block;min-width:0}label>span:first-child{display:block;font-size:.82rem;font-weight:600;margin-bottom:3px}
+label.ck{display:flex;gap:8px;align-items:center;min-height:42px}label.ck input{width:20px;height:20px;flex:none}label.ck span{margin:0!important}
+button{cursor:pointer;min-height:42px}fieldset{min-width:0;margin:0}.err{display:block;font-size:.76rem;color:#a11212;font-weight:600}
+svg{display:block;width:100%;height:auto}:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}table{border-collapse:collapse;width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+
+body{background:#eef1ea;color:#26322b;font-family:"Hoefler Text",Palatino,"Palatino Linotype",serif}
+header,main,footer{max-width:1080px;margin:auto;padding:0 16px}h1{font-size:clamp(1.55rem,6vw,2.5rem);line-height:1.1;margin:20px 0 6px;font-weight:600}header p{margin:0 0 14px;max-width:60ch}
+.bar{background:#cdbfe0;border-radius:26px;padding:16px;box-shadow:inset 0 -8px 0 #b3a2cb}.bar svg{background:#fff;border-radius:5px;max-width:440px;margin:auto}
+.go{background:#3f2d5c;color:#fff;border:0;border-radius:22px;padding:10px 22px;font-weight:700;width:100%;margin:14px 0 4px}.small{font-size:.9rem;margin:6px 0}.warn{color:#8d1420;font-weight:700}.warn:empty{display:none}
+input,select{border:1px solid #75857b;border-radius:10px;background:#fff}h2{font-size:1.3rem;margin:22px 0 8px;font-weight:600}
+.row{border:0;background:#fff;border-radius:18px;padding:10px 14px 12px;margin-bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.row legend{float:left;grid-column:1/-1;font-weight:700;padding:0;margin-bottom:-4px}.f-name,.f-note{grid-column:1/-1}.del{justify-self:start;grid-column:1/-1;border:0;background:none;text-decoration:underline;padding:0;min-height:30px;color:#4a3670}
+.add{border:2px solid #3f2d5c;background:none;border-radius:22px;padding:6px 20px;font-weight:700}
+#sheet{background:#fff;border:1px solid #a9b5ad;position:relative}#sheet svg{cursor:pointer}
+#cal{padding:0;list-style:none;margin:0}#cal li{border-bottom:1px solid #c3cdc5;padding:8px 0;display:flex;justify-content:space-between;gap:12px}
+.info{max-width:68ch}footer{font-size:.9rem;padding-bottom:30px;margin-top:24px}a{color:#4a3670}#reset{background:none;border:0;text-decoration:underline;padding:0}
+@media(min-width:860px){.two{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}.go{width:auto}}
+</style>
+</head>
+<body>
+<header><h1>Soap batch labels with the cure date done for you</h1><p>Type when you poured it and how long it cures. Get a sheet of labels for the rack, the box or the bar. Works for candles too.</p></header>
+<main>
+<section class="bar"><div id="one"></div></section>
+<button class="go" id="pdf" type="button">Download the label sheet (PDF)</button>
+<p class="small" id="sum" aria-live="polite"></p><p class="small warn" id="warn" aria-live="polite"></p>
+<div class="two">
+<section><h2>Your batches</h2><div id="items"></div>
+<h2>Label sheet</h2>
+<label><span>Sheet</span><select data-k="sheet"><option value="us">US Letter, 30 labels (1 × 2⅝ in)</option><option value="a4">A4, 21 labels (63.5 × 38.1 mm)</option></select></label>
+<div class="g2" style="margin-top:10px"><label><span>First free label</span><input data-k="start" inputmode="numeric" data-min="1" data-max="30"></label>
+<label><span>Dates as</span><select data-k="df"><option value="us">Jan 14, 2027</option><option value="uk">14 Jan 2027</option><option value="iso">2027-01-14</option></select></label>
+<label><span>Move right (mm)</span><input data-k="dx" placeholder="-1 moves left"></label><label><span>Move down (mm)</span><input data-k="dy" placeholder="-1 moves up"></label></div>
+<label class="ck"><input type="checkbox" data-k="count"><span>Number each one (3 of 24)</span></label>
+<label class="ck"><input type="checkbox" data-k="lines"><span>Print label outlines, for a test on plain paper</span></label>
+</section>
+<section><h2>Your sheet</h2><p class="small">Half-used sheet? Tap the first label that is still there.</p><div id="sheet"></div><h2>Ready dates</h2><ul id="cal"></ul></section>
+</div>
+<section class="info">
+<h2>How it is worked out</h2>
+<p>Ready date = made date + curing days. If you leave the batch number empty, the page builds one from the first letters of the name and the made date, so every batch poured on a different day gets its own number.</p>
+<p><b>Example:</b> Lavender Oat, made January 4, 2027, with 28 days of cure, is ready on <b>February 1, 2027</b>. Its batch number is <b>LO-270104</b>.</p>
+<h2>Questions</h2>
+<p><b>How many days should I use?</b> The number in your recipe or supplier's instructions. The days shown here are examples, and this page cannot tell you if a bar is safe to use.</p>
+<p><b>Is this the label my product needs by law?</b> No. It is a tracking label for you. Ingredient lists and warnings depend on where you sell.</p>
+<p><b>The print is slightly off the labels. What now?</b> Print one test on plain paper with outlines, hold it against the sheet, and use "Move right" and "Move down". Make sure the print size is 100%.</p>
+</section></main>
+<footer><p><a href="/">More free tools</a> · </p><p>What you type stays in this browser. <button type="button" id="reset">Clear it and reload the example</button></p></footer>
+<script src="jspdf.umd.min.js"></script>
+<script id="calc">
+// Reads "1,5", "1.5", "1,234.50" and "$12". Returns null when it is not a usable number.
+function num(s){
+  s=String(s==null?'':s).trim().replace(/[\s$£€%]/g,'');
+  if(!/^[\d.,]+$/.test(s)||!/\d/.test(s))return null;
+  const c=s.lastIndexOf(','),d=s.lastIndexOf('.');
+  if(c>=0&&d>=0){const t=c>d?'.':',';s=s.split(t).join('').replace(',','.')}
+  else if(c>=0){s=/^[1-9]\d{0,2}(,\d{3})+$/.test(s)?s.replace(/,/g,''):s.replace(',','.')}
+  const n=Number(s);return Number.isFinite(n)?n:null;
+}
+function val(s,lo,hi){const n=num(s);return n===null?lo:Math.min(hi,Math.max(lo,n))}
+
+const SHEETS={us:{W:215.9,H:279.4,w:66.675,h:25.4,c:3,r:10,x:4.7625,y:12.7,px:69.85,py:25.4},a4:{W:210,H:297,w:63.5,h:38.1,c:3,r:7,x:7.25,y:15.15,px:66,py:38.1}};
+// Dates are handled as UTC so daylight saving never moves a day.
+function parseDay(s){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return null;const t=Date.UTC(+m[1],m[2]-1,+m[3]),d=new Date(t);return d.toISOString().slice(0,10)===s?t:null}
+function addDays(s,n){const t=parseDay(s);return t===null?null:new Date(t+Math.round(n)*864e5).toISOString().slice(0,10)}
+const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+function showDay(s,f){if(parseDay(s)===null)return'';const[y,m,d]=s.split('-');return f==='iso'?s:f==='uk'?+d+' '+MON[m-1]+' '+y:MON[m-1]+' '+ +d+', '+y}
+function batchCode(name,made){const i=(String(name||'').toUpperCase().match(/[\p{L}\p{N}]+/gu)||[]).map(w=>w[0]).join('').slice(0,4)||'B';return parseDay(made)===null?i:i+'-'+made.slice(2).replace(/-/g,'')}
+// Where each label goes: page, and position on the page counted from 0.
+function place(total,start,per){const out=[];for(let i=0;i<total;i++){const k=start-1+i;out.push([Math.floor(k/per),k%per])}return out}
+</script>
+<script>
+const KEY='soap-batch-labels';
+const EXAMPLE={items:[{name:'Lavender Oat',made:'2027-01-04',days:'28',code:'',qty:'12',note:'Oat milk, lavender'},{name:'Cedar & Salt',made:'2027-01-09',days:'42',code:'',qty:'8',note:''},{name:'Fig candle',made:'2027-01-11',days:'14',code:'',qty:'6',note:'8 oz amber jar'}],sheet:'us',start:'1',df:'us',dx:'0',dy:'0',count:true,lines:false};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S;
+function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  S=Object.assign(JSON.parse(JSON.stringify(EXAMPLE)),s&&typeof s==='object'?s:{});}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function check(el){
+  if(!el.dataset.min)return;
+  const lo=+el.dataset.min,hi=+el.dataset.max,t=el.value.trim(),n=num(t);
+  const m=t===''?(el.dataset.blank?'':'Empty: using '+lo):n===null?'Numbers only: using '+lo:n<lo?'Lowest is '+lo:n>hi?'Highest is '+hi:'';
+  let e=el.parentNode.querySelector('.err');
+  if(m&&!e){e=document.createElement('span');e.className='err';el.parentNode.appendChild(e)}
+  if(e)e.textContent=m;
+  el.toggleAttribute('aria-invalid',!!m);
+}
+function bind(){
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    const k=el.dataset.k,box=el.type==='checkbox';
+    if(box)el.checked=!!S[k];else el.value=S[k];
+    check(el);
+    el.oninput=()=>{S[k]=box?el.checked:el.value;check(el);store();render()};
+  });
+}
+// fields: [key,label,type,min,max,placeholder]
+function rows(box,key,fields,blank,noun,max){
+  const draw=()=>{
+    box.innerHTML=S[key].map((r,i)=>'<fieldset class="row"><legend>'+noun+' '+(i+1)+'</legend>'+fields.map(f=>
+      '<label class="f-'+f[0]+'"><span>'+f[1]+'</span><input data-i="'+i+'" data-f="'+f[0]+'" type="'+(f[2]==='date'?'date':'text')+'"'+
+      (f[2]==='num'?' inputmode="decimal" data-min="'+f[3]+'" data-max="'+f[4]+'"'+(f[6]?' data-blank="'+f[6]+'"':''):' maxlength="60"')+
+      (f[5]?' placeholder="'+f[5]+'"':'')+' value="'+esc(r[f[0]]==null?'':r[f[0]])+'"></label>').join('')+
+      '<button type="button" class="del" data-del="'+i+'" aria-label="Remove '+noun.toLowerCase()+' '+(i+1)+'">Remove</button></fieldset>').join('')+
+      (S[key].length<max?'<button type="button" class="add">+ Add '+noun.toLowerCase()+'</button>':'');
+    box.querySelectorAll('input').forEach(check);
+  };
+  box.oninput=e=>{const t=e.target;if(t.dataset.f){S[key][t.dataset.i][t.dataset.f]=t.value;check(t);store();render()}};
+  box.onclick=e=>{const t=e.target;
+    if(t.dataset.del!==undefined){S[key].splice(+t.dataset.del,1);if(!S[key].length)S[key].push({...blank});store();draw();render()}
+    else if(t.className==='add'){S[key].push({...blank});store();draw();render();const f=box.querySelectorAll('fieldset');f[f.length-1].querySelector('input').focus()}};
+  draw();
+}
+
+// Everything printable is a list of shapes in millimetres, drawn both on screen (SVG) and in the PDF.
+const PDF_OK=/[^\x20-\x7E\xA0-\xFF€‘’“”–—•…™]/g;
+const safe=s=>String(s).replace(/\s+/g,' ').replace(PDF_OK,'?');
+const T=(v,x,y,s,o)=>Object.assign({t:'t',v:safe(v),x,y,s,b:0,f:'helvetica',c:'#000000',a:'l',r:0},o);
+const LN=(x1,y1,x2,y2,w,c,d)=>({t:'l',x1,y1,x2,y2,w:w||.2,c:c||'#000000',d:d||0});
+const R=(x,y,w,h,fill,stroke,lw)=>({t:'r',x,y,w,h,fill:fill||'',stroke:stroke||'',lw:lw||.2});
+function measurer(doc){return(v,s,b,f)=>{doc.setFont(f||'helvetica',b?'bold':'normal');doc.setFontSize(s);return doc.getTextWidth(safe(v))}}
+function fit(v,w,s,min,m,b,f){v=safe(v);while(s>min&&m(v,s,b,f)>w)s=Math.max(min,s-.5);
+  if(m(v,s,b,f)>w){while(v.length>1&&m(v+'…',s,b,f)>w)v=v.slice(0,-1);v=v.trimEnd()+'…'}return{v,s}}
+function toSVG(ops,x,y,w,h,label){
+  return'<svg viewBox="'+[x,y,w,h].join(' ')+'" role="img" aria-label="'+label+'" xmlns="http://www.w3.org/2000/svg">'+ops.map(o=>
+    o.t==='t'?'<text x="'+o.x+'" y="'+o.y+'" font-size="'+o.s*.352778+'" font-family="'+(o.f==='times'?'Times New Roman,Times,serif':'Helvetica,Arial,sans-serif')+'"'+(o.b?' font-weight="700"':'')+' fill="'+o.c+'" text-anchor="'+({l:'start',c:'middle',r:'end'})[o.a]+'"'+(o.r?' transform="rotate('+-o.r+' '+o.x+' '+o.y+')"':'')+'>'+esc(o.v)+'</text>':
+    o.t==='l'?'<line x1="'+o.x1+'" y1="'+o.y1+'" x2="'+o.x2+'" y2="'+o.y2+'" stroke="'+o.c+'" stroke-width="'+o.w+'"'+(o.d?' stroke-dasharray="'+o.d+'"':'')+'/>':
+    '<rect x="'+o.x+'" y="'+o.y+'" width="'+o.w+'" height="'+o.h+'" fill="'+(o.fill||'none')+'"'+(o.stroke?' stroke="'+o.stroke+'" stroke-width="'+o.lw+'"':'')+'/>').join('')+'</svg>';
+}
+function toPDF(doc,ops){
+  for(const o of ops){
+    if(o.t==='t'){doc.setFont(o.f,o.b?'bold':'normal');doc.setFontSize(o.s);doc.setTextColor(o.c);
+      const w=doc.getTextWidth(o.v),k=o.a==='c'?-w/2:o.a==='r'?-w:0,q=o.r*Math.PI/180;
+      doc.text(o.v,o.x+k*Math.cos(q),o.y-k*Math.sin(q),{angle:o.r});}
+    else if(o.t==='l'){doc.setDrawColor(o.c);doc.setLineWidth(o.w);doc.setLineDashPattern(o.d?[o.d,o.d]:[],0);doc.line(o.x1,o.y1,o.x2,o.y2)}
+    else{doc.setLineDashPattern([],0);doc.setLineWidth(o.lw);if(o.fill)doc.setFillColor(o.fill);if(o.stroke)doc.setDrawColor(o.stroke);doc.rect(o.x,o.y,o.w,o.h,o.fill&&o.stroke?'FD':o.fill?'F':'S')}
+  }
+}
+function newPDF(paper,land){return new jspdf.jsPDF({unit:'mm',format:paper==='a4'?'a4':'letter',orientation:land?'landscape':'portrait'})}
+function oddChars(){const m=JSON.stringify(S).match(PDF_OK);return m?'These characters are not in the PDF font and will print as "?": '+[...new Set(m.join(''))].slice(0,8).join(' '):''}
+
+const m=measurer(newPDF('letter')),F='times';
+const shift=k=>{const s=String(S[k]).trim(),n=num(s.replace(/^[-−]/,''));return n===null?0:Math.max(-5,Math.min(5,/^[-−]/.test(s)?-n:n))};
+function info(r){const d=num(r.days);return{name:String(r.name||'').trim()||'Batch',code:String(r.code||'').trim()||batchCode(r.name,r.made),made:parseDay(r.made)===null?'':r.made,ready:d===null?null:addDays(r.made,Math.min(d,3650)),qty:Math.round(val(r.qty,0,300)),note:String(r.note||'').trim()}}
+function label(b,i,x,y,w,h){
+  const o=[],k=h>30?1.3:1,L=x+4,W=w-8,tall=h>30;let Y=y+(tall?8:5);
+  const c=S.count?i+' of '+b.qty:'',cw=c?m(c,8*k,0,F)+2:0,n=fit(b.name,W-cw,13*k,8,m,1,F);
+  o.push(T(n.v,L,Y,n.s,{b:1,f:F}));if(c)o.push(T(c,x+w-4,Y,8*k,{f:F,a:'r'}));
+  Y+=4.6*k;const q=fit('Batch '+b.code,W,10*k,6,m,0,F);o.push(T(q.v,L,Y,q.s,{f:F}));
+  Y+=4.3*k;o.push(T('Made '+(showDay(b.made,S.df)||'__________'),L,Y,9*k,{f:F}));
+  if(b.ready){Y+=4.7*k;o.push(T('Ready '+showDay(b.ready,S.df),L,Y,10.5*k,{b:1,f:F}))}
+  if(b.note){Y+=3.6*k;const t=fit(b.note,W,7.5*k,6,m,0,F);o.push(T(t.v,L,Y,t.s,{f:F}))}
+  return o;
+}
+function pages(){
+  const G=SHEETS[S.sheet],per=G.c*G.r,all=S.items.map(info).flatMap(b=>Array.from({length:b.qty},(_,i)=>[b,i+1])),st=Math.round(val(S.start,1,per)),dx=shift('dx'),dy=shift('dy'),out=[];
+  place(all.length,st,per).forEach(([p,k],i)=>{const x=G.x+k%G.c*G.px+dx,y=G.y+Math.floor(k/G.c)*G.py+dy;(out[p]=out[p]||[]).push(...label(all[i][0],all[i][1],x,y,G.w,G.h));if(S.lines)out[p].push(R(x,y,G.w,G.h,'','#888888',.2))});
+  return{out,n:all.length,G,st,per};
+}
+function render(){
+  const P=pages(),G=P.G,b=info(S.items[0]);
+  $('#one').innerHTML=toSVG(label(b,1,0,0,G.w,G.h),0,0,G.w,G.h,'First label');
+  const grid=[];for(let k=0;k<P.per;k++){const x=G.x+k%G.c*G.px,y=G.y+Math.floor(k/G.c)*G.py,used=k<P.st-1;grid.push(R(x,y,G.w,G.h,used?'#d7dbd7':'#ffffff','#8a978e',.3));if(used)grid.push(T('used',x+G.w/2,y+G.h/2+1.5,11,{a:'c',c:'#4b554e'}))}
+  $('#sheet').innerHTML=toSVG([...grid,...(P.out[0]||[])],0,0,G.W,G.H,'First sheet of labels');
+  $('#sum').textContent=P.n+(P.n===1?' label':' labels')+' on '+P.out.length+(P.out.length===1?' sheet':' sheets')+'. Print at 100% size.';
+  $('#cal').innerHTML=S.items.map(info).filter(b=>b.ready).sort((a,b)=>a.ready<b.ready?-1:1).map(b=>'<li><span>'+esc(b.name)+'</span><b>'+showDay(b.ready,S.df)+'</b></li>').join('')||'<li>Add a made date and days.</li>';
+  const codes=S.items.map(r=>info(r).code),dup=codes.find((c,i)=>codes.indexOf(c)!==i);
+  $('#warn').textContent=[dup?'Two batches share the number '+dup+'. Type a different one for one of them.':'',S.items.some(r=>!info(r).made)?'A batch has no made date.':'',P.n?'':'Set how many labels you want.',oddChars()].filter(Boolean).join(' ');
+  $('#pdf').disabled=!P.n;
+}
+$('#sheet').onclick=e=>{const s=$('#sheet svg').getBoundingClientRect(),G=SHEETS[S.sheet],x=(e.clientX-s.left)/s.width*G.W,y=(e.clientY-s.top)/s.height*G.H,c=Math.floor((x-G.x)/G.px),r=Math.floor((y-G.y)/G.py);
+  if(c<0||r<0||c>=G.c||r>=G.r)return;S.start=String(r*G.c+c+1);const el=document.querySelector('[data-k=start]');el.value=S.start;check(el);store();render()};
+$('#pdf').onclick=()=>{const d=newPDF(S.sheet==='a4'?'a4':'letter');pages().out.forEach((o,i)=>{if(i)d.addPage();toPDF(d,o||[])});d.save('batch-labels.pdf')};
+function start(){bind();rows($('#items'),'items',[['name','Product'],['made','Made on','date'],['days','Days until ready','num',0,3650,'','No ready date'],['code','Batch number','text',0,0,'automatic'],['qty','How many labels','num',0,300],['note','Small line (optional)']],{name:'',made:'',days:'28',code:'',qty:'6',note:''},'Batch',30);render()}
+$('#reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}load();start()};
+load();start();
+</script>
+</body></html>

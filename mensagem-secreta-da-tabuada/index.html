@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mensagem secreta da tabuada: atividade para imprimir com a sua frase</title>
+<meta name="description" content="Escreva uma frase ou um versículo. A criança resolve a tabuada, troca os resultados por letras e descobre a mensagem. Folha e gabarito em PDF, grátis.">
+<link rel="canonical" href="https://gabemanfroi.github.io/mensagem-secreta-da-tabuada/">
+<meta name="theme-color" content="#101a3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23101a3a%22/%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%2224%22%20height%3D%2217%22%20fill%3D%22%23f2ead2%22/%3E%3Cpath%20d%3D%22M4%208l12%2010L28%208%22%20fill%3D%22none%22%20stroke%3D%22%23101a3a%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2218%22%20r%3D%224%22%20fill%3D%22%23c5342f%22/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}button,input,select,textarea{font:inherit;color:inherit}textarea,input[type=text]{width:100%}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.folha{display:block;width:100%;height:auto}#impressao{display:none}
+@page{size:A4;margin:0}
+@media print{body>*:not(#impressao){display:none!important}html,body{background:#fff!important;margin:0!important;padding:0!important}#impressao{display:block!important}#impressao .folha{width:210mm;height:296.8mm;break-after:page;border:0!important;box-shadow:none!important}#impressao .folha:last-child{break-after:auto}}
+[hidden]{display:none!important}
+body{background:#101a3a;color:#eef1ff;font:16px/1.55 "Courier New",Courier,monospace}
+main{max-width:1000px;margin:auto;padding:16px 14px 20px}h1{font-size:clamp(1.45rem,6.2vw,2.8rem);line-height:1.12;margin:0 0 6px;color:#d8ff6a}.sub{margin:0 0 14px;max-width:62ch}
+label,legend{font-weight:700}#texto{display:block;margin-top:4px;background:#f2ead2;color:#101a3a;border:0;padding:12px;font-weight:700;font-size:1.15rem;height:92px;border-radius:3px}
+#fita{display:flex;flex-wrap:wrap;gap:10px 16px;margin:16px 0}#fita .pal{display:inline-flex;flex-wrap:wrap;gap:4px}#fita i{font-style:normal;font-size:.8rem;text-align:center;min-width:26px}#fita b{display:block;height:26px;border:1.5px solid #d8ff6a;margin-bottom:2px}#fita .p{min-width:10px;font-size:1.2rem}
+.op{display:grid;gap:12px}.op select,.op input[type=text]{width:100%;background:#1b2854;border:1.5px solid #8fa0dc;padding:9px;border-radius:3px}fieldset{border:1.5px solid #8fa0dc;border-radius:3px;margin:0;padding:6px 10px 10px;min-width:0}fieldset div{display:flex;flex-wrap:wrap;gap:6px 14px}fieldset label{font-weight:400;padding:3px 0}fieldset input{accent-color:#d8ff6a;margin-right:5px}
+:focus-visible{outline:3px solid #ff9b8f;outline-offset:2px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}.acoes button{background:transparent;border:1.5px solid #eef1ff;padding:10px 14px;border-radius:3px}.acoes .forte{background:#d8ff6a;color:#101a3a;border-color:#d8ff6a;font-weight:700}
+#resumo{margin:0}#avisos p{margin:8px 0 0;background:#4b1d2b;padding:8px 11px;border-radius:3px}
+#folhas{display:grid;gap:14px;margin-top:18px}.mais{margin:0}
+.texto{margin-top:30px}.texto h2{color:#d8ff6a;font-size:1.15rem;margin:22px 0 4px}.texto p{margin:0 0 8px;max-width:68ch}table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #8fa0dc;padding:4px 10px;text-align:center}
+footer{max-width:1000px;margin:auto;padding:10px 14px 34px;display:flex;flex-wrap:wrap;gap:6px 24px}a{color:#d8ff6a}
+@media(min-width:760px){.op{grid-template-columns:1fr 1fr}#folhas{grid-template-columns:1fr 1fr}#folhas .folha{align-self:start}}
+</style>
+</head>
+<body>
+<main>
+<h1>Mensagem secreta da tabuada</h1>
+<p class="sub">Escreva a frase. A criança só consegue ler depois de acertar as contas.</p>
+<form onsubmit="return false">
+<label for="texto">Sua mensagem (até 120 letras)</label>
+<textarea id="texto" maxlength="120" spellcheck="false">Hoje tem surpresa no recreio!</textarea>
+<div id="fita" aria-hidden="true"></div>
+<div class="op">
+<fieldset id="tabs"><legend>Tabuadas</legend><div><label for="t2"><input type="checkbox" id="t2" value="2">2</label><label for="t3"><input type="checkbox" id="t3" value="3" checked>3</label><label for="t4"><input type="checkbox" id="t4" value="4" checked>4</label><label for="t5"><input type="checkbox" id="t5" value="5">5</label><label for="t6"><input type="checkbox" id="t6" value="6" checked>6</label><label for="t7"><input type="checkbox" id="t7" value="7" checked>7</label><label for="t8"><input type="checkbox" id="t8" value="8">8</label><label for="t9"><input type="checkbox" id="t9" value="9">9</label><label for="t10"><input type="checkbox" id="t10" value="10">10</label></div></fieldset>
+<div><label for="modo">Quantidade de contas</label><select id="modo"><option value="letra">Uma por letra (folha curta)</option><option value="casa">Uma por quadrinho (treino longo)</option></select></div>
+<div><label for="op">Tipo de conta</label><select id="op"><option value="vezes">Tabuada</option><option value="soma">Soma até 40</option></select></div>
+<div><label for="titulo">Título da folha</label><input type="text" id="titulo" maxlength="60" value="Mensagem secreta"></div>
+</div>
+</form>
+<div class="acoes"><button type="button" id="baixar" class="forte">Baixar PDF</button><button type="button" id="imprimir">Imprimir</button><button type="button" id="sortear">Sortear de novo</button></div>
+<p id="resumo" role="status"></p><div id="avisos" role="status"></div>
+<div id="folhas" aria-label="Prévia da folha e do gabarito"></div>
+<section class="texto">
+<h2>Como o código funciona</h2>
+<p>Cada letra da frase recebe um resultado que só ela tem. A folha mostra a conta de cada letra e, embaixo, os quadrinhos com os resultados. Letra repetida repete o número. Acentos saem, pontuação fica.</p>
+<h2>Exemplo: a palavra OVO</h2>
+<table><tr><th>Letra</th><th>Conta</th><th>Resultado</th></tr><tr><td>O</td><td>6 × 7</td><td>42</td></tr><tr><td>V</td><td>3 × 9</td><td>27</td></tr></table>
+<p>A criança vê três quadrinhos: 42, 27, 42. Troca cada número pela letra e lê OVO.</p>
+<h2>Dá para usar só uma tabuada?</h2><p>Dá, se a frase tiver até 9 letras diferentes, porque uma tabuada do 2 ao 10 tem 9 resultados. A página avisa quando faltar.</p>
+<h2>E se a criança errar uma conta?</h2><p>No modo curto, o resultado errado não aparece na mensagem ou cai em outra letra, e a palavra fica estranha. É a pista para refazer a conta.</p>
+<h2>A frase é enviada para algum lugar?</h2><p>Não. O que você digita não sai do seu aparelho.</p>
+</section>
+</main>
+<footer><a href="/">Mais ferramentas grátis</a> <span>Dúvida ou erro: </span></footer>
+<div id="impressao"></div>
+<script src="jspdf.umd.min.js"></script>
+<script id="codigo">
+// ===== folha: desenha uma vez, sai em SVG (tela/impressão) e em PDF =====
+const PT = 0.352778;
+const medidor = new jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+function largura(t, tam, negrito) {
+  medidor.setFont('helvetica', negrito ? 'bold' : 'normal'); medidor.setFontSize(tam / PT);
+  return medidor.getTextWidth(String(t));
+}
+function cabe(t, max, tam, negrito) { const w = largura(t, tam, negrito); return w <= max ? tam : tam * max / w; }
+function quebra(t, max, tam, negrito) {
+  const linhas = []; let at = '';
+  for (let p of String(t).split(/\s+/).filter(Boolean)) {
+    while (largura(p, tam, negrito) > max && p.length > 1) {
+      let n = p.length - 1; while (n > 1 && largura(p.slice(0, n), tam, negrito) > max) n--;
+      if (at) { linhas.push(at); at = ''; }
+      linhas.push(p.slice(0, n)); p = p.slice(n);
+    }
+    const j = at ? at + ' ' + p : p;
+    if (largura(j, tam, negrito) <= max) at = j; else { linhas.push(at); at = p; }
+  }
+  if (at) linhas.push(at);
+  return linhas;
+}
+class Folha {
+  constructor() { this.ops = []; }
+  texto(x, y, t, o = {}) { this.ops.push({ k: 't', x, y, t: String(t), tam: o.tam || 4, n: !!o.n, a: o.a || 'start', cor: o.cor || '#111111' }); }
+  ret(x, y, w, h, o = {}) { this.ops.push({ k: 'r', x, y, w, h, f: o.f, s: o.s === undefined ? '#111111' : o.s, e: o.e || .3, d: o.d, r: o.r || 0 }); }
+  linha(x1, y1, x2, y2, o = {}) { this.ops.push({ k: 'l', x1, y1, x2, y2, s: o.s || '#111111', e: o.e || .3, d: o.d, redonda: o.redonda }); }
+  circ(x, y, r, o = {}) { this.ops.push({ k: 'c', x, y, r, f: o.f, s: o.s === undefined ? '#111111' : o.s, e: o.e || .3 }); }
+}
+const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const num = v => +v.toFixed(3);
+function emSVG(f, rotulo) {
+  const s = f.ops.map(o => {
+    const tr = o.k !== 't' ? `${o.s ? `stroke="${o.s}" stroke-width="${o.e}"` : ''} ${o.d ? `stroke-dasharray="${o.d}"` : ''} fill="${o.f || 'none'}"` : '';
+    if (o.k === 't') return `<text x="${num(o.x)}" y="${num(o.y)}" font-size="${num(o.tam)}" text-anchor="${o.a}"${o.n ? ' font-weight="700"' : ''} fill="${o.cor}">${esc(o.t)}</text>`;
+    if (o.k === 'r') return `<rect x="${num(o.x)}" y="${num(o.y)}" width="${num(o.w)}" height="${num(o.h)}" rx="${o.r}" ${tr}/>`;
+    if (o.k === 'c') return `<circle cx="${num(o.x)}" cy="${num(o.y)}" r="${num(o.r)}" ${tr}/>`;
+    return `<line x1="${num(o.x1)}" y1="${num(o.y1)}" x2="${num(o.x2)}" y2="${num(o.y2)}" ${tr}${o.redonda ? ' stroke-linecap="round"' : ''}/>`;
+  }).join('');
+  return `<svg class="folha" viewBox="0 0 210 297" role="img" aria-label="${esc(rotulo)}" font-family="Helvetica,Arial,sans-serif"><rect width="210" height="297" fill="#fff"/>${s}</svg>`;
+}
+function emPDF(folhas, titulo) {
+  const d = new jspdf.jsPDF({ unit: 'mm', format: 'a4', compress: true });
+  d.setProperties({ title: titulo });
+  folhas.forEach((f, i) => {
+    if (i) d.addPage();
+    for (const o of f.ops) {
+      if (o.k === 't') {
+        d.setFont('helvetica', o.n ? 'bold' : 'normal'); d.setFontSize(o.tam / PT); d.setTextColor(o.cor);
+        d.text(o.t, o.x, o.y, { align: { start: 'left', middle: 'center', end: 'right' }[o.a] }); continue;
+      }
+      if (o.s) { d.setDrawColor(o.s); d.setLineWidth(o.e); }
+      d.setLineDashPattern(o.d ? o.d.split(' ').map(Number) : [], 0);
+      d.setLineCap(o.redonda ? 'round' : 'butt');
+      if (o.f) d.setFillColor(o.f);
+      const m = o.f ? (o.s ? 'FD' : 'F') : 'S';
+      if (o.k === 'r') o.r ? d.roundedRect(o.x, o.y, o.w, o.h, o.r, o.r, m) : d.rect(o.x, o.y, o.w, o.h, m);
+      else if (o.k === 'c') d.circle(o.x, o.y, o.r, m);
+      else d.line(o.x1, o.y1, o.x2, o.y2);
+    }
+  });
+  return d;
+}
+function rodape(f, slug) { f.texto(105, 291, 'gabemanfroi.github.io/' + slug, { tam: 2.6, a: 'middle', cor: '#666666' }); }
+function cabecalho(f, titulo, comNome) {
+  const t = titulo || ' ';
+  f.texto(105, 19, t, { tam: cabe(t, 160, 7, true), n: true, a: 'middle' });
+  if (comNome) {
+    f.texto(12, 30, 'Nome:', { tam: 4 }); f.linha(25, 30.5, 140, 30.5);
+    f.texto(146, 30, 'Data:', { tam: 4 }); f.linha(157, 30.5, 198, 30.5);
+  }
+}
+// ===== entrada =====
+// só o que a fonte do PDF sabe escrever
+function limpa(t) {
+  return String(t == null ? '' : t).normalize('NFC').replace(/[“”„]/g, '"').replace(/[‘’`´]/g, "'").replace(/[–—−]/g, '-').replace(/…/g, '...')
+    .replace(/[^\x20-\x7e\xa1-\xac\xae-\xff\n]/g, ' ').replace(/[ \t]+/g, ' ').trim();
+}
+function inteiro(v, min, max, padrao) {
+  const s = String(v == null ? '' : v).trim().replace(',', '.');
+  if (!s) return padrao;
+  const n = Math.floor(Number(s));
+  return Number.isNaN(n) ? padrao : Math.min(max, Math.max(min, n));
+}
+const semAcento = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function lerPalavras(txt, maxQtd, maxLetras) {
+  const palavras = [], avisos = [], vistas = new Set();
+  for (const bruto of String(txt || '').split(/[\n,;]+/)) {
+    const orig = limpa(bruto); if (!orig) continue;
+    const p = orig.toLocaleUpperCase('pt-BR').replace(/[^A-ZÀ-ÖØ-Ý/' -]/g, '').replace(/\s+/g, ' ').replace(/^[\s/'-]+|[\s/'-]+$/g, '');
+    const so = p.replace(/[^A-ZÀ-ÖØ-Ý]/g, '');
+    if (so.length < 2) { avisos.push(`"${orig.slice(0, 30)}" ficou de fora: precisa ter pelo menos 2 letras.`); continue; }
+    if (so.length > maxLetras) { avisos.push(`"${orig.slice(0, 30)}" ficou de fora: passa de ${maxLetras} letras.`); continue; }
+    if (vistas.has(so)) continue;
+    if (palavras.length >= maxQtd) { avisos.push(`Usei as primeiras ${maxQtd} palavras.`); break; }
+    vistas.add(so); palavras.push(p);
+  }
+  return { palavras, avisos };
+}
+// ===== sorteio repetível =====
+function sorteador(s) { s >>>= 0; return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function embaralha(l, r) { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const plural = (n, um, muitos) => `${n} ${n === 1 ? um : muitos}`;
+// ===== mensagem secreta: cada letra é o resultado de uma conta =====
+const ARQUIVO = 'mensagem-secreta';
+function todasContas(op, tabs) {
+  const m = new Map(), poe = (a, b, r) => { if (!m.has(r)) m.set(r, []); m.get(r).push([a, b]); };
+  if (op === 'soma') { for (let a = 2; a <= 20; a++) for (let b = 2; b <= 20; b++) poe(a, b, a + b); }
+  else for (const a of tabs) for (let b = 2; b <= 10; b++) { poe(a, b, a * b); if (a !== b) poe(b, a, a * b); }
+  return m;
+}
+function gerar(e, semente) {
+  const r = sorteador(semente), avisos = [], op = e.op === 'soma' ? 'soma' : 'vezes', sinal = op === 'soma' ? '+' : '×', slug = 'mensagem-secreta-da-tabuada';
+  let frase = limpa(e.texto).replace(/\n/g, ' ').toLocaleUpperCase('pt-BR');
+  if (frase.length > 120) { frase = frase.slice(0, 120).trim(); avisos.push('Usei os primeiros 120 caracteres: mais que isso não cabe bem numa folha.'); }
+  const visivel = semAcento(frase), letras = [...new Set(visivel.match(/[A-Z]/g) || [])].sort(), base = { folhas: [], avisos, resumo: '', casas: [], chave: {}, visivel };
+  if (!letras.length) { avisos.unshift('Escreva a mensagem que a criança vai descobrir.'); return base; }
+  const tabs = [...new Set((e.tabs || []).map(Number))].filter(t => t >= 2 && t <= 10);
+  if (op === 'vezes' && !tabs.length) { avisos.unshift('Marque pelo menos uma tabuada.'); return base; }
+  const contas = todasContas(op, tabs);
+  if (contas.size < letras.length) { avisos.unshift(`A mensagem usa ${letras.length} letras diferentes e as tabuadas marcadas só dão ${contas.size} resultados diferentes. Marque mais uma tabuada ou encurte a mensagem.`); return base; }
+  const res = embaralha([...contas.keys()], r), chave = {}; letras.forEach((l, i) => { chave[l] = res[i]; });
+  const conta = l => { const c = contas.get(chave[l]); return c[Math.floor(r() * c.length)]; };
+  const muitas = e.modo === 'casa', contaLetra = Object.fromEntries(letras.map(l => [l, conta(l)]));
+  const casas = [...visivel].map(ch => /[A-Z]/.test(ch) ? { ch, r: chave[ch], c: muitas ? conta(ch) : null } : { ch });
+  const txt = c => c[0] + ' ' + sinal + ' ' + c[1], titulo = limpa(e.titulo).replace(/\n/g, ' ').slice(0, 60) || 'Mensagem secreta', folhas = [];
+  for (const resp of [false, true]) {
+    let f = new Folha(), y; cabecalho(f, resp ? 'Gabarito' : titulo, !resp);
+    const aj = muitas ? ['Resolva a conta embaixo de cada quadrinho. Procure o resultado na tabela e escreva a letra.'] : ['Resolva as contas. Depois escreva cada letra nos quadrinhos que têm o resultado dela.'];
+    aj.forEach((t, i) => f.texto(12, 40 + i * 5, t, { tam: 3.9 })); y = 50;
+    if (muitas) {
+      const ord = [...letras].sort((a, b) => chave[a] - chave[b]), cw = 186 / 13;
+      ord.forEach((l, i) => { const x = 12 + (i % 13) * cw, yy = y + Math.floor(i / 13) * 17; f.ret(x, yy, cw, 14); f.linha(x, yy + 7, x + cw, yy + 7); f.texto(x + cw / 2, yy + 5.2, chave[l], { tam: 4.4, a: 'middle' }); f.texto(x + cw / 2, yy + 12.3, l, { tam: 4.8, n: true, a: 'middle' }); });
+      y += Math.ceil(ord.length / 13) * 17 + 8;
+    } else {
+      letras.forEach((l, i) => { const x = 12 + (i % 4) * 47, yy = y + Math.floor(i / 4) * 10; f.circ(x + 3.5, yy + 2.5, 3.5, { f: '#111111', s: null }); f.texto(x + 3.5, yy + 4.1, l, { tam: 4.6, n: true, a: 'middle', cor: '#ffffff' }); f.texto(x + 9, yy + 4.1, txt(contaLetra[l]) + ' =', { tam: 4.4 }); if (resp) f.texto(x + 34, yy + 4.1, chave[l], { tam: 4.6, n: true, a: 'middle' }); else f.linha(x + 28, yy + 5, x + 41, yy + 5); });
+      y += Math.ceil(letras.length / 4) * 10 + 8;
+    }
+    // casas da mensagem, sem partir palavra (a não ser que ela não caiba na linha)
+    const W = muitas ? 14.2 : 10.3, Hc = 11, passo = 21; let x = 12; const palavras = []; let at = [];
+    casas.forEach(c => { if (c.ch === ' ') { if (at.length) palavras.push(at); at = []; } else at.push(c); }); if (at.length) palavras.push(at);
+    const desce = () => { x = 12; y += passo; if (y + Hc + 6 > 284) { rodape(f, slug); folhas.push(f); f = new Folha(); cabecalho(f, resp ? 'Gabarito (continuação)' : titulo + ' (continuação)', false); y = 32; } };
+    const larg = c => c.r === undefined ? 5 : W;
+    palavras.forEach(p => {
+      const w = p.reduce((s, c) => s + larg(c), 0); if (x > 12 && x + w > 199) desce();
+      p.forEach(c => {
+        if (x + larg(c) > 199) desce();
+        if (c.r === undefined) f.texto(x + 2.5, y + 8, c.ch, { tam: 6, a: 'middle', n: true });
+        else { f.ret(x, y, W - 1, Hc, { e: .45 }); if (resp) f.texto(x + (W - 1) / 2, y + 7.8, c.ch, { tam: 6.5, n: true, a: 'middle' }); const t = c.c ? c.c[0] + sinal + c.c[1] : c.r; f.texto(x + (W - 1) / 2, y + Hc + 4.6, t, { tam: cabe(t, W - 2, 4, false), a: 'middle' }); }
+        x += larg(c);
+      });
+      x += 6;
+    });
+    rodape(f, slug); folhas.push(f);
+  }
+  const n = muitas ? casas.filter(c => c.c).length : letras.length;
+  return { ...base, folhas, casas, chave, contaLetra, sinal, n, muitas, resumo: `${plural(n, 'conta', 'contas')} para resolver. ${plural(folhas.length / 2, 'folha', 'folhas')} da criança e o gabarito no fim.` };
+}
+const ler = $ => ({ texto: $('texto').value, titulo: $('titulo').value, op: $('op').value, modo: $('modo').value, tabs: [...document.querySelectorAll('#tabs input:checked')].map(i => i.value) });
+function vivo($, a) {
+  $('tabs').hidden = $('op').value === 'soma';
+  $('fita').innerHTML = a.folhas.length ? '<span class="pal">' + a.casas.map(c => c.ch === ' ' ? '</span> <span class="pal">' : c.r === undefined ? `<i class="p">${esc(c.ch)}</i>` : `<i><b></b>${c.c ? c.c[0] + a.sinal + c.c[1] : c.r}</i>`).join('') + '</span>' : '';
+}
+// ===== tela =====
+if (typeof document !== 'undefined') {
+  const $ = id => document.getElementById(id);
+  let semente = crypto.getRandomValues(new Uint32Array(1))[0], atual, espera;
+  const todas = () => atual.folhas.map((f, i) => emSVG(f, `Página ${i + 1}`)).join('');
+  function atualizar() {
+    atual = gerar(ler($), semente);
+    const n = atual.folhas.length;
+    $('avisos').innerHTML = atual.avisos.map(a => `<p>${esc(a)}</p>`).join('');
+    $('resumo').textContent = n ? atual.resumo : 'Ainda não há folha para imprimir.';
+    $('folhas').innerHTML = atual.folhas.slice(0, 3).map((f, i) => emSVG(f, `Prévia da página ${i + 1}`)).join('') +
+      (n > 4 ? '<p class="mais">As páginas do meio (da 4 à ' + (n - 1) + ') estão no PDF.</p>' : '') + (n > 3 ? emSVG(atual.folhas[n - 1], 'Prévia da última página') : '');
+    $('baixar').disabled = $('imprimir').disabled = !n;
+    if (typeof vivo === 'function') vivo($, atual);
+  }
+  document.addEventListener('input', () => { clearTimeout(espera); espera = setTimeout(atualizar, 250); });
+  const agora = () => { clearTimeout(espera); atualizar(); return atual.folhas.length; };
+  $('sortear').onclick = () => { semente = semente * 31 + 7 >>> 0; atualizar(); };
+  $('baixar').onclick = () => { if (agora()) emPDF(atual.folhas, document.title).save(ARQUIVO + '.pdf'); };
+  $('imprimir').onclick = () => { if (agora()) window.print(); };
+  addEventListener('beforeprint', () => { agora(); $('impressao').innerHTML = todas(); });
+  addEventListener('afterprint', () => { $('impressao').innerHTML = ''; });
+  atualizar();
+}
+</script>
+</body>
+</html>

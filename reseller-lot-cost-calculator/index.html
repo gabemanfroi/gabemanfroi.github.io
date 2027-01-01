@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reseller Lot Cost Calculator: Split a Bulk Lot and See When It Pays Off</title>
+<meta name="description" content="Bought a mixed lot? Split what you paid across the items by what each should sell for, see which sales pay the lot back, and the most to bid next time.">
+<link rel="canonical" href="https://gabemanfroi.github.io/reseller-lot-cost-calculator/">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;line-height:1.5;overflow-wrap:anywhere}section,figure,div{min-width:0}
+input,select,button{font:inherit;color:inherit;max-width:100%}input:not([type=checkbox]),select{width:100%;min-width:0;min-height:42px;padding:8px 10px;font-size:16px}
+label{display:block;min-width:0}label>span:first-child{display:block;font-size:.82rem;font-weight:600;margin-bottom:3px}
+label.ck{display:flex;gap:8px;align-items:center;min-height:42px}label.ck input{width:20px;height:20px;flex:none}label.ck span{margin:0!important}
+button{cursor:pointer;min-height:42px}fieldset{min-width:0;margin:0}.err{display:block;font-size:.76rem;color:#a11212;font-weight:600}
+svg{display:block;width:100%;height:auto}:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}table{border-collapse:collapse;width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+
+body{background:#f2f2ef;color:#191919;font-family:"Helvetica Neue",Arial,sans-serif}
+header,main,footer{max-width:1120px;margin:auto;padding:0 16px}header{padding-top:16px}h1{font-size:clamp(1.5rem,6.2vw,2.6rem);line-height:1.05;margin:0 0 6px;font-weight:900;letter-spacing:-.03em}header p{margin:0 0 14px;max-width:62ch}
+.tag{background:#ffd400;padding:16px 16px 16px 46px;position:relative;clip-path:polygon(26px 0,100% 0,100% 100%,26px 100%,0 calc(100% - 26px),0 26px)}.tag:before{content:"";position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:#f2f2ef}
+.tag p{margin:0}.tag .big{font-size:1.3rem;font-weight:800;line-height:1.25}.tag .sub{margin-top:8px;font-size:.95rem}
+.pay{list-style:none;margin:14px 0;padding:0;counter-reset:n}.pay li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 0;font-size:.92rem}.pay i{grid-column:1/-1;height:9px;background:#d5d5cf;display:block}.pay i b{display:block;height:100%;background:#191919}.pay .done i b{background:#1b7a3d}
+h2{font-size:1.15rem;font-weight:900;margin:22px 0 8px}input,select{border:2px solid #191919;background:#fff;border-radius:0}.warn{color:#a11212;font-weight:700;margin:8px 0}.warn:empty{display:none}.small{font-size:.86rem;margin:6px 0}
+.row{border:0;border-top:3px solid #191919;padding:8px 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.row legend{float:left;grid-column:1/-1;font-weight:800;padding:0;font-size:.86rem}.f-name{grid-column:1/-1}.del{border:0;background:none;text-decoration:underline;padding:0;grid-column:1/-1;justify-self:start;min-height:28px}
+.add,.csv{background:#191919;color:#fff;border:0;font-weight:800;padding:8px 18px}
+.res{background:#fff;border:2px solid #191919;padding:10px 12px;margin-bottom:10px}.res h3{margin:0 0 6px;font-size:1rem;overflow-wrap:anywhere}.res dl{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0}.res dt{font-size:.74rem}.res dd{margin:0;font-weight:800}.neg{color:#a11212}
+.info{max-width:70ch}footer{font-size:.88rem;padding-bottom:30px;margin-top:24px}a{color:#0b4f9e}#reset{background:none;border:0;text-decoration:underline;padding:0;text-align:left}
+@media(min-width:900px){.tool{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}.out{order:2}}
+</style>
+</head>
+<body>
+<header><h1>Reseller lot cost calculator</h1><p>What did each piece in that lot really cost? This splits the price of a mixed lot by what each piece can sell for, and shows which sales pay it back.</p></header>
+<main><div class="tool">
+<section class="out"><div class="tag" aria-live="polite"><p class="big" id="big"></p><p class="sub" id="sub"></p></div><p class="warn" id="warn" aria-live="polite"></p>
+<h2>Sell in this order to get your money back</h2><ol class="pay" id="pay"></ol>
+<h2>Item by item</h2><div id="res"></div><button class="csv" id="csv" type="button">Download as a spreadsheet (CSV)</button></section>
+<section class="form">
+<h2>The lot</h2><div class="g2"><label><span>Paid for the lot</span><input data-k="lot" inputmode="decimal" data-min="0" data-max="10000000"></label>
+<label><span>Premium, freight, gas</span><input data-k="extra" inputmode="decimal" data-min="0" data-max="10000000"></label>
+<label><span>Profit I want from it</span><input data-k="goal" inputmode="decimal" data-min="0" data-max="10000000"></label></div>
+<h2>What is in it</h2><p class="small">Junk goes in at 0. It gets no cost, and the good pieces carry it.</p><div id="items"></div>
+<h2>Selling costs</h2>
+<label><span>Fill in fees for</span><select id="preset"><option value="">My own numbers</option><option value="ebay">eBay US, most categories, no store</option><option value="none">Local cash sale, no fees</option></select></label>
+<div class="g2" style="margin-top:10px"><label><span>Fee on the sale (%)</span><input data-k="pct" inputmode="decimal" data-min="0" data-max="90"></label>
+<label><span>Extra the buyer pays (shipping, tax)</span><input data-k="buyer" inputmode="decimal" data-min="0" data-max="100000"></label>
+<label><span>Fee per order, up to $10</span><input data-k="lo" inputmode="decimal" data-min="0" data-max="1000"></label>
+<label><span>Fee per order, over $10</span><input data-k="hi" inputmode="decimal" data-min="0" data-max="1000"></label>
+<label><span>Your postage and packing per item</span><input data-k="ship" inputmode="decimal" data-min="0" data-max="100000"></label></div>
+<p class="small">eBay numbers (13.6%, $0.30 up to $10, $0.40 above) come from <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822">eBay's selling fees page</a>, read on January 1, 2027. Fees change, and some categories differ. Edit them to match your account.</p>
+</section></div>
+<section class="info">
+<h2>How it is worked out</h2>
+<p>Each piece takes a share of the total cost equal to its share of the expected sales. The fee applies to the price plus what the buyer pays for shipping and tax. The payback list starts with the pieces that leave the most cash after fees and postage.</p>
+<p><b>Example:</b> a lot costs $60 in all. The camera should sell for $90 and two lenses for $30 each, so $150 together. The camera carries 90 ÷ 150 of the cost, which is <b>$36</b>. Each lens carries <b>$12</b>.</p>
+<h2>Questions</h2>
+<p><b>Why not divide by the number of pieces?</b> Then a $2 mug "costs" as much as a $90 camera. The mug looks like a loss and the camera looks better than it is.</p>
+<p><b>Where do I get the expected price?</b> From recent sold listings of the same thing in the same condition, not from asking prices.</p>
+<p><b>Can I use this for my tax return?</b> It is for planning. Ask whoever does your taxes which method to use.</p>
+</section></main>
+<footer><p><a href="/">More free tools</a> · </p><p>What you type stays in this browser. <button type="button" id="reset">Clear it and reload the example</button></p></footer>
+<script id="calc">
+// Reads "1,5", "1.5", "1,234.50" and "$12". Returns null when it is not a usable number.
+function num(s){
+  s=String(s==null?'':s).trim().replace(/[\s$£€%]/g,'');
+  if(!/^[\d.,]+$/.test(s)||!/\d/.test(s))return null;
+  const c=s.lastIndexOf(','),d=s.lastIndexOf('.');
+  if(c>=0&&d>=0){const t=c>d?'.':',';s=s.split(t).join('').replace(',','.')}
+  else if(c>=0){s=/^[1-9]\d{0,2}(,\d{3})+$/.test(s)?s.replace(/,/g,''):s.replace(',','.')}
+  const n=Number(s);return Number.isFinite(n)?n:null;
+}
+function val(s,lo,hi){const n=num(s);return n===null?lo:Math.min(hi,Math.max(lo,n))}
+
+function feeOn(price,c){const t=price+c.buyer;return t*c.pct/100+(t<=10?c.lo:c.hi)}
+// Lowest price that covers the cost share, the fee and postage.
+function breakEven(share,c){const k=1-c.pct/100,f=x=>Math.max(0,Math.ceil((share+c.ship+c.buyer*c.pct/100+x)/k*100-1e-6)/100);const a=f(c.lo);return a+c.buyer<=10?a:Math.max(f(c.hi),0)}
+function splitLot(S){
+  const v=(k,b)=>val(S[k],0,b),c={pct:v('pct',90),buyer:v('buyer',1e5),lo:v('lo',1000),hi:v('hi',1000),ship:v('ship',1e5)};
+  const paid=Math.round(v('lot',1e7)*100),extra=Math.round(v('extra',1e7)*100),total=paid+extra;
+  const items=S.items.map(r=>({name:String(r.name||'').trim()||'Item',qty:Math.round(val(r.qty,0,10000)),price:Math.round(val(r.price,0,1e6)*100)/100}));
+  let W=items.reduce((a,i)=>a+i.qty*i.price,0);const even=!W,count=items.reduce((a,i)=>a+i.qty,0);if(even)W=count;
+  // Shares in whole cents that add up to the exact total.
+  const raw=items.map(i=>W?total*i.qty*(even?1:i.price)/W:0),cents=raw.map(x=>Math.floor(x+1e-6));let left=count?total-cents.reduce((a,b)=>a+b,0):0;
+  raw.map((x,i)=>[x-cents[i],i]).filter(x=>raw[x[1]]>0).sort((a,b)=>b[0]-a[0]).forEach(x=>{if(left>0){cents[x[1]]++;left--}});
+  items.forEach((i,k)=>{i.cost=cents[k]/100;i.each=i.qty?i.cost/i.qty:0;i.net=i.price?i.price-feeOn(i.price,c)-c.ship:0;i.even=i.price?breakEven(i.each,c):0;i.profit=i.price?(i.net-i.each)*i.qty:-i.cost});
+  const cash=items.reduce((a,i)=>a+i.net*i.qty,0);
+  const pay=[];let got=0;const T=total/100;
+  for(const i of items.filter(i=>i.qty&&i.net>0).sort((a,b)=>b.net-a.net)){if(got>=T-1e-9)break;const n=Math.min(i.qty,Math.ceil((T-got)/i.net-1e-9));got+=n*i.net;pay.push({name:i.name,n,qty:i.qty,got,part:T?Math.min(1,got/T):1})}
+  return{items,total:T,cash,profit:cash-T,pay,paidBack:got>=T-1e-9,units:pay.reduce((a,p)=>a+p.n,0),count,even,maxBid:Math.floor((cash-extra/100-v('goal',1e7))*100+1e-6)/100};
+}
+function csv(q){const e=s=>{s=String(s);if(/^[=+\-@\t]/.test(s)&&isNaN(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+  return[['Item','Qty','Expected price each','Cost share each','Break-even price','Cash after fees each','Profit for all']].concat(q.items.map(i=>[i.name,i.qty,i.price.toFixed(2),i.each.toFixed(2),i.even.toFixed(2),i.net.toFixed(2),i.profit.toFixed(2)])).map(r=>r.map(e).join(',')).join('\r\n')}
+</script>
+<script>
+const KEY='reseller-lot-cost';
+const EXAMPLE={lot:'85',extra:'14',goal:'60',items:[{name:'Film camera',qty:'1',price:'95'},{name:'Zoom lens',qty:'2',price:'38'},{name:'Camera bag',qty:'1',price:'22'},{name:'Photo book',qty:'5',price:'12'},{name:'Broken flash',qty:'1',price:'0'}],pct:'13.6',buyer:'9',lo:'0.30',hi:'0.40',ship:'8'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S;
+function load(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  S=Object.assign(JSON.parse(JSON.stringify(EXAMPLE)),s&&typeof s==='object'?s:{});}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function check(el){
+  if(!el.dataset.min)return;
+  const lo=+el.dataset.min,hi=+el.dataset.max,t=el.value.trim(),n=num(t);
+  const m=t===''?(el.dataset.blank?'':'Empty: using '+lo):n===null?'Numbers only: using '+lo:n<lo?'Lowest is '+lo:n>hi?'Highest is '+hi:'';
+  let e=el.parentNode.querySelector('.err');
+  if(m&&!e){e=document.createElement('span');e.className='err';el.parentNode.appendChild(e)}
+  if(e)e.textContent=m;
+  el.toggleAttribute('aria-invalid',!!m);
+}
+function bind(){
+  document.querySelectorAll('[data-k]').forEach(el=>{
+    const k=el.dataset.k,box=el.type==='checkbox';
+    if(box)el.checked=!!S[k];else el.value=S[k];
+    check(el);
+    el.oninput=()=>{S[k]=box?el.checked:el.value;check(el);store();render()};
+  });
+}
+// fields: [key,label,type,min,max,placeholder]
+function rows(box,key,fields,blank,noun,max){
+  const draw=()=>{
+    box.innerHTML=S[key].map((r,i)=>'<fieldset class="row"><legend>'+noun+' '+(i+1)+'</legend>'+fields.map(f=>
+      '<label class="f-'+f[0]+'"><span>'+f[1]+'</span><input data-i="'+i+'" data-f="'+f[0]+'" type="'+(f[2]==='date'?'date':'text')+'"'+
+      (f[2]==='num'?' inputmode="decimal" data-min="'+f[3]+'" data-max="'+f[4]+'"'+(f[6]?' data-blank="'+f[6]+'"':''):' maxlength="60"')+
+      (f[5]?' placeholder="'+f[5]+'"':'')+' value="'+esc(r[f[0]]==null?'':r[f[0]])+'"></label>').join('')+
+      '<button type="button" class="del" data-del="'+i+'" aria-label="Remove '+noun.toLowerCase()+' '+(i+1)+'">Remove</button></fieldset>').join('')+
+      (S[key].length<max?'<button type="button" class="add">+ Add '+noun.toLowerCase()+'</button>':'');
+    box.querySelectorAll('input').forEach(check);
+  };
+  box.oninput=e=>{const t=e.target;if(t.dataset.f){S[key][t.dataset.i][t.dataset.f]=t.value;check(t);store();render()}};
+  box.onclick=e=>{const t=e.target;
+    if(t.dataset.del!==undefined){S[key].splice(+t.dataset.del,1);if(!S[key].length)S[key].push({...blank});store();draw();render()}
+    else if(t.className==='add'){S[key].push({...blank});store();draw();render();const f=box.querySelectorAll('fieldset');f[f.length-1].querySelector('input').focus()}};
+  draw();
+}
+
+const mo=n=>(n<-.004?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function render(){
+  const q=splitLot(S);
+  $('#big').textContent=!q.count?'Add what is in the lot.':!q.total?'This lot cost you nothing, so every sale is profit after fees.':q.paidBack?'Sell '+q.units+' of '+q.count+' pieces and this '+mo(q.total)+' lot is paid for.':'At these prices the lot never pays back its '+mo(q.total)+'.';
+  $('#sub').innerHTML=q.count?'If everything sells: <b>'+mo(q.profit)+'</b> '+(q.profit<0?'(a loss)':'profit')+'. '+(q.maxBid>0?'To make '+mo(val(S.goal,0,1e7))+', the most to pay for a lot like this is <b>'+mo(q.maxBid)+'</b>.':'A lot like this cannot make '+mo(val(S.goal,0,1e7))+' at any price.'):'';
+  $('#pay').innerHTML=q.pay.map(p=>'<li class="'+(p.part>=1?'done':'')+'"><span>'+(p.qty>1?p.n+' of '+p.qty+' × ':'')+esc(p.name)+'</span><b>'+mo(p.got)+' back</b><i><b style="width:'+p.part*100+'%"></b></i></li>').join('')||'<li>Nothing to show yet.</li>';
+  $('#res').innerHTML=q.items.filter(i=>i.qty).map(i=>'<div class="res"><h3>'+(i.qty>1?i.qty+' × ':'')+esc(i.name)+'</h3><dl><div><dt>Cost each</dt><dd>'+mo(i.each)+'</dd></div><div><dt>Break-even price</dt><dd>'+(i.price?mo(i.even):'—')+'</dd></div><div><dt>Profit'+(i.qty>1?', all '+i.qty:'')+'</dt><dd class="'+(i.profit<-.004?'neg':'')+'">'+mo(i.profit)+'</dd></div></dl></div>').join('');
+  const low=q.items.filter(i=>i.qty&&i.price&&i.net<=0).map(i=>i.name);
+  $('#warn').textContent=[low.length?low.join(', ')+': fees and postage eat the whole price. Bundle it or sell it locally.':'',q.even&&q.count&&q.total?'No expected prices yet, so the cost is split evenly.':'',S.items.some(i=>val(i.price,0,1e6)>7500)?'eBay uses a different rate on the part of a sale above $7,500. This page does not.':''].filter(Boolean).join(' ');
+}
+$('#preset').onchange=e=>{const p={ebay:{pct:'13.6',lo:'0.30',hi:'0.40'},none:{pct:'0',lo:'0',hi:'0',buyer:'0',ship:'0'}}[e.target.value];if(p){Object.assign(S,p);store();bind();render()}};
+$('#csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv(splitLot(S))],{type:'text/csv'}));a.download='lot-cost.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+function start(){bind();$('#preset').value=S.pct==='13.6'&&S.lo==='0.30'&&S.hi==='0.40'?'ebay':'';rows($('#items'),'items',[['name','Item'],['qty','How many','num',0,10000],['price','Sells for, each','num',0,1000000]],{name:'',qty:'1',price:''},'Item',80);render()}
+$('#reset').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}load();start()};
+load();start();
+</script>
+</body></html>
